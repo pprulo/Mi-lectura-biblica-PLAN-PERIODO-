@@ -1,0 +1,2827 @@
+<!DOCTYPE html>
+<html lang="es" class="antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4F7FB" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Lectura Bíblica" />
+  <title>Mi Lectura Bíblica</title>
+
+  <!-- Tipografía formal estilo JW Library: Roboto (carga no bloqueante) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    try {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Roboto', 'system-ui', '-apple-system', 'sans-serif']
+            }
+          }
+        }
+      };
+    } catch (e) {}
+  </script>
+
+  <style>
+    /* =========================================================================
+       TOKENS MATERIAL 3 EXPRESSIVE (ANDROID 17+) — CLARO & OSCURO
+       ========================================================================= */
+    :root {
+      --m3-bg: #F4F7FB;
+      --m3-surface-lowest: #FFFFFF;
+      --m3-surface-low: #F8FAFC;
+      --m3-surface-container: #EDF2F7;
+      --m3-surface-high: #E2E8F0;
+      --m3-outline: rgba(24, 52, 98, 0.10);
+      --m3-outline-strong: rgba(24, 52, 98, 0.18);
+
+      /* Ícono Biblia Plateada Minimalista (TNM) */
+      --m3-bible-bg: #D6DAE0;
+      --m3-bible-stroke: #5A606A;
+
+      --m3-text: #101828;
+      --m3-text-muted: #526077;
+      --m3-text-subtle: #7B889E;
+
+      /* Primario Azul Institucional */
+      --m3-primary: #2B6CB0;
+      --m3-primary-hover: #2563EB;
+      --m3-primary-container: #DCE8FA;
+      --m3-on-primary-container: #0E2F5C;
+
+      /* Éxito Verde */
+      --m3-success: #16A34A;
+      --m3-success-container: #DCFCE7;
+      --m3-on-success-container: #14532D;
+
+      /* Aprendizaje Amatista */
+      --m3-amethyst: #6A44B8;
+      --m3-amethyst-container: #ECE4FC;
+      --m3-on-amethyst-container: #2F1761;
+
+      /* Racha Ámbar */
+      --m3-amber: #D97706;
+      --m3-amber-container: #FEF3C7;
+      --m3-on-amber-container: #92400E;
+
+      /* Peligro */
+      --m3-danger: #DC2626;
+      --m3-danger-container: #FEE2E2;
+
+      /* Luces, Sombras y Píldora Flotante */
+      --m3-specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --m3-shadow-sm: 0 2px 8px -2px rgba(20, 45, 92, 0.06), 0 1px 3px rgba(20, 45, 92, 0.04);
+      --m3-shadow-hero: 0 16px 36px -12px rgba(43, 108, 176, 0.14), 0 5px 14px -5px rgba(20, 45, 92, 0.06);
+      --m3-dock-bg: rgba(255, 255, 255, 0.88);
+      --m3-dock-shadow: 0 12px 32px -6px rgba(16, 24, 40, 0.14), 0 4px 12px -2px rgba(16, 24, 40, 0.06);
+      --m3-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --m3-ease: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    html.dark {
+      --m3-bg: #0F141C;
+      --m3-surface-lowest: #18202C;
+      --m3-surface-low: #1D2634;
+      --m3-surface-container: #222C3A;
+      --m3-surface-high: #2B3748;
+      --m3-outline: rgba(180, 205, 255, 0.09);
+      --m3-outline-strong: rgba(180, 205, 255, 0.18);
+
+      /* Ícono Biblia Plateada Minimalista (Oscuro) */
+      --m3-bible-bg: #2C313A;
+      --m3-bible-stroke: #D8DEE6;
+
+      --m3-text: #EFF4FF;
+      --m3-text-muted: #9BAAC4;
+      --m3-text-subtle: #6E7F9B;
+
+      --m3-primary: #60A5FA;
+      --m3-primary-hover: #93C5FD;
+      --m3-primary-container: #1A3761;
+      --m3-on-primary-container: #DCE8FA;
+
+      --m3-success: #22C55E;
+      --m3-success-container: #103D2B;
+      --m3-on-success-container: #DCFCE7;
+
+      --m3-amethyst: #C4A7FF;
+      --m3-amethyst-container: #34205E;
+      --m3-on-amethyst-container: #ECE4FC;
+
+      --m3-amber: #F59E0B;
+      --m3-amber-container: rgba(245, 158, 11, 0.18);
+      --m3-on-amber-container: #FCD34D;
+
+      --m3-danger: #F87171;
+      --m3-danger-container: #451A1A;
+
+      --m3-specular: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --m3-shadow-sm: 0 2px 10px -2px rgba(0, 0, 0, 0.35);
+      --m3-shadow-hero: 0 18px 42px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(96, 165, 250, 0.08);
+      --m3-dock-bg: rgba(24, 32, 44, 0.90);
+      --m3-dock-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * { -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+      background-color: var(--m3-bg);
+      color: var(--m3-text);
+      overscroll-behavior-y: none;
+      transition: background-color 0.25s var(--m3-ease), color 0.25s var(--m3-ease);
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .safe-bottom { padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
+
+    .m3-card {
+      background: var(--m3-surface-lowest);
+      border-radius: 22px;
+      border: 1px solid var(--m3-outline);
+      box-shadow: var(--m3-specular), var(--m3-shadow-sm);
+    }
+
+    .m3-card-hero {
+      background: var(--m3-surface-lowest);
+      border-radius: 28px;
+      border: 1px solid var(--m3-outline);
+      box-shadow: var(--m3-specular), var(--m3-shadow-hero);
+    }
+
+    .m3-press {
+      transition: transform 0.24s var(--m3-spring), background-color 0.2s var(--m3-ease), border-color 0.2s var(--m3-ease);
+      cursor: pointer;
+    }
+    .m3-press:active { transform: scale(0.97); }
+
+    .m3-btn-primary {
+      background: var(--m3-primary);
+      color: #FFFFFF;
+      border-radius: 9999px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 8px 18px -6px rgba(43, 108, 176, 0.42);
+    }
+    html.dark .m3-btn-primary {
+      color: #082247;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 18px -6px rgba(96, 165, 250, 0.30);
+    }
+
+    .m3-input {
+      background: var(--m3-surface-low);
+      border: 1px solid var(--m3-outline-strong);
+      color: var(--m3-text);
+      border-radius: 18px;
+      transition: border-color 0.2s var(--m3-ease), box-shadow 0.2s var(--m3-ease), background-color 0.2s;
+    }
+    .m3-input:focus {
+      outline: none;
+      background: var(--m3-surface-lowest);
+      border-color: var(--m3-primary);
+      box-shadow: 0 0 0 3px var(--m3-primary-container);
+    }
+
+    /* Segmented Control M3 Expressive */
+    .m3-segmented {
+      background: var(--m3-surface-container);
+      border-radius: 9999px;
+      padding: 4px;
+      border: 1px solid var(--m3-outline);
+    }
+    .m3-seg-btn {
+      border-radius: 9999px;
+      transition: all 0.26s var(--m3-spring);
+      color: var(--m3-text-muted);
+      cursor: pointer;
+    }
+    .m3-seg-btn.active {
+      background: var(--m3-surface-lowest);
+      color: var(--m3-text);
+      box-shadow: var(--m3-specular), var(--m3-shadow-sm);
+    }
+
+    /* Switch M3 Expressive con palomita interna */
+    .m3-switch {
+      width: 54px;
+      height: 32px;
+      border-radius: 9999px;
+      background: var(--m3-surface-high);
+      border: 2px solid var(--m3-outline-strong);
+      position: relative;
+      transition: background-color 0.25s var(--m3-ease), border-color 0.25s var(--m3-ease);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .m3-switch[aria-checked="true"] {
+      background: var(--m3-primary);
+      border-color: var(--m3-primary);
+    }
+    .m3-switch-thumb {
+      position: absolute;
+      top: 50%;
+      left: 5px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: var(--m3-text-muted);
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.28s var(--m3-spring);
+      pointer-events: none;
+    }
+    .m3-switch[aria-checked="true"] .m3-switch-thumb {
+      left: 24px;
+      width: 24px;
+      height: 24px;
+      background: #FFFFFF;
+      color: var(--m3-primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    html.dark .m3-switch[aria-checked="true"] .m3-switch-thumb {
+      background: #082247;
+      color: var(--m3-primary);
+    }
+
+    /* Píldora flotante inferior estilo Google Fotos (M3 Expressive) */
+    .m3-floating-dock {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: max(14px, env(safe-area-inset-bottom, 14px));
+      width: calc(100% - 24px);
+      max-width: 440px;
+      border-radius: 9999px;
+      padding: 6px 8px;
+      background: var(--m3-dock-bg);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--m3-outline-strong);
+      box-shadow: var(--m3-specular), var(--m3-dock-shadow);
+      z-index: 40;
+    }
+    .m3-dock-item {
+      border-radius: 9999px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: background-color 0.24s var(--m3-ease), transform 0.3s var(--m3-spring), color 0.2s var(--m3-ease);
+      cursor: pointer;
+    }
+    .m3-dock-item.active { transform: scale(1.03); }
+    .m3-dock-item:active { transform: scale(0.95); }
+
+    @keyframes m3Enter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-m3 { animation: m3Enter 0.22s var(--m3-ease); }
+
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-sheet { animation: sheetUp 0.24s var(--m3-spring); }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Contenedor principal -->
+  <div id="app" class="max-w-md mx-auto min-h-screen relative"></div>
+
+  <!-- Contenedor de modales -->
+  <div id="modal-root"></div>
+
+  <!-- Toast flotante -->
+  <div id="toast-root" class="fixed bottom-28 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-200 opacity-0 translate-y-2"></div>
+
+  <!-- Input oculto para importar respaldo JSON -->
+  <input id="import-file-input" type="file" accept=".json,application/json" class="hidden" />
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+         1. ÍCONOS SVG: BIBLIA PLATEADA MINIMALISTA, NOTO ANDROID 17 Y FLAMITA
+         ========================================================================= */
+      const SILVER_BIBLE_SVG = `
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block" aria-hidden="true">
+          <rect width="100" height="100" rx="24" fill="var(--m3-bible-bg)"/>
+          <path d="M22 57L38 30C45 30.5 51.5 33.5 55.5 38.5C61 34 68.5 33 76 35.5L83 38L68 68L61 65.5C54 63 47 64 42 68.5C37.5 63.5 31 60.5 22 59.5V57Z"
+                stroke="var(--m3-bible-stroke)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M55.5 38.5L42 68.5" stroke="var(--m3-bible-stroke)" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M22 59.5L26 65.5C34 66.5 40 69.5 44.5 74.5C50 70.5 57.5 69.5 65 72L72 74.5L85 45.5L83 38"
+                stroke="var(--m3-bible-stroke)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `;
+
+      const SEEDLING_SVG = `
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block" aria-hidden="true">
+          <defs>
+            <linearGradient id="notoLeafL" x1="6" y1="10" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#A8E84B"/>
+              <stop offset="100%" stop-color="#4CAF50"/>
+            </linearGradient>
+            <linearGradient id="notoLeafR" x1="42" y1="8" x2="23" y2="27" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#9BE13F"/>
+              <stop offset="100%" stop-color="#389E47"/>
+            </linearGradient>
+            <linearGradient id="notoStem" x1="24" y1="22" x2="24" y2="43" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#43A047"/>
+              <stop offset="100%" stop-color="#2E7D32"/>
+            </linearGradient>
+          </defs>
+          <path d="M24 41.5V24.5" stroke="url(#notoStem)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M24 26C14 26 7.5 20.5 7.5 12.5C15.5 11.5 23 16 24 24.5" fill="url(#notoLeafL)"/>
+          <path d="M11.5 15.5C15.5 16.5 19.5 19.5 22.5 23.5" stroke="#D9F99D" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+          <path d="M24 25C34.5 24.5 41 18.5 41 10.5C32.5 9.8 25 14.8 24 23.5" fill="url(#notoLeafR)"/>
+          <path d="M36.5 13.8C32.5 15 28.5 18 25.5 22.2" stroke="#D9F99D" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+          <ellipse cx="24" cy="42" rx="7.5" ry="2.6" fill="#8D6E63" opacity="0.35"/>
+        </svg>
+      `;
+
+      const TREE_SVG = `
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block" aria-hidden="true">
+          <defs>
+            <linearGradient id="notoTrunk" x1="20" y1="26" x2="28" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#9C6B43"/>
+              <stop offset="100%" stop-color="#6D4529"/>
+            </linearGradient>
+            <radialGradient id="notoCanopy" cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#8CE04B"/>
+              <stop offset="55%" stop-color="#43A047"/>
+              <stop offset="100%" stop-color="#226E32"/>
+            </radialGradient>
+          </defs>
+          <path d="M21 28H27L28.5 41.5C28.7 42.9 27.6 44 26.2 44H21.8C20.4 44 19.3 42.9 19.5 41.5L21 28Z" fill="url(#notoTrunk)"/>
+          <path d="M24 31L19.5 26M24 32L28.5 27" stroke="#6D4529" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="15.5" cy="23.5" r="8.5" fill="#2E7D32"/>
+          <circle cx="32.5" cy="23.5" r="8.5" fill="#2E7D32"/>
+          <circle cx="24" cy="17.5" r="11.5" fill="url(#notoCanopy)"/>
+          <circle cx="16.5" cy="21" r="7.5" fill="url(#notoCanopy)"/>
+          <circle cx="31.5" cy="21" r="7.5" fill="url(#notoCanopy)"/>
+          <ellipse cx="20.5" cy="12" rx="4.5" ry="2.2" transform="rotate(-18 20.5 12)" fill="#C5F57A" opacity="0.55"/>
+        </svg>
+      `;
+
+      const FLAME_SVG = `
+        <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.7 2.2c.3 2.5-1.1 4.4-2.4 5.9-1.2 1.4-2.3 2.8-2.3 5 0 2.5 1.8 4.4 4.1 4.4 2.5 0 4.4-2 4.4-4.7 0-1.9-.9-3.6-2-4.8.2 1.4-.4 2.5-1.4 3.2.5-2.6-.1-5.8-2.4-7.9.6-.4 1.3-.8 2-1.1zM12 22c-4.4 0-7.5-3.2-7.5-7.4 0-3.3 1.8-5.7 3.6-7.7 1.3-1.5 2.5-2.9 2.5-5.1 0-.4.4-.7.8-.6 3.5.9 6.6 4.5 7.5 8.2.4 1.5.6 3.2.6 5.2 0 4.2-3.1 7.4-7.5 7.4z"/>
+        </svg>
+      `;
+
+      function drawSilverBibleToCanvas(size) {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return '';
+          const s = size / 100;
+          const r = 24 * s;
+
+          ctx.fillStyle = '#D6DAE0';
+          ctx.beginPath();
+          ctx.moveTo(r, 0);
+          ctx.lineTo(size - r, 0);
+          ctx.quadraticCurveTo(size, 0, size, r);
+          ctx.lineTo(size, size - r);
+          ctx.quadraticCurveTo(size, size, size - r, size);
+          ctx.lineTo(r, size);
+          ctx.quadraticCurveTo(0, size, 0, size - r);
+          ctx.lineTo(0, r);
+          ctx.quadraticCurveTo(0, 0, r, 0);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = '#5A606A';
+          ctx.lineWidth = 4.4 * s;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          ctx.beginPath();
+          ctx.moveTo(22 * s, 57 * s);
+          ctx.lineTo(38 * s, 30 * s);
+          ctx.quadraticCurveTo(48 * s, 31 * s, 55.5 * s, 38.5 * s);
+          ctx.quadraticCurveTo(64 * s, 33 * s, 76 * s, 35.5 * s);
+          ctx.lineTo(83 * s, 38 * s);
+          ctx.lineTo(68 * s, 68 * s);
+          ctx.lineTo(61 * s, 65.5 * s);
+          ctx.quadraticCurveTo(51 * s, 63 * s, 42 * s, 68.5 * s);
+          ctx.quadraticCurveTo(35 * s, 62 * s, 22 * s, 59.5 * s);
+          ctx.closePath();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.lineWidth = 3.8 * s;
+          ctx.moveTo(55.5 * s, 38.5 * s);
+          ctx.lineTo(42 * s, 68.5 * s);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.lineWidth = 4.4 * s;
+          ctx.moveTo(22 * s, 59.5 * s);
+          ctx.lineTo(26 * s, 65.5 * s);
+          ctx.quadraticCurveTo(36 * s, 67 * s, 44.5 * s, 74.5 * s);
+          ctx.quadraticCurveTo(54 * s, 70 * s, 65 * s, 72 * s);
+          ctx.lineTo(72 * s, 74.5 * s);
+          ctx.lineTo(85 * s, 45.5 * s);
+          ctx.lineTo(83 * s, 38 * s);
+          ctx.stroke();
+
+          return canvas.toDataURL('image/png');
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function initPwaIconsAndManifest() {
+        try {
+          const icon180 = drawSilverBibleToCanvas(180);
+          const icon192 = drawSilverBibleToCanvas(192);
+          const icon512 = drawSilverBibleToCanvas(512);
+          if (!icon192) return;
+
+          const setLink = (rel, href, sizes) => {
+            let link = document.querySelector(`link[rel="${rel}"]`);
+            if (!link) {
+              link = document.createElement('link');
+              link.rel = rel;
+              document.head.appendChild(link);
+            }
+            link.href = href;
+            if (sizes) link.sizes = sizes;
+          };
+
+          setLink('icon', icon192, '192x192');
+          if (icon180) setLink('apple-touch-icon', icon180, '180x180');
+
+          const manifest = {
+            name: 'Mi Lectura Bíblica',
+            short_name: 'Lectura Bíblica',
+            description: 'Plan de lectura bíblica Canónico, Cronológico y Temático con seguimiento por capítulos y versículos.',
+            start_url: './',
+            display: 'standalone',
+            background_color: '#F4F7FB',
+            theme_color: '#D6DAE0',
+            icons: [
+              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: icon512 || icon192, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          setLink('manifest', URL.createObjectURL(blob));
+        } catch (e) {}
+      }
+
+      /* =========================================================================
+         2. BASE DE DATOS BÍBLICA EXACTA (66 LIBROS = 929 + 260 = 1,189 CAPÍTULOS)
+         ========================================================================= */
+      const BOOKS = [
+        // Escrituras Hebreoarameas (39 libros, 929 capítulos)
+        { id: 1, name: 'Génesis', abbr: 'Gé', t: 'hb', ch: 50, v: [31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26] },
+        { id: 2, name: 'Éxodo', abbr: 'Éx', t: 'hb', ch: 40, v: [22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38] },
+        { id: 3, name: 'Levítico', abbr: 'Le', t: 'hb', ch: 27, v: [17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34] },
+        { id: 4, name: 'Números', abbr: 'Nú', t: 'hb', ch: 36, v: [54,34,51,49,31,27,89,26,23,36,35,16,33,45,41,50,13,32,22,29,35,41,30,25,18,65,23,31,40,16,54,42,56,29,34,13] },
+        { id: 5, name: 'Deuteronomio', abbr: 'Dt', t: 'hb', ch: 34, v: [46,37,29,49,33,25,26,20,29,22,32,32,18,29,23,22,20,22,21,20,23,30,25,22,19,19,26,68,29,20,30,52,29,12] },
+        { id: 6, name: 'Josué', abbr: 'Jos', t: 'hb', ch: 24, v: [18,24,17,24,15,27,26,35,27,43,23,24,33,15,63,10,18,28,51,9,45,34,16,33] },
+        { id: 7, name: 'Jueces', abbr: 'Jue', t: 'hb', ch: 21, v: [36,23,31,24,31,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,25] },
+        { id: 8, name: 'Rut', abbr: 'Rut', t: 'hb', ch: 4, v: [22,23,18,22] },
+        { id: 9, name: '1 Samuel', abbr: '1Sa', t: 'hb', ch: 31, v: [28,36,21,22,12,21,17,22,27,27,15,25,23,52,35,23,58,30,24,42,15,23,29,22,44,25,12,25,11,31,13] },
+        { id: 10, name: '2 Samuel', abbr: '2Sa', t: 'hb', ch: 24, v: [27,32,39,12,25,23,29,18,13,19,27,31,39,33,37,23,29,33,43,26,22,51,39,25] },
+        { id: 11, name: '1 Reyes', abbr: '1Re', t: 'hb', ch: 22, v: [53,46,28,34,18,38,51,66,28,29,43,33,34,31,34,34,24,46,21,43,29,53] },
+        { id: 12, name: '2 Reyes', abbr: '2Re', t: 'hb', ch: 25, v: [18,25,27,44,27,33,20,29,37,36,21,21,25,29,38,20,41,37,37,21,26,20,37,20,30] },
+        { id: 13, name: '1 Crónicas', abbr: '1Cr', t: 'hb', ch: 29, v: [54,55,24,43,26,81,40,40,44,14,47,40,14,17,29,43,27,17,19,8,30,19,32,31,31,32,34,21,30] },
+        { id: 14, name: '2 Crónicas', abbr: '2Cr', t: 'hb', ch: 36, v: [17,18,17,22,14,42,22,18,31,19,23,16,22,15,19,14,19,34,11,37,20,12,21,27,28,23,9,27,36,27,21,33,25,33,27,23] },
+        { id: 15, name: 'Esdras', abbr: 'Esd', t: 'hb', ch: 10, v: [11,70,13,24,17,22,28,36,15,44] },
+        { id: 16, name: 'Nehemías', abbr: 'Ne', t: 'hb', ch: 13, v: [11,20,32,23,19,19,73,18,38,39,36,47,31] },
+        { id: 17, name: 'Ester', abbr: 'Est', t: 'hb', ch: 10, v: [22,23,15,17,14,14,10,17,32,3] },
+        { id: 18, name: 'Job', abbr: 'Job', t: 'hb', ch: 42, v: [22,13,26,21,27,30,21,22,35,22,20,25,28,22,35,22,16,21,29,29,34,30,17,25,6,14,23,28,25,31,40,22,33,37,16,33,24,41,30,24,34,17] },
+        { id: 19, name: 'Salmos', abbr: 'Sl', t: 'hb', ch: 150, v: [6,12,8,8,12,10,17,9,20,18,7,8,6,7,5,11,15,50,14,9,13,31,6,10,22,12,14,9,11,12,24,11,22,22,28,12,40,22,13,17,13,11,5,26,17,11,9,14,20,23,19,9,6,7,23,13,11,11,17,12,8,12,11,10,13,20,7,35,36,5,24,20,28,23,10,12,20,72,13,19,16,8,18,12,13,17,7,18,52,17,16,15,5,23,11,13,12,9,9,5,8,28,22,35,45,48,43,13,31,7,10,10,9,8,18,19,2,29,176,7,8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,26,9,8,24,13,10,7,12,15,21,10,20,14,9,6] },
+        { id: 20, name: 'Proverbios', abbr: 'Pr', t: 'hb', ch: 31, v: [33,22,35,27,23,35,27,36,18,32,31,28,25,35,33,33,28,24,29,30,31,29,35,34,28,28,27,28,27,33,31] },
+        { id: 21, name: 'Eclesiastés', abbr: 'Ec', t: 'hb', ch: 12, v: [18,26,22,16,20,12,29,17,18,20,10,14] },
+        { id: 22, name: 'El Cantar de los Cantares', abbr: 'Can', t: 'hb', ch: 8, v: [17,17,11,16,16,13,13,14] },
+        { id: 23, name: 'Isaías', abbr: 'Is', t: 'hb', ch: 66, v: [31,22,26,6,30,13,25,22,21,34,16,6,22,32,9,14,14,7,25,6,17,25,18,23,12,21,13,29,24,33,9,20,24,17,10,22,38,22,8,31,29,25,28,28,25,13,15,22,26,11,23,15,12,17,13,12,21,14,21,22,11,12,19,12,25,24] },
+        { id: 24, name: 'Jeremías', abbr: 'Jer', t: 'hb', ch: 52, v: [19,37,25,31,31,30,34,22,26,25,23,17,27,22,21,21,27,23,15,18,14,30,40,10,38,24,22,17,32,24,40,44,26,22,19,32,21,28,18,16,18,22,13,30,5,28,7,47,39,46,64,34] },
+        { id: 25, name: 'Lamentaciones', abbr: 'Lam', t: 'hb', ch: 5, v: [22,22,66,22,22] },
+        { id: 26, name: 'Ezequiel', abbr: 'Eze', t: 'hb', ch: 48, v: [28,10,27,17,17,14,27,18,11,22,25,28,23,23,8,63,24,32,14,49,32,31,49,27,17,21,36,26,21,26,18,32,33,31,15,38,28,23,29,49,26,20,27,31,25,24,23,35] },
+        { id: 27, name: 'Daniel', abbr: 'Da', t: 'hb', ch: 12, v: [21,49,30,37,31,28,28,27,27,21,45,13] },
+        { id: 28, name: 'Oseas', abbr: 'Os', t: 'hb', ch: 14, v: [11,23,5,19,15,11,16,14,17,15,12,14,16,9] },
+        { id: 29, name: 'Joel', abbr: 'Joe', t: 'hb', ch: 3, v: [20,32,21] },
+        { id: 30, name: 'Amós', abbr: 'Am', t: 'hb', ch: 9, v: [15,16,15,13,27,14,17,14,15] },
+        { id: 31, name: 'Abdías', abbr: 'Abd', t: 'hb', ch: 1, v: [21] },
+        { id: 32, name: 'Jonás', abbr: 'Jon', t: 'hb', ch: 4, v: [17,10,10,11] },
+        { id: 33, name: 'Miqueas', abbr: 'Miq', t: 'hb', ch: 7, v: [16,13,12,13,15,16,20] },
+        { id: 34, name: 'Nahúm', abbr: 'Na', t: 'hb', ch: 3, v: [15,13,19] },
+        { id: 35, name: 'Habacuc', abbr: 'Hab', t: 'hb', ch: 3, v: [17,20,19] },
+        { id: 36, name: 'Sofonías', abbr: 'Sof', t: 'hb', ch: 3, v: [18,15,20] },
+        { id: 37, name: 'Ageo', abbr: 'Ag', t: 'hb', ch: 2, v: [15,23] },
+        { id: 38, name: 'Zacarías', abbr: 'Zac', t: 'hb', ch: 14, v: [21,13,10,14,11,15,14,23,17,12,17,14,9,21] },
+        { id: 39, name: 'Malaquías', abbr: 'Mal', t: 'hb', ch: 4, v: [14,17,18,6] },
+        // Escrituras Griegas Cristianas (27 libros, 260 capítulos)
+        { id: 40, name: 'Mateo', abbr: 'Mt', t: 'gr', ch: 28, v: [25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20] },
+        { id: 41, name: 'Marcos', abbr: 'Mr', t: 'gr', ch: 16, v: [45,28,35,41,43,56,37,38,50,52,33,44,37,72,47,8] },
+        { id: 42, name: 'Lucas', abbr: 'Lu', t: 'gr', ch: 24, v: [80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53] },
+        { id: 43, name: 'Juan', abbr: 'Jn', t: 'gr', ch: 21, v: [51,25,36,54,47,71,53,59,41,42,57,50,38,31,27,33,26,40,42,31,25] },
+        { id: 44, name: 'Hechos', abbr: 'Hch', t: 'gr', ch: 28, v: [26,47,26,37,42,15,60,40,43,48,30,25,52,28,41,40,34,28,41,38,40,30,35,27,27,32,44,31] },
+        { id: 45, name: 'Romanos', abbr: 'Ro', t: 'gr', ch: 16, v: [32,29,31,25,21,23,25,39,33,21,36,21,14,23,33,27] },
+        { id: 46, name: '1 Corintios', abbr: '1Co', t: 'gr', ch: 16, v: [31,16,23,21,13,20,40,13,27,33,34,31,13,40,58,24] },
+        { id: 47, name: '2 Corintios', abbr: '2Co', t: 'gr', ch: 13, v: [24,17,18,18,21,18,16,24,15,18,33,21,14] },
+        { id: 48, name: 'Gálatas', abbr: 'Gál', t: 'gr', ch: 6, v: [24,21,29,31,26,18] },
+        { id: 49, name: 'Efesios', abbr: 'Ef', t: 'gr', ch: 6, v: [23,22,21,32,33,24] },
+        { id: 50, name: 'Filipenses', abbr: 'Flp', t: 'gr', ch: 4, v: [30,30,21,23] },
+        { id: 51, name: 'Colosenses', abbr: 'Col', t: 'gr', ch: 4, v: [29,23,25,18] },
+        { id: 52, name: '1 Tesalonicenses', abbr: '1Te', t: 'gr', ch: 5, v: [10,20,13,18,28] },
+        { id: 53, name: '2 Tesalonicenses', abbr: '2Te', t: 'gr', ch: 3, v: [12,17,18] },
+        { id: 54, name: '1 Timoteo', abbr: '1Ti', t: 'gr', ch: 6, v: [20,15,16,16,25,21] },
+        { id: 55, name: '2 Timoteo', abbr: '2Ti', t: 'gr', ch: 4, v: [18,26,17,22] },
+        { id: 56, name: 'Tito', abbr: 'Tit', t: 'gr', ch: 3, v: [16,15,15] },
+        { id: 57, name: 'Filemón', abbr: 'Flm', t: 'gr', ch: 1, v: [25] },
+        { id: 58, name: 'Hebreos', abbr: 'Heb', t: 'gr', ch: 13, v: [14,18,19,16,14,20,28,13,28,39,40,29,25] },
+        { id: 59, name: 'Santiago', abbr: 'Snt', t: 'gr', ch: 5, v: [27,26,18,17,20] },
+        { id: 60, name: '1 Pedro', abbr: '1Pe', t: 'gr', ch: 5, v: [25,25,22,19,14] },
+        { id: 61, name: '2 Pedro', abbr: '2Pe', t: 'gr', ch: 3, v: [21,22,18] },
+        { id: 62, name: '1 Juan', abbr: '1Jn', t: 'gr', ch: 5, v: [10,29,24,21,21] },
+        { id: 63, name: '2 Juan', abbr: '2Jn', t: 'gr', ch: 1, v: [13] },
+        { id: 64, name: '3 Juan', abbr: '3Jn', t: 'gr', ch: 1, v: [14] },
+        { id: 65, name: 'Judas', abbr: 'Jud', t: 'gr', ch: 1, v: [25] },
+        { id: 66, name: 'Apocalipsis', abbr: 'Ap', t: 'gr', ch: 22, v: [20,29,22,11,14,17,17,13,21,11,19,17,18,20,8,21,18,24,21,15,27,21] }
+      ];
+
+      const BOOK_MAP = Object.fromEntries(BOOKS.map(b => [b.id, b]));
+      const TOTAL_CHAPTERS = 1189;
+
+      /* =========================================================================
+         3. LAS 11 SECCIONES OFICIALES sbr-S (DOCUMENTO MAESTRO INAMOVIBLE)
+         ========================================================================= */
+      const CANONICAL_SECTIONS = [
+        { id: 'moises', title: 'Escritos de Moisés', color: '#B7791F', books: [1, 2, 3, 4, 5] },
+        { id: 'tierra_prometida', title: 'Entrada de Israel en la Tierra Prometida', color: '#1E8E5A', books: [6, 7, 8] },
+        { id: 'reyes', title: 'Época de los Reyes Israelitas', color: '#C53030', books: [9, 10, 11, 12, 13, 14] },
+        { id: 'destierro', title: 'Regreso del Destierro', color: '#D96B16', books: [15, 16, 17] },
+        { id: 'job', title: 'Escritos de Moisés · Job', color: '#9A6315', books: [18] },
+        { id: 'canciones', title: 'Libros de Canciones y Consejos', color: '#0E8A87', books: [19, 20, 21, 22] },
+        { id: 'profetas', title: 'Los Profetas', color: '#6A44B8', books: [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39] },
+        { id: 'jesus', title: 'Relatos de la Vida y Ministerio de Jesús', color: '#2B6CB0', books: [40, 41, 42, 43] },
+        { id: 'congregacion', title: 'Los Comienzos de la Congregación Cristiana', color: '#0B7FA3', books: [44] },
+        { id: 'pablo', title: 'Cartas de Pablo', color: '#16A34A', books: [45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58] },
+        { id: 'otros_apostoles', title: 'Escritos de Otros Apóstoles y Discípulos', color: '#7B4AE2', books: [59, 60, 61, 62, 63, 64, 65, 66] }
+      ];
+
+      // Verificación interna de integridad de los 1,189 capítulos
+      function auditAllBooks() {
+        let total = 0;
+        for (const b of BOOKS) total += b.ch;
+        return total === TOTAL_CHAPTERS;
+      }
+
+      /* =========================================================================
+         4. PROGRAMA CRONOLÓGICO BASE (365 DÍAS EXACTOS)
+         ========================================================================= */
+      function buildChronologicalBase365() {
+        const blocks = [
+          [[43,1,1,5],[1,1],[1,2],[1,3]], [[1,4],[1,5],[1,6],[1,7]], [[1,8],[1,9],[1,10],[1,11]], [[1,12],[1,13],[1,14],[1,15]], [[1,16],[1,17],[1,18]], [[1,19],[1,20],[1,21]], [[1,22],[1,23],[1,24]],
+          [[1,25],[1,26],[1,27]], [[1,28],[1,29],[1,30]], [[1,31],[1,32]], [[1,33],[1,34],[1,35]], [[1,36],[1,37]], [[1,38],[1,39],[1,40]], [[1,41],[1,42]],
+          [[1,43],[1,44],[1,45]], [[1,46],[1,47],[1,48]], [[1,49],[1,50],[2,1,1,7]],
+          [[18,1],[18,2],[18,3],[18,4],[18,5]], [[18,6],[18,7],[18,8],[18,9],[18,10]], [[18,11],[18,12],[18,13],[18,14],[18,15]], [[18,16],[18,17],[18,18],[18,19],[18,20],[18,21]],
+          [[18,22],[18,23],[18,24],[18,25],[18,26],[18,27],[18,28]], [[18,29],[18,30],[18,31],[18,32]], [[18,33],[18,34],[18,35],[18,36],[18,37]], [[18,38],[18,39],[18,40],[18,41],[18,42]],
+          [[2,1,8,22],[2,2],[2,3]], [[2,4],[2,5],[2,6]], [[2,7],[2,8],[2,9]], [[2,10],[2,11],[2,12]], [[2,13],[2,14],[2,15]], [[2,16],[2,17],[2,18]], [[2,19],[2,20],[2,21]],
+          [[2,22],[2,23],[2,24]], [[2,25],[2,26],[2,27]], [[2,28],[2,29]], [[2,30],[2,31],[2,32]], [[2,33],[2,34],[2,35]], [[2,36],[2,37],[2,38]], [[2,39],[2,40],[3,1]],
+          [[3,2],[3,3],[3,4]], [[3,5],[3,6],[3,7]], [[3,8],[3,9],[3,10]], [[3,11],[3,12]], [[3,13]], [[3,14],[3,15]], [[3,16],[3,17],[3,18]], [[3,19],[3,20],[3,21]], [[3,22],[3,23]], [[3,24],[3,25]], [[3,26],[3,27]],
+          [[4,1],[4,2]], [[4,3],[4,4]], [[4,5],[4,6]], [[4,7]], [[4,8],[4,9],[4,10]], [[4,11],[4,12],[4,13]], [[4,14],[4,15]], [[4,16],[4,17]], [[4,18],[4,19],[4,20]], [[4,21],[4,22]], [[4,23],[4,24],[4,25]], [[4,26],[4,27]], [[4,28],[4,29],[4,30]], [[4,31],[4,32]], [[4,33],[4,34],[4,35]], [[4,36],[5,1],[5,2]],
+          [[5,3],[5,4]], [[5,5],[5,6],[5,7]], [[5,8],[5,9],[5,10]], [[5,11],[5,12],[5,13]], [[5,14],[5,15],[5,16]], [[5,17],[5,18],[5,19],[5,20]], [[5,21],[5,22],[5,23]], [[5,24],[5,25],[5,26],[5,27]], [[5,28]], [[5,29],[5,30],[5,31]], [[5,32],[19,90],[19,91]], [[5,33],[5,34],[6,1],[6,2]]
+        ];
+
+        const used = new Set();
+        blocks.forEach(day => day.forEach(p => { if (p.length === 2) used.add(`${p[0]}-${p[1]}`); }));
+
+        const pushSeq = (list) => {
+          const out = [];
+          list.forEach(([bId, start, end]) => {
+            for (let c = start; c <= end; c++) {
+              const key = `${bId}-${c}`;
+              if (!used.has(key)) { used.add(key); out.push([bId, c]); }
+            }
+          });
+          return out;
+        };
+
+        const remainingOrdered = pushSeq([
+          [6,3,24], [7,1,21], [8,1,4],
+          [9,1,31], [13,1,10], [10,1,24], [13,11,29],
+          [19,1,89], [11,1,11], [14,1,9], [22,1,8], [20,1,31], [21,1,12],
+          [11,12,22], [14,10,20], [12,1,14], [14,21,25], [30,1,9], [32,1,4], [29,1,3], [28,1,14],
+          [12,15,20], [14,26,32], [23,1,66], [33,1,7], [19,92,119],
+          [12,21,25], [14,33,36], [34,1,3], [35,1,3], [36,1,3], [24,1,52], [25,1,5], [31,1,1],
+          [26,1,48], [27,1,12], [19,120,150],
+          [15,1,6], [37,1,2], [38,1,14], [17,1,10], [15,7,10], [16,1,13], [39,1,4],
+          [42,1,2], [40,1,4], [41,1,2], [43,1,4], [42,3,8], [40,5,13], [41,3,6], [43,5,7],
+          [40,14,20], [41,7,10], [42,9,18], [43,8,11], [40,21,28], [41,11,16], [42,19,24], [43,12,21],
+          [44,1,16], [48,1,6], [52,1,5], [53,1,3], [44,17,19], [46,1,16], [47,1,13], [45,1,16],
+          [44,20,28], [49,1,6], [50,1,4], [51,1,4], [57,1,1], [58,1,13], [54,1,6], [56,1,3], [55,1,4],
+          [59,1,5], [60,1,5], [61,1,3], [65,1,1], [62,1,5], [63,1,1], [64,1,1], [66,1,22]
+        ]);
+
+        const lastDay = [[66,20],[66,21],[66,22]];
+        const filteredRem = remainingOrdered.filter(([b, c]) => !(b === 66 && c >= 20));
+        const daysNeeded = 365 - blocks.length - 1;
+
+        for (let i = 0; i < daysNeeded; i++) {
+          const start = Math.floor((i * filteredRem.length) / daysNeeded);
+          const end = Math.floor(((i + 1) * filteredRem.length) / daysNeeded);
+          const chunk = filteredRem.slice(start, end);
+          blocks.push(chunk.length ? chunk : [[66, 19]]);
+        }
+        blocks.push(lastDay);
+
+        return blocks.map((passages, idx) => ({
+          dayNumber: idx + 1,
+          sectionId: `semana_${Math.floor(idx / 7) + 1}`,
+          sectionTitle: `Semana ${Math.floor(idx / 7) + 1}`,
+          color: '#2B6CB0',
+          passages: passages.map(p => {
+            const b = BOOK_MAP[p[0]];
+            const c = p[1];
+            const vStart = p[2] || 1;
+            const vEnd = p[3] || b.v[c - 1];
+            const isPartial = (p[2] !== undefined);
+            return {
+              bookId: b.id,
+              chapter: c,
+              vStart,
+              vEnd,
+              label: isPartial ? `${b.name} ${c}:${vStart}-${vEnd}` : `${b.name} ${c}`
+            };
+          })
+        }));
+      }
+
+      const CHRONO_BASE_365 = buildChronologicalBase365();
+
+      /* =========================================================================
+         5. MOTOR DE REDISTRIBUCIÓN POR PERÍODOS (3 A 48 MESES)
+         ========================================================================= */
+      function getDaysForMonths(months) {
+        const map = { 3: 90, 6: 182, 9: 274, 12: 365, 18: 548, 24: 730, 36: 1095, 48: 1460 };
+        return map[months] || Math.round(months * 30.42);
+      }
+
+      function generateSchedule(mode, months) {
+        const totalDays = getDaysForMonths(months);
+
+        if (mode === 'cronologico') {
+          const base = CHRONO_BASE_365;
+          const schedule = [];
+          if (totalDays <= base.length) {
+            for (let d = 0; d < totalDays; d++) {
+              const start = Math.floor((d * base.length) / totalDays);
+              const end = Math.floor(((d + 1) * base.length) / totalDays);
+              const merged = [];
+              for (let i = start; i < end; i++) merged.push(...base[i].passages);
+              schedule.push({
+                dayNumber: d + 1,
+                sectionId: `semana_${Math.floor(d / 7) + 1}`,
+                sectionTitle: `Semana ${Math.floor(d / 7) + 1}`,
+                color: '#2B6CB0',
+                passages: merged
+              });
+            }
+          } else {
+            const flat = [];
+            base.forEach(day => day.passages.forEach(p => flat.push(p)));
+            let items = [...flat];
+            if (totalDays > items.length) {
+              const expanded = [];
+              let extraNeeded = totalDays - items.length;
+              for (const p of items) {
+                const totalV = p.vEnd - p.vStart + 1;
+                if (extraNeeded > 0 && totalV >= 24) {
+                  const mid = p.vStart + Math.floor(totalV / 2) - 1;
+                  const b = BOOK_MAP[p.bookId];
+                  expanded.push({ ...p, vEnd: mid, label: `${b.name} ${p.chapter}:${p.vStart}-${mid}` });
+                  expanded.push({ ...p, vStart: mid + 1, label: `${b.name} ${p.chapter}:${mid + 1}-${p.vEnd}` });
+                  extraNeeded--;
+                } else {
+                  expanded.push(p);
+                }
+              }
+              items = expanded;
+            }
+            const finalDays = Math.min(totalDays, items.length);
+            for (let d = 0; d < finalDays; d++) {
+              const start = Math.floor((d * items.length) / finalDays);
+              const end = Math.floor(((d + 1) * items.length) / finalDays);
+              schedule.push({
+                dayNumber: d + 1,
+                sectionId: `semana_${Math.floor(d / 7) + 1}`,
+                sectionTitle: `Semana ${Math.floor(d / 7) + 1}`,
+                color: '#2B6CB0',
+                passages: items.slice(start, end)
+              });
+            }
+          }
+          return schedule;
+        }
+
+        // CANÓNICO Y TEMÁTICO: Respeta estrictamente las fronteras de las 11 secciones sbr-S
+        const sectionChapters = CANONICAL_SECTIONS.map(sec => {
+          const list = [];
+          sec.books.forEach(bId => {
+            const b = BOOK_MAP[bId];
+            for (let c = 1; c <= b.ch; c++) {
+              if (b.id === 19 && c === 119 && months === 12) {
+                list.push({ bookId: 19, chapter: 119, vStart: 1, vEnd: 63, label: 'Salmos 119:1-63' });
+                list.push({ bookId: 19, chapter: 119, vStart: 64, vEnd: 176, label: 'Salmos 119:64-176' });
+              } else {
+                list.push({
+                  bookId: b.id,
+                  chapter: c,
+                  vStart: 1,
+                  vEnd: b.v[c - 1],
+                  label: `${b.name} ${c}`
+                });
+              }
+            }
+          });
+          return { sec, list };
+        });
+
+        let allocated = sectionChapters.map(s => Math.max(1, Math.round((s.list.length / TOTAL_CHAPTERS) * totalDays)));
+        let diff = totalDays - allocated.reduce((a, b) => a + b, 0);
+        while (diff !== 0) {
+          const idx = diff > 0
+            ? allocated.indexOf(Math.max(...allocated))
+            : allocated.findIndex(v => v > 1);
+          if (idx === -1) break;
+          allocated[idx] += diff > 0 ? 1 : -1;
+          diff += diff > 0 ? -1 : 1;
+        }
+
+        const schedule = [];
+        let dayCounter = 1;
+
+        sectionChapters.forEach(({ sec, list }, sIdx) => {
+          const secDays = allocated[sIdx];
+          let units = [...list];
+
+          if (secDays > units.length) {
+            let extra = secDays - units.length;
+            const expanded = [];
+            for (const p of units) {
+              const totalV = p.vEnd - p.vStart + 1;
+              if (extra > 0 && totalV >= 20) {
+                const mid = p.vStart + Math.floor(totalV / 2) - 1;
+                const b = BOOK_MAP[p.bookId];
+                expanded.push({ ...p, vEnd: mid, label: `${b.name} ${p.chapter}:${p.vStart}-${mid}` });
+                expanded.push({ ...p, vStart: mid + 1, label: `${b.name} ${p.chapter}:${mid + 1}-${p.vEnd}` });
+                extra--;
+              } else {
+                expanded.push(p);
+              }
+            }
+            units = expanded;
+          }
+
+          const effectiveDays = Math.min(secDays, units.length);
+          for (let d = 0; d < effectiveDays; d++) {
+            const start = Math.floor((d * units.length) / effectiveDays);
+            const end = Math.floor(((d + 1) * units.length) / effectiveDays);
+            const slice = units.slice(start, end);
+            if (!slice.length) continue;
+            schedule.push({
+              dayNumber: dayCounter++,
+              sectionId: sec.id,
+              sectionTitle: sec.title,
+              color: sec.color,
+              passages: slice
+            });
+          }
+        });
+
+        return schedule;
+      }
+
+      /* =========================================================================
+         6. ESTADO GLOBAL, MIGRACIÓN SEGURA Y TEMA DEL SISTEMA
+         ========================================================================= */
+      const STORAGE_KEY = 'mi_lectura_biblica_v3';
+      let systemDarkQuery = null;
+      try {
+        systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      } catch (e) {}
+
+      const DEFAULT_STATE = {
+        onboarded: false,
+        name: '',
+        profile: 'principiante',
+        months: 24,
+        mode: 'canonico',
+        startDate: new Date().toISOString().slice(0, 10),
+        theme: 'system',
+        showTimer: true,
+        activeTab: 'hoy',
+        selectedDayOffset: 0,
+        completedChapters: {},
+        partialVerses: {},
+        activityDates: [],
+        learningNotes: [],
+        planSubView: 'programa',
+        planFilter: 'todas',
+        planSearch: '',
+        booksSearch: '',
+        thematicSelection: 'all',
+        notesSearch: '',
+        notesSort: 'biblico',
+        notesBookFilter: 'all'
+      };
+
+      function normalizeChapterMap(obj) {
+        const out = {};
+        if (!obj || typeof obj !== 'object') return out;
+        Object.keys(obj).forEach(k => {
+          const normKey = k.replace(':', '-');
+          out[normKey] = obj[k];
+        });
+        return out;
+      }
+
+      function loadState() {
+        try {
+          const raw =
+            localStorage.getItem(STORAGE_KEY) ||
+            localStorage.getItem('mi_lectura_biblica_v2') ||
+            localStorage.getItem('mi_lectura_biblica_v1');
+          if (!raw) return { ...DEFAULT_STATE };
+          const parsed = JSON.parse(raw);
+          const merged = { ...DEFAULT_STATE, ...parsed };
+          merged.completedChapters = normalizeChapterMap(merged.completedChapters);
+          merged.partialVerses = normalizeChapterMap(merged.partialVerses);
+          if (!Array.isArray(merged.learningNotes)) merged.learningNotes = [];
+          if (!Array.isArray(merged.activityDates)) merged.activityDates = [];
+          if (!['system', 'light', 'dark'].includes(merged.theme)) merged.theme = 'system';
+          if (!['hoy', 'plan', 'aprendizaje', 'progreso', 'ajustes'].includes(merged.activeTab)) merged.activeTab = 'hoy';
+          if (typeof parsed.showTimer !== 'boolean') {
+            merged.showTimer = merged.profile === 'principiante';
+          }
+          return merged;
+        } catch (e) {
+          return { ...DEFAULT_STATE };
+        }
+      }
+
+      let state = loadState();
+      let cachedSchedule = null;
+      let cachedScheduleKey = '';
+      let toastTimer = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function getEffectiveTheme() {
+        if (state.theme === 'dark') return 'dark';
+        if (state.theme === 'light') return 'light';
+        return (systemDarkQuery && systemDarkQuery.matches) ? 'dark' : 'light';
+      }
+
+      function applyTheme() {
+        const effective = getEffectiveTheme();
+        document.documentElement.classList.toggle('dark', effective === 'dark');
+        document.documentElement.setAttribute('data-theme', effective);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', effective === 'dark' ? '#0F141C' : '#F4F7FB');
+        }
+      }
+
+      try {
+        if (systemDarkQuery && systemDarkQuery.addEventListener) {
+          systemDarkQuery.addEventListener('change', () => {
+            if (state.theme === 'system') {
+              applyTheme();
+              if (state.onboarded && state.activeTab === 'ajustes') render();
+            }
+          });
+        }
+      } catch (e) {}
+
+      function getSchedule() {
+        const key = `${state.mode}_${state.months}`;
+        if (cachedScheduleKey !== key || !cachedSchedule) {
+          cachedSchedule = generateSchedule(state.mode, state.months);
+          cachedScheduleKey = key;
+        }
+        return cachedSchedule;
+      }
+
+      function getAllowedMonths(profile) {
+        return profile === 'principiante' ? [12, 18, 24, 36, 48] : [3, 6, 9, 12];
+      }
+
+      function getModeLabel(mode) {
+        if (mode === 'cronologico') return 'Cronológico';
+        if (mode === 'tematico') return 'Temático';
+        return 'Canónico';
+      }
+
+      /* =========================================================================
+         7. UTILIDADES, ENLACES JW LIBRARY Y TEMPORIZADOR
+         ========================================================================= */
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeText(str) {
+        return String(str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function pad(num, len) {
+        return String(num).padStart(len, '0');
+      }
+
+      function chapKey(bookId, chapter) {
+        return `${bookId}-${chapter}`;
+      }
+
+      function buildJwLibraryUrl(bookId, chapter, verse = 1) {
+        const code = `${pad(bookId, 2)}${pad(chapter, 3)}${pad(verse, 3)}`;
+        return `https://www.jw.org/finder?wtlocale=S&prefer=lang&bible=${code}`;
+      }
+
+      function openInJwLibrary(bookId, chapter, verse = 1) {
+        try {
+          window.open(buildJwLibraryUrl(bookId, chapter, verse), '_blank', 'noopener,noreferrer');
+        } catch (e) {}
+      }
+
+      function getTodayISO() {
+        return new Date().toISOString().slice(0, 10);
+      }
+
+      function registerActivityToday() {
+        const today = getTodayISO();
+        if (!state.activityDates.includes(today)) {
+          state.activityDates.push(today);
+        }
+      }
+
+      function calculateStreak() {
+        if (!state.activityDates.length) return 0;
+        const set = new Set(state.activityDates);
+        let streak = 0;
+        const d = new Date();
+        for (let i = 0; i < 3650; i++) {
+          const iso = d.toISOString().slice(0, 10);
+          if (set.has(iso)) streak++;
+          else if (i > 0) break;
+          d.setDate(d.getDate() - 1);
+        }
+        return streak;
+      }
+
+      function getGlobalStats() {
+        let hb = 0, gr = 0;
+        Object.keys(state.completedChapters).forEach(key => {
+          const [bId] = key.split('-').map(Number);
+          const b = BOOK_MAP[bId];
+          if (!b) return;
+          if (b.t === 'hb') hb++;
+          else gr++;
+        });
+        const total = hb + gr;
+        const pct = ((total / TOTAL_CHAPTERS) * 100).toFixed(1);
+        return { hb, gr, total, pct };
+      }
+
+      function isDayComplete(day) {
+        return day.passages.every(p => Boolean(state.completedChapters[chapKey(p.bookId, p.chapter)]));
+      }
+
+      function isDayPartial(day) {
+        if (isDayComplete(day)) return false;
+        return day.passages.some(p => {
+          const k = chapKey(p.bookId, p.chapter);
+          return Boolean(state.completedChapters[k]) || Boolean(state.partialVerses[k]);
+        });
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast-root');
+        if (!el) return;
+        el.innerHTML = `<div class="px-4 py-2.5 rounded-full text-xs font-bold shadow-lg whitespace-nowrap" style="background:var(--m3-text); color:var(--m3-surface-lowest);">${escapeHtml(msg)}</div>`;
+        el.classList.remove('opacity-0', 'translate-y-2');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-2'), 2400);
+      }
+
+      function copyTextToClipboard(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg || 'Copiado al portapapeles');
+        } catch (e) {
+          showToast('No se pudo copiar');
+        }
+      }
+
+      // Temporizador de sesión
+      const timer = {
+        running: false,
+        mode: 'countdown',
+        targetSeconds: 600,
+        elapsedSeconds: 0,
+        interval: null
+      };
+
+      function formatTimer(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${pad(m, 2)}:${pad(s, 2)}`;
+      }
+
+      function updateTimerDisplay() {
+        const el = document.getElementById('timer-display');
+        if (!el) return;
+        const val = timer.mode === 'countdown'
+          ? Math.max(0, timer.targetSeconds - timer.elapsedSeconds)
+          : timer.elapsedSeconds;
+        el.textContent = formatTimer(val);
+      }
+
+      function startTimer() {
+        if (timer.running) return;
+        timer.running = true;
+        const btn = document.getElementById('timer-toggle-btn');
+        if (btn) btn.textContent = 'Pausar';
+        timer.interval = setInterval(() => {
+          timer.elapsedSeconds++;
+          updateTimerDisplay();
+          if (timer.mode === 'countdown' && timer.elapsedSeconds >= timer.targetSeconds) {
+            pauseTimer();
+            showToast('¡Tiempo de lectura completado!');
+          }
+        }, 1000);
+      }
+
+      function pauseTimer() {
+        timer.running = false;
+        clearInterval(timer.interval);
+        const btn = document.getElementById('timer-toggle-btn');
+        if (btn) btn.textContent = 'Iniciar';
+      }
+
+      function resetTimer() {
+        pauseTimer();
+        timer.elapsedSeconds = 0;
+        updateTimerDisplay();
+      }
+
+      function setTimerPreset(minutes) {
+        pauseTimer();
+        timer.elapsedSeconds = 0;
+        if (minutes === 0) {
+          timer.mode = 'stopwatch';
+        } else {
+          timer.mode = 'countdown';
+          timer.targetSeconds = minutes * 60;
+        }
+      }
+
+      /* =========================================================================
+         8. ACCIONES DE PROGRESO, PERFIL Y NOTAS
+         ========================================================================= */
+      function toggleChapterComplete(bookId, chapter) {
+        const key = chapKey(bookId, chapter);
+        if (state.completedChapters[key]) {
+          delete state.completedChapters[key];
+        } else {
+          state.completedChapters[key] = getTodayISO();
+          delete state.partialVerses[key];
+          registerActivityToday();
+        }
+        saveState();
+        render();
+      }
+
+      function savePartialVerse(bookId, chapter, verse) {
+        const b = BOOK_MAP[bookId];
+        if (!b) return;
+        const maxV = b.v[chapter - 1];
+        const vNum = Math.max(1, Math.min(maxV, Number(verse) || 1));
+        const key = chapKey(bookId, chapter);
+        if (vNum >= maxV) {
+          state.completedChapters[key] = getTodayISO();
+          delete state.partialVerses[key];
+        } else {
+          state.partialVerses[key] = vNum;
+          delete state.completedChapters[key];
+        }
+        registerActivityToday();
+        saveState();
+        closeModal();
+        showToast(`Guardado hasta ${b.name} ${chapter}:${vNum}`);
+        render();
+      }
+
+      function completeDay(dayIndex) {
+        const schedule = getSchedule();
+        const day = schedule[dayIndex];
+        if (!day) return;
+        const allDone = isDayComplete(day);
+        day.passages.forEach(p => {
+          const key = chapKey(p.bookId, p.chapter);
+          if (allDone) {
+            delete state.completedChapters[key];
+          } else {
+            state.completedChapters[key] = getTodayISO();
+            delete state.partialVerses[key];
+          }
+        });
+        if (!allDone) {
+          registerActivityToday();
+          showToast(`¡Día ${day.dayNumber} completado!`);
+        }
+        saveState();
+        render();
+      }
+
+      function getCalendarDayIndex(schedule) {
+        const start = new Date(state.startDate + 'T00:00:00');
+        const now = new Date();
+        const diffDays = Math.floor((now - start) / 86400000);
+        return Math.max(0, Math.min(schedule.length - 1, diffDays));
+      }
+
+      function getFirstPendingIndex(schedule) {
+        const idx = schedule.findIndex(d => !isDayComplete(d));
+        return idx === -1 ? schedule.length - 1 : idx;
+      }
+
+      function readjustPaceFromToday() {
+        const schedule = getSchedule();
+        const firstPending = getFirstPendingIndex(schedule);
+        const d = new Date();
+        d.setDate(d.getDate() - firstPending);
+        state.startDate = d.toISOString().slice(0, 10);
+        state.selectedDayOffset = 0;
+        saveState();
+        showToast('Ritmo reajustado desde hoy');
+        render();
+      }
+
+      function changeProfile(profile, isOnboarding) {
+        state.profile = profile;
+        const allowed = getAllowedMonths(profile);
+        if (!allowed.includes(state.months)) {
+          state.months = isOnboarding ? (profile === 'principiante' ? 24 : 12) : 12;
+        }
+        if (isOnboarding) {
+          state.showTimer = (profile === 'principiante');
+        }
+        saveState();
+        render();
+      }
+
+      function upsertNote(bookId, chapter, verse, text, existingId) {
+        const cleanText = String(text || '').trim();
+        if (!cleanText) {
+          showToast('Escribe una nota antes de guardar');
+          return;
+        }
+        const now = new Date().toISOString();
+        if (existingId) {
+          const idx = state.learningNotes.findIndex(n => n.id === existingId);
+          if (idx !== -1) {
+            state.learningNotes[idx] = {
+              ...state.learningNotes[idx],
+              bookId: Number(bookId),
+              chapter: Number(chapter),
+              verse: verse ? String(verse).trim() : '',
+              text: cleanText,
+              updatedAt: now
+            };
+          }
+        } else {
+          state.learningNotes.unshift({
+            id: 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            bookId: Number(bookId),
+            chapter: Number(chapter),
+            verse: verse ? String(verse).trim() : '',
+            text: cleanText,
+            updatedAt: now
+          });
+        }
+        saveState();
+        closeModal();
+        showToast('Nota de aprendizaje guardada');
+        render();
+      }
+
+      /* =========================================================================
+         9. MODALES PROPIOS (SIN ALERT / CONFIRM / PROMPT)
+         ========================================================================= */
+      function closeModal() {
+        const root = document.getElementById('modal-root');
+        if (root) root.innerHTML = '';
+      }
+
+      function openVerseModal(bookId, chapter) {
+        const b = BOOK_MAP[bookId];
+        if (!b) return;
+        const maxV = b.v[chapter - 1];
+        const currentV = state.partialVerses[chapKey(bookId, chapter)] || Math.min(10, maxV);
+        document.getElementById('modal-root').innerHTML = `
+          <div class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" data-action="modal-backdrop">
+            <div class="w-full max-w-md m3-card-hero p-6 space-y-5 animate-sheet">
+              <div class="w-10 h-1 rounded-full mx-auto -mt-2 mb-1" style="background:var(--m3-outline-strong)"></div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-bold text-xl">${b.name} ${chapter}</h3>
+                  <p class="text-xs mt-0.5" style="color:var(--m3-text-muted)">Tiene ${maxV} versículos. ¿Hasta cuál llegaste?</p>
+                </div>
+                <button type="button" data-action="close-modal" class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold m3-press" style="background:var(--m3-surface-container); color:var(--m3-text-muted)">✕</button>
+              </div>
+
+              <div class="p-4 rounded-2xl space-y-3" style="background:var(--m3-surface-low); border:1px solid var(--m3-outline);">
+                <div class="flex items-center justify-between text-xs font-bold tabular-nums">
+                  <span style="color:var(--m3-text-muted)">v. 1</span>
+                  <span id="verse-val-label" class="text-base font-bold" style="color:var(--m3-primary)">Hasta v. ${currentV}</span>
+                  <span style="color:var(--m3-text-muted)">v. ${maxV}</span>
+                </div>
+                <input id="verse-range" data-action="sync-verse-range" type="range" min="1" max="${maxV}" value="${currentV}"
+                  class="w-full accent-[var(--m3-primary)] cursor-pointer" />
+                <div class="flex items-center gap-2.5 pt-1">
+                  <input id="verse-num" data-action="sync-verse-num" type="number" min="1" max="${maxV}" value="${currentV}"
+                    class="w-24 px-3 py-2.5 m3-input text-sm font-bold text-center tabular-nums" />
+                  <button type="button" data-action="save-verse" data-book="${bookId}" data-ch="${chapter}"
+                    class="flex-1 py-3 m3-btn-primary text-sm font-bold m3-press">
+                    Guardar avance
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" data-action="save-verse-full" data-book="${bookId}" data-ch="${chapter}" data-max="${maxV}"
+                class="w-full py-3 rounded-full text-xs font-bold m3-press"
+                style="background:var(--m3-success-container); color:var(--m3-on-success-container);">
+                Marcar capítulo completo (${maxV} versículos)
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function openBookModal(bookId) {
+        const b = BOOK_MAP[bookId];
+        if (!b) return;
+        let doneCount = 0;
+        for (let c = 1; c <= b.ch; c++) if (state.completedChapters[chapKey(b.id, c)]) doneCount++;
+        const pct = Math.round((doneCount / b.ch) * 100);
+
+        document.getElementById('modal-root').innerHTML = `
+          <div class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" data-action="modal-backdrop">
+            <div class="w-full max-w-md max-h-[86vh] flex flex-col m3-card-hero p-5 animate-sheet">
+              <div class="w-10 h-1 rounded-full mx-auto -mt-1 mb-3" style="background:var(--m3-outline-strong)"></div>
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="font-bold text-xl">${b.name}</h3>
+                  <p class="text-xs tabular-nums" style="color:var(--m3-text-muted)">${doneCount} de ${b.ch} capítulos (${pct}%)</p>
+                </div>
+                <button type="button" data-action="close-modal" class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold m3-press" style="background:var(--m3-surface-container); color:var(--m3-text-muted)">✕</button>
+              </div>
+              <div class="w-full h-2 rounded-full overflow-hidden mb-4" style="background:var(--m3-surface-container)">
+                <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:var(--m3-primary)"></div>
+              </div>
+              <div class="overflow-y-auto grid grid-cols-5 gap-2 pr-1">
+                ${Array.from({ length: b.ch }, (_, i) => {
+                  const c = i + 1;
+                  const k = chapKey(b.id, c);
+                  const done = Boolean(state.completedChapters[k]);
+                  const part = state.partialVerses[k];
+                  let style = 'background:var(--m3-surface-low); color:var(--m3-text); border:1px solid var(--m3-outline);';
+                  if (done) style = 'background:var(--m3-primary); color:#FFFFFF; border:1px solid var(--m3-primary);';
+                  else if (part) style = 'background:var(--m3-amber-container); color:var(--m3-on-amber-container); border:1px solid var(--m3-amber);';
+                  return `
+                    <button type="button" data-action="toggle-book-chapter" data-book="${b.id}" data-ch="${c}"
+                      class="py-2.5 rounded-2xl text-sm font-bold tabular-nums flex flex-col items-center justify-center m3-press" style="${style}">
+                      <span>${c}</span>
+                      ${part ? `<span class="text-[9px] font-bold leading-none mt-0.5">v.${part}</span>` : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <div class="pt-4 mt-3 flex gap-2" style="border-top:1px solid var(--m3-outline)">
+                <button type="button" data-action="open-jw" data-book="${b.id}" data-ch="1" data-v="1"
+                  class="flex-1 py-3 m3-btn-primary text-xs font-bold m3-press">
+                  Abrir en JW Library
+                </button>
+                <button type="button" data-action="open-note-modal" data-book="${b.id}" data-ch="1"
+                  class="px-4 py-3 rounded-full text-xs font-bold m3-press"
+                  style="background:var(--m3-amethyst-container); color:var(--m3-on-amethyst-container);">
+                  + Nota
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function openNoteModal(noteId, defaultBookId = 40, defaultChapter = 1) {
+        const existing = noteId ? state.learningNotes.find(n => n.id === noteId) : null;
+        const bId = existing ? existing.bookId : Number(defaultBookId);
+        const ch = existing ? existing.chapter : Number(defaultChapter);
+        const verse = existing ? existing.verse : '';
+        const text = existing ? existing.text : '';
+
+        document.getElementById('modal-root').innerHTML = `
+          <div class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" data-action="modal-backdrop">
+            <div class="w-full max-w-md m3-card-hero p-5 space-y-4 animate-sheet">
+              <div class="w-10 h-1 rounded-full mx-auto -mt-1" style="background:var(--m3-outline-strong)"></div>
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-lg">${existing ? 'Editar nota de aprendizaje' : 'Nueva nota de aprendizaje'}</h3>
+                <button type="button" data-action="close-modal" class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold m3-press" style="background:var(--m3-surface-container); color:var(--m3-text-muted)">✕</button>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <div class="col-span-2">
+                  <label class="block text-[11px] font-bold mb-1" style="color:var(--m3-text-muted)">Libro</label>
+                  <select id="note-book-sel" data-action="note-book-change" class="w-full px-3 py-2.5 m3-input text-xs font-medium">
+                    ${BOOKS.map(b => `<option value="${b.id}" ${b.id === bId ? 'selected' : ''}>${b.name}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold mb-1" style="color:var(--m3-text-muted)">Capítulo</label>
+                  <input id="note-ch-in" type="number" min="1" max="${BOOK_MAP[bId].ch}" value="${ch}"
+                    class="w-full px-3 py-2.5 m3-input text-xs font-bold text-center tabular-nums" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold mb-1" style="color:var(--m3-text-muted)">Versículo (opcional, ej. 1-3 o 14)</label>
+                <input id="note-verse-in" type="text" value="${escapeHtml(verse)}" placeholder="Opcional"
+                  class="w-full px-3.5 py-2.5 m3-input text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold mb-1" style="color:var(--m3-text-muted)">Lección o perla espiritual</label>
+                <textarea id="note-text-in" rows="4" placeholder="¿Qué aprendiste sobre Jehová o cómo puedes aplicarlo hoy?"
+                  class="w-full p-3.5 m3-input text-sm">${escapeHtml(text)}</textarea>
+              </div>
+              <button type="button" data-action="save-note-modal" data-id="${existing ? escapeHtml(existing.id) : ''}"
+                class="w-full py-3.5 rounded-full text-sm font-bold m3-press text-white" style="background:var(--m3-amethyst);">
+                Guardar nota
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function openResetConfirmModal() {
+        document.getElementById('modal-root').innerHTML = `
+          <div class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4" data-action="modal-backdrop">
+            <div class="w-full max-w-sm m3-card-hero p-6 space-y-4 animate-sheet">
+              <h3 class="font-bold text-lg" style="color:var(--m3-danger)">¿Reiniciar todo el progreso?</h3>
+              <p class="text-xs leading-relaxed" style="color:var(--m3-text-muted)">
+                Se borrarán los capítulos marcados, versículos en progreso y racha. Tus notas de aprendizaje se conservarán intactas.
+              </p>
+              <div class="flex gap-2.5 pt-1">
+                <button type="button" data-action="close-modal" class="flex-1 py-3 rounded-full text-xs font-bold m3-press" style="background:var(--m3-surface-container); color:var(--m3-text);">Cancelar</button>
+                <button type="button" data-action="confirm-reset" class="flex-1 py-3 rounded-full text-xs font-bold text-white m3-press" style="background:var(--m3-danger);">Sí, reiniciar</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =========================================================================
+         10. PANTALLA DE CONFIGURACIÓN INICIAL (ONBOARDING)
+         ========================================================================= */
+      function renderOnboarding() {
+        const allowedMonths = getAllowedMonths(state.profile);
+        return `
+          <div class="px-5 py-7 space-y-6 animate-m3">
+            <div class="space-y-4">
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full m3-card">
+                <div class="w-6 h-6 rounded-lg overflow-hidden shrink-0">${SILVER_BIBLE_SVG}</div>
+                <span class="text-xs font-bold tracking-tight">Mi Lectura Bíblica</span>
+              </div>
+
+              <h1 class="text-3xl font-bold leading-tight">Crea tu plan de lectura</h1>
+
+              <div class="p-5 rounded-3xl relative overflow-hidden" style="background:var(--m3-primary-container); color:var(--m3-on-primary-container); box-shadow:var(--m3-specular);">
+                <span class="text-5xl font-bold leading-none opacity-20 absolute top-2 left-3 select-none">“</span>
+                <p class="text-[13px] italic font-medium leading-relaxed relative z-10 pl-3">
+                  "Feliz el que [...] disfruta con la ley de Jehová; día y noche lee su ley y medita en ella. Todo lo que él haga tendrá éxito".
+                </p>
+                <p class="text-[11px] font-bold mt-2 text-right opacity-85">(Salmo 1: 1-3)</p>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-bold">1. ¿Cómo te llamas?</label>
+              <input type="text" data-action="set-name" value="${escapeHtml(state.name)}" placeholder="Tu nombre (ej. Raúl)"
+                class="w-full px-4 py-3.5 m3-input text-sm font-medium" />
+            </div>
+
+            <div class="space-y-2.5">
+              <label class="block text-sm font-bold">2. Elige tu perfil de lectura</label>
+
+              <button type="button" data-action="onb-profile" data-value="principiante"
+                class="w-full text-left p-4 rounded-3xl m3-press border-2 transition"
+                style="${state.profile === 'principiante'
+                  ? 'border-color:var(--m3-primary); background:var(--m3-primary-container); box-shadow:var(--m3-specular), var(--m3-shadow-sm);'
+                  : 'border-color:var(--m3-outline); background:var(--m3-surface-lowest);'}">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-2xl p-1 flex items-center justify-center shrink-0" style="background:var(--m3-surface-lowest); box-shadow:var(--m3-shadow-sm);">${SEEDLING_SVG}</span>
+                    <span class="font-bold text-base">Lector principiante</span>
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-[11px] font-bold tabular-nums" style="background:var(--m3-success-container); color:var(--m3-on-success-container);">12 a 48 meses</span>
+                </div>
+                <p class="text-xs leading-relaxed" style="color:var(--m3-text-muted)">
+                  Ideal para formar el hábito sin presión. Permite marcar por capítulo completo o hasta un versículo específico e incluye temporizador por minutos. <strong style="color:var(--m3-text)">(1 Pedro 2:2)</strong>
+                </p>
+              </button>
+
+              <button type="button" data-action="onb-profile" data-value="experiencia"
+                class="w-full text-left p-4 rounded-3xl m3-press border-2 transition"
+                style="${state.profile === 'experiencia'
+                  ? 'border-color:var(--m3-primary); background:var(--m3-primary-container); box-shadow:var(--m3-specular), var(--m3-shadow-sm);'
+                  : 'border-color:var(--m3-outline); background:var(--m3-surface-lowest);'}">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-2xl p-1 flex items-center justify-center shrink-0" style="background:var(--m3-surface-lowest); box-shadow:var(--m3-shadow-sm);">${TREE_SVG}</span>
+                    <span class="font-bold text-base">Lector con experiencia</span>
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-[11px] font-bold tabular-nums" style="background:var(--m3-surface-lowest); color:var(--m3-primary);">3 a 12 meses</span>
+                </div>
+                <p class="text-xs leading-relaxed" style="color:var(--m3-text-muted)">
+                  Interfaz ágil centrada en capítulos completos para quienes ya tienen el hábito y desean leer la Biblia en un año o menos. <strong style="color:var(--m3-text)">(Hebreos 6:1)</strong>
+                </p>
+              </button>
+            </div>
+
+            <div class="space-y-2.5">
+              <label class="block text-sm font-bold">3. Período de lectura</label>
+              <div class="flex flex-wrap gap-2">
+                ${allowedMonths.map(m => `
+                  <button type="button" data-action="set-months" data-value="${m}"
+                    class="px-4 py-2.5 rounded-full text-xs font-bold tabular-nums m3-press border"
+                    style="${state.months === m
+                      ? 'background:var(--m3-primary); color:#FFFFFF; border-color:var(--m3-primary); box-shadow:var(--m3-shadow-sm);'
+                      : 'background:var(--m3-surface-lowest); color:var(--m3-text); border-color:var(--m3-outline-strong);'}">
+                    ${m} meses
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <label class="block text-sm font-bold">4. ¿Cómo deseas leer la Biblia?</label>
+              <div class="space-y-2">
+                ${[
+                  { id: 'canonico', title: 'Canónico (Oficial sbr-S)', desc: 'Orden de Génesis a Apocalipsis en las 11 secciones oficiales.' },
+                  { id: 'cronologico', title: 'Cronológico (365 días)', desc: 'Orden histórico de los sucesos, entrelazando Salmos, profetas, Evangelios y cartas.' },
+                  { id: 'tematico', title: 'Temático (Categorías sbr-S)', desc: 'Agrupado por las 11 categorías oficiales + recorridos combinados de Profetas y Cartas.' }
+                ].map(m => `
+                  <button type="button" data-action="set-mode" data-value="${m.id}"
+                    class="w-full text-left p-4 rounded-3xl m3-press border-2 transition"
+                    style="${state.mode === m.id
+                      ? 'border-color:var(--m3-primary); background:var(--m3-primary-container);'
+                      : 'border-color:var(--m3-outline); background:var(--m3-surface-lowest);'}">
+                    <div class="font-bold text-sm mb-0.5">${m.title}</div>
+                    <div class="text-xs leading-relaxed" style="color:var(--m3-text-muted)">${m.desc}</div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-bold">5. Fecha de inicio</label>
+              <input type="date" data-action="set-start-date" value="${state.startDate}"
+                class="w-full px-4 py-3.5 m3-input text-sm font-medium" />
+            </div>
+
+            <button type="button" data-action="finish-onboarding"
+              class="w-full py-4 m3-btn-primary font-bold text-base m3-press">
+              Crear mi plan
+            </button>
+          </div>
+        `;
+      }
+
+      /* =========================================================================
+         11. PESTAÑA 1: HOY (INDEPENDIENTE)
+         ========================================================================= */
+      function renderTodayTab() {
+        const schedule = getSchedule();
+        const calIdx = getCalendarDayIndex(schedule);
+        const firstPendingIdx = getFirstPendingIndex(schedule);
+        const activeIdx = Math.max(0, Math.min(schedule.length - 1, firstPendingIdx + (state.selectedDayOffset || 0)));
+        const day = schedule[activeIdx];
+        const stats = getGlobalStats();
+        const streak = calculateStreak();
+        const isBehindOrAhead = Math.abs(firstPendingIdx - calIdx) >= 2;
+        const dayDone = isDayComplete(day);
+
+        const h = new Date().getHours();
+        const greeting = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
+        const profileSvg = state.profile === 'principiante' ? SEEDLING_SVG : TREE_SVG;
+        const profileLabel = state.profile === 'principiante' ? 'Principiante' : 'Con experiencia';
+
+        const firstUnfinished = day.passages.find(p => !state.completedChapters[chapKey(p.bookId, p.chapter)]) || day.passages[0];
+        const partialV = state.partialVerses[chapKey(firstUnfinished.bookId, firstUnfinished.chapter)];
+        const resumeVerse = (state.profile === 'principiante' && partialV) ? partialV + 1 : firstUnfinished.vStart;
+        const primaryBook = BOOK_MAP[firstUnfinished.bookId];
+        const metaText = (state.profile === 'principiante' && partialV)
+          ? `Retomar desde ${primaryBook.name} ${firstUnfinished.chapter}:${resumeVerse}`
+          : `Meta: ${day.passages.map(p => p.label).join(' · ')}`;
+
+        const estMin = Math.max(3, Math.round(day.passages.reduce((acc, p) => acc + (p.vEnd - p.vStart + 1), 0) * 0.14));
+
+        return `
+          <div class="px-4 pt-5 safe-bottom space-y-4 animate-m3">
+            <!-- Encabezado -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-11 h-11 rounded-2xl overflow-hidden shrink-0">${SILVER_BIBLE_SVG}</div>
+                  <div class="min-w-0">
+                    <p class="text-[11px] font-medium uppercase tracking-wider truncate" style="color:var(--m3-text-muted)">
+                      ${new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' })}
+                    </p>
+                    <h1 class="text-xl font-bold leading-tight truncate">
+                      ${greeting}${state.name ? `, ${escapeHtml(state.name)}` : ''}
+                    </h1>
+                  </div>
+                </div>
+
+                <!-- Accesos directos a Progreso -->
+                <div class="flex items-center gap-1.5 shrink-0 tabular-nums">
+                  <button type="button" data-action="switch-tab" data-value="progreso" aria-label="Ver progreso y racha"
+                    class="px-2.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 m3-press"
+                    style="background:var(--m3-amber-container); color:var(--m3-on-amber-container);">
+                    ${FLAME_SVG}
+                    <span>${streak}d</span>
+                  </button>
+                  <button type="button" data-action="switch-tab" data-value="progreso" aria-label="Ver progreso general"
+                    class="px-2.5 py-1.5 rounded-full text-xs font-bold m3-press"
+                    style="background:var(--m3-primary-container); color:var(--m3-on-primary-container);">
+                    ${stats.pct}%
+                  </button>
+                </div>
+              </div>
+
+              <!-- Chip de plan activo -->
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full m3-card text-xs font-medium">
+                <span>Plan ${getModeLabel(state.mode)} · ${state.months} meses</span>
+                <span style="color:var(--m3-text-subtle)">·</span>
+                <span class="w-4 h-4 inline-block shrink-0">${profileSvg}</span>
+                <span class="font-bold">${profileLabel}</span>
+              </div>
+            </div>
+
+            <!-- Banner discreto de ritmo -->
+            ${isBehindOrAhead ? `
+              <div class="p-3.5 rounded-2xl flex items-center justify-between gap-3" style="background:var(--m3-primary-container); color:var(--m3-on-primary-container);">
+                <p class="text-xs font-medium leading-snug">
+                  ${firstPendingIdx < calIdx
+                    ? `Tienes ${calIdx - firstPendingIdx} día(s) pendiente(s). Puedes sincronizar tu ritmo desde hoy.`
+                    : '¡Vas adelantado en tu plan! Puedes sincronizar tu calendario desde hoy.'}
+                </p>
+                <button type="button" data-action="readjust-pace"
+                  class="px-3 py-1.5 rounded-full text-xs font-bold shrink-0 m3-press"
+                  style="background:var(--m3-surface-lowest); color:var(--m3-primary);">
+                  Reajustar
+                </button>
+              </div>
+            ` : ''}
+
+            <!-- Temporizador de sesión (SOLO visible si state.showTimer === true) -->
+            ${state.showTimer ? `
+              <div class="p-4 m3-card space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--m3-text-muted)">Temporizador de sesión</div>
+                    <div id="timer-display" class="text-2xl font-bold tabular-nums mt-0.5">
+                      ${formatTimer(timer.mode === 'countdown' ? Math.max(0, timer.targetSeconds - timer.elapsedSeconds) : timer.elapsedSeconds)}
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button id="timer-toggle-btn" type="button" data-action="timer-toggle"
+                      class="px-4 py-2 m3-btn-primary text-xs font-bold m3-press">
+                      ${timer.running ? 'Pausar' : 'Iniciar'}
+                    </button>
+                    <button type="button" data-action="timer-reset"
+                      class="px-3 py-2 rounded-full text-xs font-bold m3-press"
+                      style="background:var(--m3-surface-container); color:var(--m3-text-muted);">
+                      Reiniciar
+                    </button>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  ${[5, 10, 15, 20, 0].map(m => {
+                    const active = (m === 0 && timer.mode === 'stopwatch') || (m > 0 && timer.mode === 'countdown' && timer.targetSeconds === m * 60);
+                    return `
+                      <button type="button" data-action="timer-preset" data-value="${m}"
+                        class="px-3 py-1.5 rounded-full text-xs font-bold tabular-nums m3-press shrink-0"
+                        style="${active ? 'background:var(--m3-text); color:var(--m3-surface-lowest);' : 'background:var(--m3-surface-container); color:var(--m3-text-muted);'}">
+                        ${m === 0 ? 'Libre' : `${m} min`}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Tarjeta Hero de Lectura -->
+            <div class="p-5 m3-card-hero space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" data-action="day-nav" data-value="-1" ${activeIdx <= 0 ? 'disabled' : ''}
+                  class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold m3-press ${activeIdx <= 0 ? 'opacity-30 pointer-events-none' : ''}"
+                  style="background:var(--m3-surface-container); color:var(--m3-text);">
+                  ←
+                </button>
+                <div class="text-center space-y-1.5 min-w-0">
+                  <div class="text-xs font-medium tabular-nums" style="color:var(--m3-text-muted)">
+                    Día ${day.dayNumber} de ${schedule.length} · ${state.selectedDayOffset === 0 ? 'Hoy' : state.selectedDayOffset < 0 ? 'Día anterior' : 'Adelanto'}
+                  </div>
+                  <div class="inline-block px-3 py-1 rounded-full text-[11px] font-bold text-white truncate max-w-[210px]" style="background:${day.color}">
+                    ${escapeHtml(day.sectionTitle)}
+                  </div>
+                </div>
+                <button type="button" data-action="day-nav" data-value="1" ${activeIdx >= schedule.length - 1 ? 'disabled' : ''}
+                  class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold m3-press ${activeIdx >= schedule.length - 1 ? 'opacity-30 pointer-events-none' : ''}"
+                  style="background:var(--m3-surface-container); color:var(--m3-text);">
+                  →
+                </button>
+              </div>
+
+              <div class="text-center space-y-1.5">
+                <h2 class="text-2xl font-bold leading-snug">${day.passages.map(p => p.label).join(' · ')}</h2>
+                <p class="text-xs font-medium" style="color:var(--m3-text-muted)">~${estMin} min estimados</p>
+                <div class="inline-block px-3 py-1 rounded-full text-[11px] font-medium" style="background:var(--m3-surface-container); color:var(--m3-text-muted);">
+                  ${escapeHtml(metaText)}
+                </div>
+              </div>
+
+              <!-- Botón principal JW Library -->
+              <button type="button" data-action="open-jw" data-book="${firstUnfinished.bookId}" data-ch="${firstUnfinished.chapter}" data-v="${resumeVerse}"
+                class="w-full py-3.5 m3-btn-primary text-sm font-bold flex items-center justify-center gap-2 m3-press">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+                Leer en JW Library
+              </button>
+
+              <!-- Lista de capítulos de la sesión -->
+              <div class="space-y-2">
+                ${day.passages.map(p => {
+                  const k = chapKey(p.bookId, p.chapter);
+                  const done = Boolean(state.completedChapters[k]);
+                  const partV = state.partialVerses[k];
+                  const targetV = (state.profile === 'principiante' && partV) ? partV + 1 : p.vStart;
+                  return `
+                    <div class="p-3 rounded-2xl flex items-center justify-between gap-2 transition"
+                      style="${done
+                        ? 'background:var(--m3-success-container); border:1px solid var(--m3-success);'
+                        : 'background:var(--m3-surface-low); border:1px solid var(--m3-outline);'}">
+                      <button type="button" data-action="toggle-chapter" data-book="${p.bookId}" data-ch="${p.chapter}"
+                        class="flex items-center gap-3 min-w-0 flex-1 text-left m3-press">
+                        <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs font-bold"
+                          style="${done
+                            ? 'background:var(--m3-success); color:#FFFFFF;'
+                            : 'border:2px solid var(--m3-outline-strong); background:var(--m3-surface-lowest);'}">
+                          ${done ? '✓' : ''}
+                        </span>
+                        <div class="min-w-0">
+                          <div class="text-sm font-bold truncate ${done ? 'line-through opacity-75' : ''}">${p.label}</div>
+                          ${(!done && partV) ? `<div class="text-[11px] font-bold" style="color:var(--m3-on-amber-container)">En progreso · Hasta v. ${partV}</div>` : ''}
+                        </div>
+                      </button>
+
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        ${(state.profile === 'principiante' && !done) ? `
+                          <button type="button" data-action="open-verse-modal" data-book="${p.bookId}" data-ch="${p.chapter}"
+                            class="px-2.5 py-1.5 rounded-full text-[11px] font-bold m3-press"
+                            style="background:var(--m3-surface-lowest); color:var(--m3-text); border:1px solid var(--m3-outline-strong);">
+                            ${partV ? `v. ${partV}` : 'Hasta v...'}
+                          </button>
+                        ` : ''}
+                        <button type="button" data-action="open-jw" data-book="${p.bookId}" data-ch="${p.chapter}" data-v="${targetV}" aria-label="Abrir ${p.label} en JW Library"
+                          class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold m3-press"
+                          style="background:var(--m3-surface-lowest); color:var(--m3-primary); border:1px solid var(--m3-outline);">
+                          ↗
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <button type="button" data-action="complete-day" data-value="${activeIdx}"
+                class="w-full py-3.5 rounded-full text-sm font-bold m3-press"
+                style="${dayDone
+                  ? 'background:var(--m3-success-container); color:var(--m3-on-success-container);'
+                  : 'background:var(--m3-text); color:var(--m3-surface-lowest);'}">
+                ${dayDone ? '✓ Lectura completada (toca para desmarcar)' : 'Completar lectura de hoy'}
+              </button>
+            </div>
+
+            <!-- Tarjeta rápida de Nota de Aprendizaje -->
+            <div class="p-4 m3-card space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style="color:var(--m3-amethyst)">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/></svg>
+                  <span>Nota de aprendizaje (${primaryBook.name} ${firstUnfinished.chapter})</span>
+                </div>
+                <button type="button" data-action="switch-tab" data-value="aprendizaje" class="text-xs font-bold m3-press" style="color:var(--m3-amethyst)">
+                  Ver cuaderno →
+                </button>
+              </div>
+              <textarea id="quick-note-input" rows="2" placeholder="Anota una idea clave o lección práctica de tu lectura..."
+                class="w-full p-3 m3-input text-xs"></textarea>
+              <button type="button" data-action="save-quick-note" data-book="${firstUnfinished.bookId}" data-ch="${firstUnfinished.chapter}"
+                class="w-full py-2.5 rounded-full text-xs font-bold m3-press"
+                style="background:var(--m3-amethyst-container); color:var(--m3-on-amethyst-container);">
+                Guardar en Aprendizaje
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =========================================================================
+         12. PESTAÑA 2: PLAN (INDEPENDIENTE + BUSCADOR SIN CERRAR TECLADO)
+         ========================================================================= */
+      function buildPlanResultsHTML() {
+        const schedule = getSchedule();
+        const q = normalizeText(state.planSearch);
+
+        const filtered = schedule
+          .map((d, idx) => ({ d, idx }))
+          .filter(({ d }) => {
+            if (state.mode === 'tematico' && state.thematicSelection !== 'all') {
+              if (state.thematicSelection === 'profetas_juntados') {
+                if (d.sectionId !== 'profetas') return false;
+              } else if (state.thematicSelection === 'cartas_juntadas') {
+                if (d.sectionId !== 'pablo' && d.sectionId !== 'otros_apostoles') return false;
+              } else if (d.sectionId !== state.thematicSelection) {
+                return false;
+              }
+            }
+            const done = isDayComplete(d);
+            if (state.planFilter === 'pendientes' && done) return false;
+            if (state.planFilter === 'completadas' && !done) return false;
+            if (q) {
+              const hay = normalizeText(`dia ${d.dayNumber} ${d.sectionTitle} ${d.passages.map(p => p.label).join(' ')}`);
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+
+        const shown = filtered.slice(0, 120);
+
+        return `
+          <div class="text-xs font-medium mb-2.5 tabular-nums" style="color:var(--m3-text-muted)">
+            Mostrando ${shown.length} de ${filtered.length} sesiones (${state.months} meses)
+          </div>
+          ${shown.length === 0 ? `
+            <div class="p-8 m3-card text-center text-xs" style="color:var(--m3-text-muted)">
+              No se encontraron sesiones con ese filtro.
+            </div>
+          ` : `
+            <div class="space-y-2.5">
+              ${shown.map(({ d, idx }) => {
+                const done = isDayComplete(d);
+                const partial = isDayPartial(d);
+                const firstP = d.passages[0];
+                return `
+                  <div class="p-3.5 m3-card flex items-center justify-between gap-2.5">
+                    <button type="button" data-action="jump-day" data-value="${idx}" class="min-w-0 flex-1 text-left m3-press">
+                      <div class="text-[11px] font-medium truncate" style="color:var(--m3-text-muted)">
+                        Día ${d.dayNumber} · ${escapeHtml(d.sectionTitle)}
+                      </div>
+                      <div class="text-sm font-bold truncate mt-0.5 ${done ? 'line-through opacity-65' : ''}">
+                        ${d.passages.map(p => p.label).join(' · ')}
+                      </div>
+                      ${partial ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:var(--m3-amber-container); color:var(--m3-on-amber-container);">En progreso</span>` : ''}
+                    </button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" data-action="open-jw" data-book="${firstP.bookId}" data-ch="${firstP.chapter}" data-v="${firstP.vStart}"
+                        class="px-2.5 py-1.5 rounded-full text-[11px] font-bold m3-press"
+                        style="background:var(--m3-primary-container); color:var(--m3-on-primary-container);">
+                        JW
+                      </button>
+                      <button type="button" data-action="complete-day" data-value="${idx}" aria-label="Marcar día ${d.dayNumber}"
+                        class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold m3-press"
+                        style="${done
+                          ? 'background:var(--m3-success); color:#FFFFFF;'
+                          : 'border:2px solid var(--m3-outline-strong); background:var(--m3-surface-low);'}">
+                        ${done ? '✓' : ''}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        `;
+      }
+
+      function buildBooksResultsHTML() {
+        const q = normalizeText(state.booksSearch);
+        const matches = (b) => !q || normalizeText(`${b.name} ${b.abbr}`).includes(q);
+        const hbBooks = BOOKS.filter(b => b.t === 'hb' && matches(b));
+        const grBooks = BOOKS.filter(b => b.t === 'gr' && matches(b));
+
+        const renderGrid = (title, list) => {
+          if (!list.length) return '';
+          return `
+            <div class="space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider px-1" style="color:var(--m3-text-muted)">${title}</h3>
+              <div class="grid grid-cols-2 gap-2.5">
+                ${list.map(b => {
+                  let done = 0;
+                  for (let c = 1; c <= b.ch; c++) if (state.completedChapters[chapKey(b.id, c)]) done++;
+                  const pct = Math.round((done / b.ch) * 100);
+                  return `
+                    <button type="button" data-action="open-book-modal" data-book="${b.id}"
+                      class="p-3.5 m3-card text-left space-y-2 m3-press">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="font-bold text-sm truncate">${b.name}</span>
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md" style="background:var(--m3-surface-container); color:var(--m3-text-muted)">${b.abbr}</span>
+                      </div>
+                      <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--m3-surface-container)">
+                        <div class="h-full rounded-full" style="width:${pct}%; background:${pct === 100 ? 'var(--m3-success)' : 'var(--m3-primary)'}"></div>
+                      </div>
+                      <div class="flex items-center justify-between text-[11px] tabular-nums" style="color:var(--m3-text-muted)">
+                        <span>${done}/${b.ch}</span>
+                        <span class="font-bold">${pct}%</span>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        };
+
+        const html = renderGrid('ESCRITURAS HEBREOARAMEAS', hbBooks) + renderGrid('ESCRITURAS GRIEGAS CRISTIANAS', grBooks);
+        return html || `<div class="p-8 m3-card text-center text-xs" style="color:var(--m3-text-muted)">No se encontraron libros con "${escapeHtml(state.booksSearch)}".</div>`;
+      }
+
+      function renderPlanTab() {
+        const isBooks = state.planSubView === 'libros';
+        let thematicChips = '';
+        if (!isBooks && state.mode === 'tematico') {
+          const themes = [
+            { id: 'all', label: 'Todos los temas', color: 'var(--m3-text)' },
+            ...CANONICAL_SECTIONS.map(s => ({ id: s.id, label: s.title, color: s.color })),
+            { id: 'profetas_juntados', label: 'Todos los Profetas', color: '#6A44B8' },
+            { id: 'cartas_juntadas', label: 'Todas las Cartas', color: '#16A34A' }
+          ];
+          thematicChips = `
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              ${themes.map(t => {
+                const active = state.thematicSelection === t.id;
+                return `
+                  <button type="button" data-action="set-thematic" data-value="${t.id}"
+                    class="px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap m3-press border"
+                    style="${active
+                      ? `background:${t.color}; color:#FFFFFF; border-color:${t.color};`
+                      : 'background:var(--m3-surface-lowest); color:var(--m3-text); border-color:var(--m3-outline-strong);'}">
+                    ${escapeHtml(t.label)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="px-4 pt-5 safe-bottom space-y-4 animate-m3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h1 class="text-2xl font-bold leading-tight">Plan de lectura</h1>
+                <p class="text-xs font-medium mt-0.5" style="color:var(--m3-text-muted)">
+                  ${getModeLabel(state.mode)} · ${state.months} meses
+                </p>
+              </div>
+              <div class="m3-segmented flex shrink-0">
+                <button type="button" data-action="plan-subview" data-value="programa"
+                  class="px-3.5 py-1.5 text-xs font-bold m3-seg-btn ${!isBooks ? 'active' : ''}">
+                  Programa
+                </button>
+                <button type="button" data-action="plan-subview" data-value="libros"
+                  class="px-3.5 py-1.5 text-xs font-bold m3-seg-btn ${isBooks ? 'active' : ''}">
+                  66 Libros
+                </button>
+              </div>
+            </div>
+
+            ${!isBooks ? `
+              <input type="search" data-action="plan-search" value="${escapeHtml(state.planSearch)}"
+                placeholder="Buscar libro, capítulo o día (ej. Mateo, Salmos, Día 15)..."
+                class="w-full px-4 py-3 m3-input text-xs font-medium" />
+              ${thematicChips}
+              <div class="flex gap-1.5">
+                ${[
+                  { id: 'todas', label: 'Todas' },
+                  { id: 'pendientes', label: 'Pendientes' },
+                  { id: 'completadas', label: 'Completadas' }
+                ].map(f => `
+                  <button type="button" data-action="set-plan-filter" data-value="${f.id}"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-bold m3-press border"
+                    style="${state.planFilter === f.id
+                      ? 'background:var(--m3-text); color:var(--m3-surface-lowest); border-color:var(--m3-text);'
+                      : 'background:var(--m3-surface-lowest); color:var(--m3-text-muted); border-color:var(--m3-outline-strong);'}">
+                    ${f.label}
+                  </button>
+                `).join('')}
+              </div>
+              <div id="plan-results">${buildPlanResultsHTML()}</div>
+            ` : `
+              <input type="search" data-action="books-search" value="${escapeHtml(state.booksSearch)}"
+                placeholder="Buscar libro de la Biblia (ej. Génesis, Mateo, Salmos)..."
+                class="w-full px-4 py-3 m3-input text-xs font-medium" />
+              <div id="books-results" class="space-y-5">${buildBooksResultsHTML()}</div>
+            `}
+          </div>
+        `;
+      }
+
+      /* =========================================================================
+         13. PESTAÑA 3: APRENDIZAJE (INDEPENDIENTE + BUSCADOR SIN CERRAR TECLADO)
+         ========================================================================= */
+      function buildNotesResultsHTML() {
+        const q = normalizeText(state.notesSearch);
+        let list = [...state.learningNotes];
+
+        if (state.notesBookFilter !== 'all') {
+          list = list.filter(n => Number(n.bookId) === Number(state.notesBookFilter));
+        }
+        if (q) {
+          list = list.filter(n => {
+            const b = BOOK_MAP[n.bookId];
+            const hay = normalizeText(`${b ? b.name : ''} ${n.chapter} ${n.verse || ''} ${n.text}`);
+            return hay.includes(q);
+          });
+        }
+
+        if (state.notesSort === 'biblico') {
+          list.sort((a, b) => (a.bookId - b.bookId) || (a.chapter - b.chapter));
+        } else {
+          list.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+        }
+
+        if (!list.length) {
+          return `
+            <div class="p-8 m3-card text-center space-y-2">
+              <p class="text-sm font-bold">Tu cuaderno de aprendizaje está listo</p>
+              <p class="text-xs leading-relaxed" style="color:var(--m3-text-muted)">
+                Guarda lecciones, perlas espirituales y aplicaciones prácticas de cada capítulo que leas.
+              </p>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="space-y-3">
+            ${list.map(n => {
+              const b = BOOK_MAP[n.bookId];
+              const ref = `${b ? b.name : 'Libro'} ${n.chapter}${n.verse ? ':' + n.verse : ''}`;
+              const dateStr = n.updatedAt ? new Date(n.updatedAt).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+              return `
+                <div class="p-4 m3-card space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-full text-xs font-bold" style="background:var(--m3-amethyst-container); color:var(--m3-on-amethyst-container);">
+                      ${escapeHtml(ref)}
+                    </span>
+                    <span class="text-[11px]" style="color:var(--m3-text-muted)">${escapeHtml(dateStr)}</span>
+                  </div>
+                  <p class="text-sm leading-relaxed whitespace-pre-wrap">${escapeHtml(n.text)}</p>
+                  <div class="flex items-center justify-end gap-2 pt-1" style="border-top:1px solid var(--m3-outline)">
+                    <button type="button" data-action="open-jw" data-book="${n.bookId}" data-ch="${n.chapter}" data-v="${parseInt(n.verse, 10) || 1}"
+                      class="px-2.5 py-1 rounded-full text-[11px] font-bold m3-press"
+                      style="background:var(--m3-primary-container); color:var(--m3-on-primary-container);">
+                      JW
+                    </button>
+                    <button type="button" data-action="edit-note" data-id="${escapeHtml(n.id)}"
+                      class="px-2.5 py-1 rounded-full text-[11px] font-bold m3-press"
+                      style="background:var(--m3-surface-container); color:var(--m3-text);">
+                      Editar
+                    </button>
+                    <button type="button" data-action="delete-note" data-id="${escapeHtml(n.id)}"
+                      class="px-2.5 py-1 rounded-full text-[11px] font-bold m3-press"
+                      style="background:var(--m3-danger-container); color:var(--m3-danger);">
+                      Eliminar
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderLearningTab() {
+        const booksWithNotes = Array.from(new Set(state.learningNotes.map(n => Number(n.bookId))))
+          .map(id => BOOK_MAP[id])
+          .filter(Boolean)
+          .sort((a, b) => a.id - b.id);
+
+        return `
+          <div class="px-4 pt-5 safe-bottom space-y-4 animate-m3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" style="background:var(--m3-amethyst-container); color:var(--m3-amethyst);">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 22 8.5 9 12 3 15.5 9 12 22"/></svg>
+                </div>
+                <div>
+                  <h1 class="text-2xl font-bold leading-tight">Aprendizaje</h1>
+                  <p class="text-xs" style="color:var(--m3-text-muted)">${state.learningNotes.length} nota(s) guardadas</p>
+                </div>
+              </div>
+              <button type="button" data-action="open-note-modal" data-book="40" data-ch="1"
+                class="px-3.5 py-2 rounded-full text-xs font-bold text-white m3-press" style="background:var(--m3-amethyst);">
+                + Nueva nota
+              </button>
+            </div>
+
+            <input type="search" data-action="notes-search" value="${escapeHtml(state.notesSearch)}"
+              placeholder="Buscar en tus notas o por libro..."
+              class="w-full px-4 py-3 m3-input text-xs font-medium" />
+
+            <div class="flex items-center justify-between gap-2">
+              <div class="m3-segmented flex">
+                <button type="button" data-action="notes-sort" data-value="biblico"
+                  class="px-3 py-1.5 text-xs font-bold m3-seg-btn ${state.notesSort === 'biblico' ? 'active' : ''}">
+                  Orden bíblico
+                </button>
+                <button type="button" data-action="notes-sort" data-value="recientes"
+                  class="px-3 py-1.5 text-xs font-bold m3-seg-btn ${state.notesSort === 'recientes' ? 'active' : ''}">
+                  Más recientes
+                </button>
+              </div>
+              <button type="button" data-action="copy-notes"
+                class="px-3 py-1.5 rounded-full text-xs font-bold m3-press"
+                style="background:var(--m3-surface-container); color:var(--m3-text);">
+                Copiar .txt
+              </button>
+            </div>
+
+            ${booksWithNotes.length > 0 ? `
+              <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+                <button type="button" data-action="notes-book-filter" data-value="all"
+                  class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap m3-press"
+                  style="${state.notesBookFilter === 'all' ? 'background:var(--m3-amethyst); color:#FFFFFF;' : 'background:var(--m3-surface-container); color:var(--m3-text-muted);'}">
+                  Todos
+                </button>
+                ${booksWithNotes.map(b => `
+                  <button type="button" data-action="notes-book-filter" data-value="${b.id}"
+                    class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap m3-press"
+                    style="${Number(state.notesBookFilter) === b.id ? 'background:var(--m3-amethyst); color:#FFFFFF;' : 'background:var(--m3-surface-container); color:var(--m3-text-muted);'}">
+                    ${b.name}
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <div id="notes-results">${buildNotesResultsHTML()}</div>
+          </div>
+        `;
+      }
+
+      /* =========================================================================
+         14. PESTAÑA 4: PROGRESO (INDEPENDIENTE + FLAMITA SINCRONIZADA)
+         ========================================================================= */
+      function renderProgressTab() {
+        const stats = getGlobalStats();
+        const streak = calculateStreak();
+        const pctNum = parseFloat(stats.pct);
+        const radius = 44;
+        const circ = 2 * Math.PI * radius;
+        const offset = circ - (pctNum / 100) * circ;
+
+        const actSet = new Set(state.activityDates);
+        const dayLetters = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+        const last7 = [];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const iso = d.toISOString().slice(0, 10);
+          last7.push({ letter: dayLetters[d.getDay()], active: actSet.has(iso) });
+        }
+
+        const hbPct = ((stats.hb / 929) * 100).toFixed(1);
+        const grPct = ((stats.gr / 260) * 100).toFixed(1);
+
+        return `
+          <div class="px-4 pt-5 safe-bottom space-y-4 animate-m3">
+            <div>
+              <h1 class="text-2xl font-bold leading-tight">Progreso</h1>
+              <p class="text-xs mt-0.5" style="color:var(--m3-text-muted)">Resumen general de tu lectura bíblica</p>
+            </div>
+
+            <!-- Tarjeta Hero con Anillo SVG + Píldora de Racha con FLAME_SVG -->
+            <div class="p-5 m3-card-hero flex items-center gap-5">
+              <div class="relative w-28 h-28 shrink-0">
+                <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="${radius}" fill="none" stroke="var(--m3-surface-container)" stroke-width="9" />
+                  <circle cx="50" cy="50" r="${radius}" fill="none" stroke="var(--m3-primary)" stroke-width="9"
+                    stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="text-xl font-bold tabular-nums">${stats.pct}%</span>
+                  <span class="text-[10px] font-medium" style="color:var(--m3-text-muted)">Completado</span>
+                </div>
+              </div>
+
+              <div class="space-y-2 min-w-0">
+                <div>
+                  <div class="text-xl font-bold tabular-nums">${stats.total} / 1,189</div>
+                  <div class="text-xs" style="color:var(--m3-text-muted)">capítulos leídos</div>
+                </div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tabular-nums"
+                  style="background:var(--m3-amber-container); color:var(--m3-on-amber-container);">
+                  ${FLAME_SVG}
+                  <span>Racha: ${streak} ${streak === 1 ? 'día' : 'días'}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Últimos 7 días -->
+            <div class="p-4 m3-card space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--m3-text-muted)">Últimos 7 días</div>
+              <div class="grid grid-cols-7 gap-2 text-center">
+                ${last7.map(item => `
+                  <div class="flex flex-col items-center gap-1.5">
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold"
+                      style="${item.active
+                        ? 'background:var(--m3-success); color:#FFFFFF;'
+                        : 'background:var(--m3-surface-container); color:var(--m3-text-subtle);'}">
+                      ${item.active ? '✓' : '·'}
+                    </div>
+                    <span class="text-[11px] font-bold" style="color:var(--m3-text-muted)">${item.letter}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Escrituras Hebreoarameas y Griegas Cristianas -->
+            <div class="p-4 m3-card space-y-4">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-bold tabular-nums">
+                  <span>ESCRITURAS HEBREOARAMEAS</span>
+                  <span>${stats.hb} / 929 (${hbPct}%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full overflow-hidden" style="background:var(--m3-surface-container)">
+                  <div class="h-full rounded-full" style="width:${hbPct}%; background:var(--m3-primary)"></div>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-bold tabular-nums">
+                  <span>ESCRITURAS GRIEGAS CRISTIANAS</span>
+                  <span>${stats.gr} / 260 (${grPct}%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full overflow-hidden" style="background:var(--m3-surface-container)">
+                  <div class="h-full rounded-full" style="width:${grPct}%; background:var(--m3-success)"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 11 Secciones Oficiales (sbr-S) -->
+            <div class="p-4 m3-card space-y-3.5">
+              <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--m3-text-muted)">Secciones oficiales (sbr-S)</div>
+              ${CANONICAL_SECTIONS.map(sec => {
+                let totalSec = 0, doneSec = 0;
+                sec.books.forEach(bId => {
+                  const b = BOOK_MAP[bId];
+                  totalSec += b.ch;
+                  for (let c = 1; c <= b.ch; c++) if (state.completedChapters[chapKey(bId, c)]) doneSec++;
+                });
+                const secPct = Math.round((doneSec / totalSec) * 100);
+                return `
+                  <div class="space-y-1">
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <span class="font-bold truncate">${escapeHtml(sec.title)}</span>
+                      <span class="tabular-nums shrink-0" style="color:var(--m3-text-muted)">${doneSec}/${totalSec} (${secPct}%)</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full overflow-hidden" style="background:var(--m3-surface-container)">
+                      <div class="h-full rounded-full" style="width:${secPct}%; background:${sec.color}"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      /* =========================================================================
+         15. PESTAÑA 5: AJUSTES (INDEPENDIENTE)
+         ========================================================================= */
+      function renderSettingsTab() {
+        const allowedMonths = getAllowedMonths(state.profile);
+        const themeDesc = state.theme === 'system'
+          ? `Automático según el dispositivo (${getEffectiveTheme() === 'dark' ? 'Oscuro' : 'Claro'})`
+          : state.theme === 'dark' ? 'Modo oscuro fijo' : 'Modo claro fijo';
+
+        return `
+          <div class="px-4 pt-5 safe-bottom space-y-4 animate-m3">
+            <div>
+              <h1 class="text-2xl font-bold leading-tight">Ajustes</h1>
+              <p class="text-xs mt-0.5" style="color:var(--m3-text-muted)">Personaliza tu plan y preferencias sin perder tu avance</p>
+            </div>
+
+            <!-- Configuración del plan -->
+            <div class="p-4 m3-card space-y-4">
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold" style="color:var(--m3-text-muted)">Tu nombre</label>
+                <input type="text" data-action="set-name" value="${escapeHtml(state.name)}" placeholder="Tu nombre"
+                  class="w-full px-3.5 py-2.5 m3-input text-sm font-medium" />
+              </div>
+
+              <div class="space-y-2">
+                <label class="block text-xs font-bold" style="color:var(--m3-text-muted)">Perfil de lectura</label>
+
+                <button type="button" data-action="settings-profile" data-value="principiante"
+                  class="w-full text-left p-3 rounded-2xl border-2 flex items-center gap-3 m3-press"
+                  style="${state.profile === 'principiante'
+                    ? 'border-color:var(--m3-primary); background:var(--m3-primary-container);'
+                    : 'border-color:var(--m3-outline); background:var(--m3-surface-low);'}">
+                  <span class="w-7 h-7 shrink-0">${SEEDLING_SVG}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold">Lector principiante (1 Pedro 2:2)</div>
+                    <div class="text-[11px]" style="color:var(--m3-text-muted)">12 a 48 meses · Avance por versículos y capítulos</div>
+                  </div>
+                </button>
+
+                <button type="button" data-action="settings-profile" data-value="experiencia"
+                  class="w-full text-left p-3 rounded-2xl border-2 flex items-center gap-3 m3-press"
+                  style="${state.profile === 'experiencia'
+                    ? 'border-color:var(--m3-primary); background:var(--m3-primary-container);'
+                    : 'border-color:var(--m3-outline); background:var(--m3-surface-low);'}">
+                  <span class="w-7 h-7 shrink-0">${TREE_SVG}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold">Lector con experiencia (Hebreos 6:1)</div>
+                    <div class="text-[11px]" style="color:var(--m3-text-muted)">3 a 12 meses · Avance ágil por capítulos completos</div>
+                  </div>
+                </button>
+              </div>
+
+              <div class="space-y-2">
+                <label class="block text-xs font-bold" style="color:var(--m3-text-muted)">Período de lectura</label>
+                <div class="flex flex-wrap gap-1.5">
+                  ${allowedMonths.map(m => `
+                    <button type="button" data-action="set-months" data-value="${m}"
+                      class="px-3.5 py-2 rounded-full text-xs font-bold tabular-nums m3-press border"
+                      style="${state.months === m
+                        ? 'background:var(--m3-primary); color:#FFFFFF; border-color:var(--m3-primary);'
+                        : 'background:var(--m3-surface-low); color:var(--m3-text); border-color:var(--m3-outline-strong);'}">
+                      ${m} meses
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <label class="block text-xs font-bold" style="color:var(--m3-text-muted)">Modo de lectura</label>
+                <div class="grid grid-cols-3 gap-1.5">
+                  ${[
+                    { id: 'canonico', label: 'Canónico' },
+                    { id: 'cronologico', label: 'Cronológico' },
+                    { id: 'tematico', label: 'Temático' }
+                  ].map(m => `
+                    <button type="button" data-action="set-mode" data-value="${m.id}"
+                      class="py-2.5 rounded-full text-xs font-bold m3-press border"
+                      style="${state.mode === m.id
+                        ? 'background:var(--m3-primary); color:#FFFFFF; border-color:var(--m3-primary);'
+                        : 'background:var(--m3-surface-low); color:var(--m3-text); border-color:var(--m3-outline-strong);'}">
+                      ${m.label}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold" style="color:var(--m3-text-muted)">Fecha de inicio</label>
+                <div class="flex items-center gap-2">
+                  <input type="date" data-action="set-start-date" value="${state.startDate}"
+                    class="flex-1 px-3.5 py-2.5 m3-input text-xs font-medium" />
+                  <button type="button" data-action="readjust-pace"
+                    class="px-3.5 py-2.5 rounded-full text-xs font-bold m3-press shrink-0"
+                    style="background:var(--m3-primary-container); color:var(--m3-on-primary-container);">
+                    Reajustar ritmo
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Apariencia y Temporizador -->
+            <div class="p-4 m3-card space-y-4">
+              <div class="space-y-2">
+                <div>
+                  <div class="font-bold text-sm">Apariencia</div>
+                  <div class="text-xs" style="color:var(--m3-text-muted)">${themeDesc}</div>
+                </div>
+                <div class="m3-segmented grid grid-cols-3">
+                  ${[
+                    { id: 'system', label: 'Sistema' },
+                    { id: 'light', label: 'Claro' },
+                    { id: 'dark', label: 'Oscuro' }
+                  ].map(t => `
+                    <button type="button" data-action="set-theme" data-value="${t.id}"
+                      class="py-2 text-xs font-bold m3-seg-btn ${state.theme === t.id ? 'active' : ''}">
+                      ${t.label}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="pt-3 flex items-center justify-between gap-3" style="border-top:1px solid var(--m3-outline)">
+                <div>
+                  <div class="font-bold text-sm">Temporizador en pantalla principal</div>
+                  <div class="text-xs leading-relaxed mt-0.5" style="color:var(--m3-text-muted)">
+                    Al activarlo o desactivarlo aquí se muestra u oculta el cronómetro en la pantalla Hoy para mantenerla limpia.
+                  </div>
+                </div>
+                <button type="button" role="switch" aria-checked="${state.showTimer ? 'true' : 'false'}"
+                  data-action="toggle-timer-setting" class="m3-switch">
+                  <span class="m3-switch-thumb">
+                    ${state.showTimer ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Respaldo y datos (Íconos SVG minimalistas de trazo fino) -->
+            <div class="p-4 m3-card space-y-2.5">
+              <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--m3-text-muted)">Respaldo y datos</div>
+
+              <button type="button" data-action="export-json"
+                class="w-full py-3 px-4 rounded-2xl text-xs font-bold flex items-center justify-center gap-2.5 m3-press"
+                style="background:var(--m3-surface-low); color:var(--m3-text); border:1px solid var(--m3-outline);">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Exportar respaldo (.json)
+              </button>
+
+              <button type="button" data-action="import-json"
+                class="w-full py-3 px-4 rounded-2xl text-xs font-bold flex items-center justify-center gap-2.5 m3-press"
+                style="background:var(--m3-surface-low); color:var(--m3-text); border:1px solid var(--m3-outline);">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Importar respaldo (.json)
+              </button>
+
+              <button type="button" data-action="copy-summary"
+                class="w-full py-3 px-4 rounded-2xl text-xs font-bold flex items-center justify-center gap-2.5 m3-press"
+                style="background:var(--m3-surface-low); color:var(--m3-text); border:1px solid var(--m3-outline);">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                Copiar resumen de progreso (.txt)
+              </button>
+
+              <button type="button" data-action="open-reset-modal"
+                class="w-full py-3 px-4 rounded-2xl text-xs font-bold flex items-center justify-center gap-2.5 m3-press"
+                style="background:var(--m3-danger-container); color:var(--m3-danger);">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+                Reiniciar progreso
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =========================================================================
+         16. PÍLDORA FLOTANTE INFERIOR (5 PESTAÑAS)
+         ========================================================================= */
+      function renderBottomNav() {
+        const tabs = [
+          {
+            id: 'hoy',
+            label: 'Hoy',
+            activeBg: 'var(--m3-primary-container)',
+            activeColor: 'var(--m3-on-primary-container)',
+            icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>`
+          },
+          {
+            id: 'plan',
+            label: 'Plan',
+            activeBg: 'var(--m3-primary-container)',
+            activeColor: 'var(--m3-on-primary-container)',
+            icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`
+          },
+          {
+            id: 'aprendizaje',
+            label: 'Aprendizaje',
+            activeBg: 'var(--m3-amethyst-container)',
+            activeColor: 'var(--m3-on-amethyst-container)',
+            icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 22 8.5 9 12 3 15.5 9 12 22"/></svg>`
+          },
+          {
+            id: 'progreso',
+            label: 'Progreso',
+            activeBg: 'var(--m3-primary-container)',
+            activeColor: 'var(--m3-on-primary-container)',
+            icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`
+          },
+          {
+            id: 'ajustes',
+            label: 'Ajustes',
+            activeBg: 'var(--m3-primary-container)',
+            activeColor: 'var(--m3-on-primary-container)',
+            icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>`
+          }
+        ];
+
+        return `
+          <nav class="m3-floating-dock" aria-label="Navegación principal">
+            <div class="grid grid-cols-5 gap-1">
+              ${tabs.map(t => {
+                const active = state.activeTab === t.id;
+                return `
+                  <button type="button" data-action="switch-tab" data-value="${t.id}"
+                    class="m3-dock-item ${active ? 'active' : ''}"
+                    style="background:${active ? t.activeBg : 'transparent'}; color:${active ? t.activeColor : 'var(--m3-text-muted)'}">
+                    ${t.icon}
+                    <span class="text-[10px] leading-tight ${active ? 'font-bold' : 'font-medium'}">${t.label}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </nav>
+        `;
+      }
+
+      /* =========================================================================
+         17. RENDER PRINCIPAL
+         ========================================================================= */
+      function render() {
+        const app = document.getElementById('app');
+        if (!app) return;
+
+        if (!state.onboarded) {
+          app.innerHTML = renderOnboarding();
+          return;
+        }
+
+        let content = '';
+        if (state.activeTab === 'hoy') content = renderTodayTab();
+        else if (state.activeTab === 'plan') content = renderPlanTab();
+        else if (state.activeTab === 'aprendizaje') content = renderLearningTab();
+        else if (state.activeTab === 'progreso') content = renderProgressTab();
+        else content = renderSettingsTab();
+
+        app.innerHTML = content + renderBottomNav();
+      }
+
+      /* =========================================================================
+         18. DELEGACIÓN CENTRALIZADA DE EVENTOS (CLICK, INPUT, CHANGE)
+         ========================================================================= */
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+
+        const action = target.dataset.action;
+        const val = target.dataset.value;
+
+        switch (action) {
+          case 'modal-backdrop':
+            if (e.target === target) closeModal();
+            break;
+          case 'close-modal':
+            closeModal();
+            break;
+          case 'onb-profile':
+            changeProfile(val, true);
+            break;
+          case 'settings-profile':
+            changeProfile(val, false);
+            break;
+          case 'set-months':
+            state.months = Number(val);
+            saveState();
+            render();
+            break;
+          case 'set-mode':
+            state.mode = val;
+            saveState();
+            render();
+            break;
+          case 'finish-onboarding':
+            state.onboarded = true;
+            state.activeTab = 'hoy';
+            state.showTimer = (state.profile === 'principiante');
+            saveState();
+            render();
+            try { window.scrollTo(0, 0); } catch (err) {}
+            break;
+          case 'switch-tab':
+            state.activeTab = val || 'hoy';
+            saveState();
+            render();
+            try { window.scrollTo(0, 0); } catch (err) {}
+            break;
+          case 'readjust-pace':
+            readjustPaceFromToday();
+            break;
+          case 'timer-toggle':
+            if (timer.running) pauseTimer();
+            else startTimer();
+            break;
+          case 'timer-reset':
+            resetTimer();
+            break;
+          case 'timer-preset':
+            setTimerPreset(Number(val));
+            render();
+            break;
+          case 'day-nav':
+            state.selectedDayOffset = (state.selectedDayOffset || 0) + Number(val);
+            render();
+            break;
+          case 'open-jw':
+            openInJwLibrary(Number(target.dataset.book), Number(target.dataset.ch), Number(target.dataset.v) || 1);
+            break;
+          case 'toggle-chapter':
+            toggleChapterComplete(Number(target.dataset.book), Number(target.dataset.ch));
+            break;
+          case 'open-verse-modal':
+            openVerseModal(Number(target.dataset.book), Number(target.dataset.ch));
+            break;
+          case 'save-verse': {
+            const numEl = document.getElementById('verse-num');
+            savePartialVerse(Number(target.dataset.book), Number(target.dataset.ch), numEl ? numEl.value : 1);
+            break;
+          }
+          case 'save-verse-full':
+            savePartialVerse(Number(target.dataset.book), Number(target.dataset.ch), Number(target.dataset.max));
+            break;
+          case 'complete-day':
+            completeDay(Number(val));
+            break;
+          case 'save-quick-note': {
+            const ta = document.getElementById('quick-note-input');
+            if (!ta || !ta.value.trim()) {
+              showToast('Escribe tu aprendizaje primero');
+            } else {
+              upsertNote(Number(target.dataset.book), Number(target.dataset.ch), '', ta.value, null);
+            }
+            break;
+          }
+          case 'plan-subview':
+            state.planSubView = val;
+            saveState();
+            render();
+            break;
+          case 'set-thematic':
+            state.thematicSelection = val;
+            render();
+            break;
+          case 'set-plan-filter':
+            state.planFilter = val;
+            render();
+            break;
+          case 'jump-day': {
+            const schedule = getSchedule();
+            const baseIdx = getFirstPendingIndex(schedule);
+            state.selectedDayOffset = Number(val) - baseIdx;
+            state.activeTab = 'hoy';
+            saveState();
+            render();
+            try { window.scrollTo(0, 0); } catch (err) {}
+            break;
+          }
+          case 'open-book-modal':
+            openBookModal(Number(target.dataset.book));
+            break;
+          case 'toggle-book-chapter':
+            toggleChapterComplete(Number(target.dataset.book), Number(target.dataset.ch));
+            openBookModal(Number(target.dataset.book));
+            break;
+          case 'open-note-modal':
+            closeModal();
+            openNoteModal(null, Number(target.dataset.book) || 40, Number(target.dataset.ch) || 1);
+            break;
+          case 'edit-note':
+            openNoteModal(target.dataset.id);
+            break;
+          case 'save-note-modal': {
+            const bSel = document.getElementById('note-book-sel');
+            const chIn = document.getElementById('note-ch-in');
+            const vIn = document.getElementById('note-verse-in');
+            const txtIn = document.getElementById('note-text-in');
+            upsertNote(bSel.value, chIn.value, vIn.value, txtIn.value, target.dataset.id || null);
+            break;
+          }
+          case 'delete-note':
+            state.learningNotes = state.learningNotes.filter(n => n.id !== target.dataset.id);
+            saveState();
+            showToast('Nota eliminada');
+            if (state.activeTab === 'aprendizaje') {
+              const c = document.getElementById('notes-results');
+              if (c) c.innerHTML = buildNotesResultsHTML();
+            } else {
+              render();
+            }
+            break;
+          case 'notes-sort':
+            state.notesSort = val;
+            render();
+            break;
+          case 'notes-book-filter':
+            state.notesBookFilter = val;
+            render();
+            break;
+          case 'copy-notes': {
+            if (!state.learningNotes.length) {
+              showToast('Aún no tienes notas guardadas');
+            } else {
+              const lines = state.learningNotes.map(n => {
+                const b = BOOK_MAP[n.bookId];
+                return `• ${b ? b.name : 'Libro'} ${n.chapter}${n.verse ? ':' + n.verse : ''}\n  ${n.text}`;
+              });
+              copyTextToClipboard(`Cuaderno de Aprendizaje — Mi Lectura Bíblica\n\n${lines.join('\n\n')}`, 'Notas copiadas (.txt)');
+            }
+            break;
+          }
+          case 'set-theme':
+            state.theme = val;
+            saveState();
+            applyTheme();
+            render();
+            break;
+          case 'toggle-timer-setting':
+            state.showTimer = !state.showTimer;
+            if (!state.showTimer && timer.running) pauseTimer();
+            saveState();
+            render();
+            break;
+          case 'export-json':
+            try {
+              const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `mi-lectura-biblica-${getTodayISO()}.json`;
+              a.click();
+              URL.revokeObjectURL(url);
+              showToast('Respaldo (.json) descargado');
+            } catch (err) {
+              showToast('No se pudo exportar');
+            }
+            break;
+          case 'import-json': {
+            const inp = document.getElementById('import-file-input');
+            if (inp) inp.click();
+            break;
+          }
+          case 'copy-summary': {
+            const stats = getGlobalStats();
+            const profileTxt = state.profile === 'principiante' ? 'Lector principiante (1 Pedro 2:2)' : 'Lector con experiencia (Hebreos 6:1)';
+            const txt = [
+              'Mi Lectura Bíblica — Resumen de progreso',
+              `Lector: ${state.name || 'Sin nombre'} (${profileTxt})`,
+              `Plan: ${getModeLabel(state.mode)} · ${state.months} meses`,
+              `Avance total: ${stats.total} / ${TOTAL_CHAPTERS} capítulos (${stats.pct}%)`,
+              `Escrituras Hebreoarameas: ${stats.hb} / 929`,
+              `Escrituras Griegas Cristianas: ${stats.gr} / 260`,
+              `Racha actual: ${calculateStreak()} días`,
+              `Notas de aprendizaje: ${state.learningNotes.length}`
+            ].join('\n');
+            copyTextToClipboard(txt, 'Resumen copiado (.txt)');
+            break;
+          }
+          case 'open-reset-modal':
+            openResetConfirmModal();
+            break;
+          case 'confirm-reset':
+            state.completedChapters = {};
+            state.partialVerses = {};
+            state.activityDates = [];
+            state.selectedDayOffset = 0;
+            saveState();
+            closeModal();
+            showToast('Progreso reiniciado');
+            render();
+            break;
+        }
+      });
+
+      document.addEventListener('input', (e) => {
+        const target = e.target;
+        const action = target.dataset ? target.dataset.action : null;
+        if (!action) return;
+
+        if (action === 'set-name') {
+          state.name = target.value;
+          saveState();
+        } else if (action === 'plan-search') {
+          state.planSearch = target.value;
+          const c = document.getElementById('plan-results');
+          if (c) c.innerHTML = buildPlanResultsHTML();
+        } else if (action === 'books-search') {
+          state.booksSearch = target.value;
+          const c = document.getElementById('books-results');
+          if (c) c.innerHTML = buildBooksResultsHTML();
+        } else if (action === 'notes-search') {
+          state.notesSearch = target.value;
+          const c = document.getElementById('notes-results');
+          if (c) c.innerHTML = buildNotesResultsHTML();
+        } else if (action === 'sync-verse-range') {
+          const lbl = document.getElementById('verse-val-label');
+          const num = document.getElementById('verse-num');
+          if (lbl) lbl.textContent = 'Hasta v. ' + target.value;
+          if (num) num.value = target.value;
+        } else if (action === 'sync-verse-num') {
+          const lbl = document.getElementById('verse-val-label');
+          const rng = document.getElementById('verse-range');
+          if (lbl) lbl.textContent = 'Hasta v. ' + target.value;
+          if (rng) rng.value = target.value;
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        const target = e.target;
+        if (target.id === 'import-file-input') {
+          const file = target.files && target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const imported = JSON.parse(ev.target.result);
+              state = { ...DEFAULT_STATE, ...imported, onboarded: true };
+              state.completedChapters = normalizeChapterMap(state.completedChapters);
+              state.partialVerses = normalizeChapterMap(state.partialVerses);
+              if (!['system', 'light', 'dark'].includes(state.theme)) state.theme = 'system';
+              saveState();
+              applyTheme();
+              showToast('Respaldo importado con éxito');
+              render();
+            } catch (err) {
+              showToast('Archivo JSON no válido');
+            }
+          };
+          reader.readAsText(file);
+          target.value = '';
+          return;
+        }
+
+        const action = target.dataset ? target.dataset.action : null;
+        if (action === 'set-start-date') {
+          state.startDate = target.value;
+          saveState();
+        } else if (action === 'note-book-change') {
+          const b = BOOK_MAP[Number(target.value)];
+          const chIn = document.getElementById('note-ch-in');
+          if (b && chIn) {
+            chIn.max = b.ch;
+            if (Number(chIn.value) > b.ch) chIn.value = 1;
+          }
+        }
+      });
+
+      /* =========================================================================
+         19. INICIALIZACIÓN GARANTIZADA
+         ========================================================================= */
+      function init() {
+        auditAllBooks();
+        applyTheme();
+        initPwaIconsAndManifest();
+        render();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
