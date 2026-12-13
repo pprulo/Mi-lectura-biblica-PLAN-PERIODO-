@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Lectura Bíblica" />
   <title>Mi Lectura Bíblica</title>
 
-  <!-- Tipografía formal estilo JW Library: Roboto (carga no bloqueante) -->
+  <!-- Tipografía formal estilo JW Library: Roboto -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -144,7 +144,7 @@
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .safe-bottom { padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
+    .safe-bottom { padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px)); }
 
     .m3-card {
       background: var(--m3-surface-lowest);
@@ -262,7 +262,7 @@
       bottom: max(14px, env(safe-area-inset-bottom, 14px));
       width: calc(100% - 24px);
       max-width: 440px;
-      border-radius: 9999px;
+      border-radius: 999px;
       padding: 6px 8px;
       background: var(--m3-dock-bg);
       backdrop-filter: blur(16px) saturate(160%);
@@ -272,7 +272,7 @@
       z-index: 40;
     }
     .m3-dock-item {
-      border-radius: 9999px;
+      border-radius: 999px;
       padding: 6px 4px;
       display: flex;
       flex-direction: column;
@@ -567,7 +567,7 @@
       const TOTAL_CHAPTERS = 1189;
 
       /* =========================================================================
-         3. LAS 11 SECCIONES OFICIALES sbr-S (DOCUMENTO MAESTRO INAMOVIBLE)
+         3. LAS 11 SECCIONES OFICIALES sbr-S (SIN ROMBOS NI PUNTOS)
          ========================================================================= */
       const CANONICAL_SECTIONS = [
         { id: 'moises', title: 'Escritos de Moisés', color: '#B7791F', books: [1, 2, 3, 4, 5] },
@@ -583,7 +583,6 @@
         { id: 'otros_apostoles', title: 'Escritos de Otros Apóstoles y Discípulos', color: '#7B4AE2', books: [59, 60, 61, 62, 63, 64, 65, 66] }
       ];
 
-      // Verificación interna de integridad de los 1,189 capítulos
       function auditAllBooks() {
         let total = 0;
         for (const b of BOOKS) total += b.ch;
@@ -865,19 +864,20 @@
           const raw =
             localStorage.getItem(STORAGE_KEY) ||
             localStorage.getItem('mi_lectura_biblica_v2') ||
-            localStorage.getItem('mi_lectura_biblica_v1');
+            localStorage.getItem('mi_lectura_biblica_v1') ||
+            localStorage.getItem('mi_lectura_biblica_state') ||
+            localStorage.getItem('mlb_state_v2') ||
+            localStorage.getItem('mlb_state_v1');
           if (!raw) return { ...DEFAULT_STATE };
           const parsed = JSON.parse(raw);
           const merged = { ...DEFAULT_STATE, ...parsed };
           merged.completedChapters = normalizeChapterMap(merged.completedChapters);
           merged.partialVerses = normalizeChapterMap(merged.partialVerses);
-          if (!Array.isArray(merged.learningNotes)) merged.learningNotes = [];
           if (!Array.isArray(merged.activityDates)) merged.activityDates = [];
+          if (!Array.isArray(merged.learningNotes)) merged.learningNotes = [];
           if (!['system', 'light', 'dark'].includes(merged.theme)) merged.theme = 'system';
-          if (!['hoy', 'plan', 'aprendizaje', 'progreso', 'ajustes'].includes(merged.activeTab)) merged.activeTab = 'hoy';
-          if (typeof parsed.showTimer !== 'boolean') {
-            merged.showTimer = merged.profile === 'principiante';
-          }
+          if (typeof parsed.showTimer !== 'boolean') merged.showTimer = (merged.profile === 'principiante');
+          if (!['todas', 'pendientes', 'completadas'].includes(merged.planFilter)) merged.planFilter = 'todas';
           return merged;
         } catch (e) {
           return { ...DEFAULT_STATE };
@@ -887,12 +887,20 @@
       let state = loadState();
       let cachedSchedule = null;
       let cachedScheduleKey = '';
-      let toastTimer = null;
 
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
+      }
+
+      function getSchedule() {
+        const key = `${state.mode}_${state.months}`;
+        if (cachedScheduleKey !== key || !cachedSchedule) {
+          cachedSchedule = generateSchedule(state.mode, state.months);
+          cachedScheduleKey = key;
+        }
+        return cachedSchedule;
       }
 
       function getEffectiveTheme() {
@@ -902,33 +910,76 @@
       }
 
       function applyTheme() {
-        const effective = getEffectiveTheme();
-        document.documentElement.classList.toggle('dark', effective === 'dark');
-        document.documentElement.setAttribute('data-theme', effective);
-        const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) {
-          metaTheme.setAttribute('content', effective === 'dark' ? '#0F141C' : '#F4F7FB');
-        }
+        try {
+          const eff = getEffectiveTheme();
+          document.documentElement.classList.toggle('dark', eff === 'dark');
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', eff === 'dark' ? '#0F141C' : '#F4F7FB');
+        } catch (e) {}
       }
 
       try {
-        if (systemDarkQuery && systemDarkQuery.addEventListener) {
+        if (systemDarkQuery && typeof systemDarkQuery.addEventListener === 'function') {
           systemDarkQuery.addEventListener('change', () => {
             if (state.theme === 'system') {
               applyTheme();
-              if (state.onboarded && state.activeTab === 'ajustes') render();
+              if (state.activeTab === 'ajustes') render();
             }
           });
         }
       } catch (e) {}
 
-      function getSchedule() {
-        const key = `${state.mode}_${state.months}`;
-        if (cachedScheduleKey !== key || !cachedSchedule) {
-          cachedSchedule = generateSchedule(state.mode, state.months);
-          cachedScheduleKey = key;
+      /* =========================================================================
+         7. UTILIDADES, ENLACES NATIVOS A JW LIBRARY (ANDROID INTENT) Y PROGRESO
+         ========================================================================= */
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normStr(str) {
+        return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+      }
+
+      function pad(n, len) {
+        return String(n).padStart(len, '0');
+      }
+
+      function chapKey(bookId, chapter) {
+        return `${bookId}-${chapter}`;
+      }
+
+      function isAndroidTopLevel() {
+        try {
+          return /Android/i.test(navigator.userAgent) && window.self === window.top;
+        } catch (e) {
+          return false;
         }
-        return cachedSchedule;
+      }
+
+      function getJwHref(bookNum, chapter, verse = 1) {
+        const code = `${pad(bookNum, 2)}${pad(chapter, 3)}${pad(verse, 3)}`;
+        const httpsUrl = `https://www.jw.org/finder?wtlocale=S&prefer=lang&bible=${code}`;
+        if (isAndroidTopLevel()) {
+          return `intent://www.jw.org/finder?wtlocale=S&prefer=lang&bible=${code}#Intent;scheme=https;package=org.jw.jwlibrary.mobile;S.browser_fallback_url=${encodeURIComponent(httpsUrl)};end`;
+        }
+        return httpsUrl;
+      }
+
+      function buildJwLinkAttrs(bookNum, chapter, verse = 1) {
+        const url = getJwHref(bookNum, chapter, verse);
+        if (isAndroidTopLevel()) {
+          return `href="${url}"`;
+        }
+        return `href="${url}" target="_blank" rel="noopener noreferrer"`;
+      }
+
+      function getTodayISO() {
+        return new Date().toISOString().slice(0, 10);
       }
 
       function getAllowedMonths(profile) {
@@ -941,52 +992,11 @@
         return 'Canónico';
       }
 
-      /* =========================================================================
-         7. UTILIDADES, ENLACES JW LIBRARY Y TEMPORIZADOR
-         ========================================================================= */
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function normalizeText(str) {
-        return String(str || '')
-          .toLowerCase()
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '');
-      }
-
-      function pad(num, len) {
-        return String(num).padStart(len, '0');
-      }
-
-      function chapKey(bookId, chapter) {
-        return `${bookId}-${chapter}`;
-      }
-
-      function buildJwLibraryUrl(bookId, chapter, verse = 1) {
-        const code = `${pad(bookId, 2)}${pad(chapter, 3)}${pad(verse, 3)}`;
-        return `https://www.jw.org/finder?wtlocale=S&prefer=lang&bible=${code}`;
-      }
-
-      function openInJwLibrary(bookId, chapter, verse = 1) {
-        try {
-          window.open(buildJwLibraryUrl(bookId, chapter, verse), '_blank', 'noopener,noreferrer');
-        } catch (e) {}
-      }
-
-      function getTodayISO() {
-        return new Date().toISOString().slice(0, 10);
-      }
-
-      function registerActivityToday() {
+      function recordActivityToday() {
         const today = getTodayISO();
         if (!state.activityDates.includes(today)) {
           state.activityDates.push(today);
+          state.activityDates.sort();
         }
       }
 
@@ -995,10 +1005,10 @@
         const set = new Set(state.activityDates);
         let streak = 0;
         const d = new Date();
-        for (let i = 0; i < 3650; i++) {
-          const iso = d.toISOString().slice(0, 10);
-          if (set.has(iso)) streak++;
-          else if (i > 0) break;
+        const todayStr = d.toISOString().slice(0, 10);
+        if (!set.has(todayStr)) d.setDate(d.getDate() - 1);
+        while (set.has(d.toISOString().slice(0, 10))) {
+          streak++;
           d.setDate(d.getDate() - 1);
         }
         return streak;
@@ -1006,37 +1016,57 @@
 
       function getGlobalStats() {
         let hb = 0, gr = 0;
-        Object.keys(state.completedChapters).forEach(key => {
-          const [bId] = key.split('-').map(Number);
-          const b = BOOK_MAP[bId];
-          if (!b) return;
-          if (b.t === 'hb') hb++;
-          else gr++;
-        });
+        for (const b of BOOKS) {
+          for (let c = 1; c <= b.ch; c++) {
+            if (state.completedChapters[chapKey(b.id, c)]) {
+              if (b.t === 'hb') hb++;
+              else gr++;
+            }
+          }
+        }
         const total = hb + gr;
         const pct = ((total / TOTAL_CHAPTERS) * 100).toFixed(1);
         return { hb, gr, total, pct };
       }
 
-      function isDayComplete(day) {
-        return day.passages.every(p => Boolean(state.completedChapters[chapKey(p.bookId, p.chapter)]));
+      function isDayCompleted(dayObj) {
+        return dayObj.passages.every(p => !!state.completedChapters[chapKey(p.bookId, p.chapter)]);
       }
 
-      function isDayPartial(day) {
-        if (isDayComplete(day)) return false;
-        return day.passages.some(p => {
-          const k = chapKey(p.bookId, p.chapter);
-          return Boolean(state.completedChapters[k]) || Boolean(state.partialVerses[k]);
-        });
+      function getFirstPendingIndex(schedule) {
+        const idx = schedule.findIndex(d => !isDayCompleted(d));
+        return idx === -1 ? schedule.length - 1 : idx;
+      }
+
+      function getExpectedDayIndex(schedule) {
+        try {
+          const start = new Date(state.startDate + 'T00:00:00');
+          const now = new Date();
+          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          const diffDays = Math.floor((today - start) / 86400000);
+          return Math.max(0, Math.min(schedule.length - 1, diffDays));
+        } catch (e) {
+          return 0;
+        }
+      }
+
+      function estimateMinutes(passages) {
+        let verses = 0;
+        passages.forEach(p => { verses += (p.vEnd - p.vStart + 1); });
+        return Math.max(2, Math.round(verses / 9));
       }
 
       function showToast(msg) {
         const el = document.getElementById('toast-root');
         if (!el) return;
-        el.innerHTML = `<div class="px-4 py-2.5 rounded-full text-xs font-bold shadow-lg whitespace-nowrap" style="background:var(--m3-text); color:var(--m3-surface-lowest);">${escapeHtml(msg)}</div>`;
+        el.innerHTML = `<div class="px-4 py-2.5 rounded-full text-xs font-medium shadow-lg" style="background:var(--m3-text); color:var(--m3-bg);">${escapeHtml(msg)}</div>`;
         el.classList.remove('opacity-0', 'translate-y-2');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-2'), 2400);
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2400);
       }
 
       function copyTextToClipboard(text, successMsg) {
@@ -1055,19 +1085,20 @@
         }
       }
 
-      // Temporizador de sesión
+      /* =========================================================================
+         8. TEMPORIZADOR DE SESIÓN
+         ========================================================================= */
       const timer = {
-        running: false,
         mode: 'countdown',
         targetSeconds: 600,
         elapsedSeconds: 0,
-        interval: null
+        running: false,
+        intervalId: null
       };
 
       function formatTimer(sec) {
-        const m = Math.floor(sec / 60);
-        const s = sec % 60;
-        return `${pad(m, 2)}:${pad(s, 2)}`;
+        const s = Math.max(0, Math.floor(sec));
+        return `${pad(Math.floor(s / 60), 2)}:${pad(s % 60, 2)}`;
       }
 
       function updateTimerDisplay() {
@@ -1079,113 +1110,105 @@
         el.textContent = formatTimer(val);
       }
 
+      function pauseTimer() {
+        timer.running = false;
+        if (timer.intervalId) {
+          clearInterval(timer.intervalId);
+          timer.intervalId = null;
+        }
+        render();
+      }
+
       function startTimer() {
         if (timer.running) return;
         timer.running = true;
-        const btn = document.getElementById('timer-toggle-btn');
-        if (btn) btn.textContent = 'Pausar';
-        timer.interval = setInterval(() => {
+        timer.intervalId = setInterval(() => {
           timer.elapsedSeconds++;
-          updateTimerDisplay();
           if (timer.mode === 'countdown' && timer.elapsedSeconds >= timer.targetSeconds) {
             pauseTimer();
             showToast('¡Tiempo de lectura completado!');
+          } else {
+            updateTimerDisplay();
           }
         }, 1000);
-      }
-
-      function pauseTimer() {
-        timer.running = false;
-        clearInterval(timer.interval);
-        const btn = document.getElementById('timer-toggle-btn');
-        if (btn) btn.textContent = 'Iniciar';
+        render();
       }
 
       function resetTimer() {
         pauseTimer();
         timer.elapsedSeconds = 0;
-        updateTimerDisplay();
+        render();
       }
 
-      function setTimerPreset(minutes) {
+      function setTimerPreset(mins) {
         pauseTimer();
         timer.elapsedSeconds = 0;
-        if (minutes === 0) {
+        if (mins === 0) {
           timer.mode = 'stopwatch';
+          timer.targetSeconds = 0;
         } else {
           timer.mode = 'countdown';
-          timer.targetSeconds = minutes * 60;
+          timer.targetSeconds = mins * 60;
         }
       }
 
       /* =========================================================================
-         8. ACCIONES DE PROGRESO, PERFIL Y NOTAS
+         9. ACCIONES DE DATOS (CAPÍTULOS, VERSÍCULOS, NOTAS, RITMO)
          ========================================================================= */
       function toggleChapterComplete(bookId, chapter) {
         const key = chapKey(bookId, chapter);
         if (state.completedChapters[key]) {
           delete state.completedChapters[key];
         } else {
-          state.completedChapters[key] = getTodayISO();
+          state.completedChapters[key] = true;
           delete state.partialVerses[key];
-          registerActivityToday();
+          recordActivityToday();
         }
         saveState();
         render();
       }
 
-      function savePartialVerse(bookId, chapter, verse) {
+      function savePartialVerse(bookId, chapter, verseNum) {
         const b = BOOK_MAP[bookId];
         if (!b) return;
         const maxV = b.v[chapter - 1];
-        const vNum = Math.max(1, Math.min(maxV, Number(verse) || 1));
+        const v = Math.max(1, Math.min(maxV, parseInt(verseNum, 10) || 1));
         const key = chapKey(bookId, chapter);
-        if (vNum >= maxV) {
-          state.completedChapters[key] = getTodayISO();
+        if (v >= maxV) {
+          state.completedChapters[key] = true;
           delete state.partialVerses[key];
+          showToast(`${b.name} ${chapter} completado`);
         } else {
-          state.partialVerses[key] = vNum;
           delete state.completedChapters[key];
+          state.partialVerses[key] = v;
+          showToast(`Guardado hasta ${b.name} ${chapter}:${v}`);
         }
-        registerActivityToday();
+        recordActivityToday();
         saveState();
         closeModal();
-        showToast(`Guardado hasta ${b.name} ${chapter}:${vNum}`);
         render();
       }
 
-      function completeDay(dayIndex) {
+      function completeDay(dayIdx) {
         const schedule = getSchedule();
-        const day = schedule[dayIndex];
-        if (!day) return;
-        const allDone = isDayComplete(day);
-        day.passages.forEach(p => {
+        const dayObj = schedule[dayIdx];
+        if (!dayObj) return;
+        const allDone = isDayCompleted(dayObj);
+        dayObj.passages.forEach(p => {
           const key = chapKey(p.bookId, p.chapter);
           if (allDone) {
             delete state.completedChapters[key];
           } else {
-            state.completedChapters[key] = getTodayISO();
+            state.completedChapters[key] = true;
             delete state.partialVerses[key];
           }
         });
         if (!allDone) {
-          registerActivityToday();
-          showToast(`¡Día ${day.dayNumber} completado!`);
+          recordActivityToday();
+          showToast(`Día ${dayObj.dayNumber} completado`);
         }
         saveState();
         render();
-      }
-
-      function getCalendarDayIndex(schedule) {
-        const start = new Date(state.startDate + 'T00:00:00');
-        const now = new Date();
-        const diffDays = Math.floor((now - start) / 86400000);
-        return Math.max(0, Math.min(schedule.length - 1, diffDays));
-      }
-
-      function getFirstPendingIndex(schedule) {
-        const idx = schedule.findIndex(d => !isDayComplete(d));
-        return idx === -1 ? schedule.length - 1 : idx;
       }
 
       function readjustPaceFromToday() {
@@ -1196,32 +1219,28 @@
         state.startDate = d.toISOString().slice(0, 10);
         state.selectedDayOffset = 0;
         saveState();
-        showToast('Ritmo reajustado desde hoy');
+        showToast('Ritmo sincronizado desde hoy');
         render();
       }
 
       function changeProfile(profile, isOnboarding) {
         state.profile = profile;
         const allowed = getAllowedMonths(profile);
-        if (!allowed.includes(state.months)) {
-          state.months = isOnboarding ? (profile === 'principiante' ? 24 : 12) : 12;
-        }
-        if (isOnboarding) {
-          state.showTimer = (profile === 'principiante');
-        }
+        if (!allowed.includes(state.months)) state.months = 12;
+        if (isOnboarding) state.showTimer = (profile === 'principiante');
         saveState();
         render();
       }
 
-      function upsertNote(bookId, chapter, verse, text, existingId) {
+      function upsertNote(bookId, chapter, verse, text, editId) {
         const cleanText = String(text || '').trim();
         if (!cleanText) {
-          showToast('Escribe una nota antes de guardar');
+          showToast('Escribe tu nota antes de guardar');
           return;
         }
         const now = new Date().toISOString();
-        if (existingId) {
-          const idx = state.learningNotes.findIndex(n => n.id === existingId);
+        if (editId) {
+          const idx = state.learningNotes.findIndex(n => n.id === editId);
           if (idx !== -1) {
             state.learningNotes[idx] = {
               ...state.learningNotes[idx],
@@ -1239,17 +1258,18 @@
             chapter: Number(chapter),
             verse: verse ? String(verse).trim() : '',
             text: cleanText,
+            createdAt: now,
             updatedAt: now
           });
         }
         saveState();
         closeModal();
-        showToast('Nota de aprendizaje guardada');
+        showToast('Nota guardada en Aprendizaje');
         render();
       }
 
       /* =========================================================================
-         9. MODALES PROPIOS (SIN ALERT / CONFIRM / PROMPT)
+         10. MODALES (VERSÍCULO, LIBRO, NOTA, CONFIRMAR REINICIO)
          ========================================================================= */
       function closeModal() {
         const root = document.getElementById('modal-root');
@@ -1261,41 +1281,42 @@
         if (!b) return;
         const maxV = b.v[chapter - 1];
         const currentV = state.partialVerses[chapKey(bookId, chapter)] || Math.min(10, maxV);
-        document.getElementById('modal-root').innerHTML = `
-          <div class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" data-action="modal-backdrop">
-            <div class="w-full max-w-md m3-card-hero p-6 space-y-5 animate-sheet">
-              <div class="w-10 h-1 rounded-full mx-auto -mt-2 mb-1" style="background:var(--m3-outline-strong)"></div>
+        const root = document.getElementById('modal-root');
+        root.innerHTML = `
+          <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 bg-black/50 backdrop-blur-sm" data-action="modal-backdrop">
+            <div class="w-full max-w-md m3-card-hero p-5 animate-sheet space-y-4">
               <div class="flex items-center justify-between">
                 <div>
-                  <h3 class="font-bold text-xl">${b.name} ${chapter}</h3>
-                  <p class="text-xs mt-0.5" style="color:var(--m3-text-muted)">Tiene ${maxV} versículos. ¿Hasta cuál llegaste?</p>
+                  <h3 class="text-lg font-bold">${escapeHtml(b.name)} ${chapter}</h3>
+                  <p class="text-xs" style="color:var(--m3-text-muted)">Este capítulo tiene ${maxV} versículos</p>
                 </div>
-                <button type="button" data-action="close-modal" class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold m3-press" style="background:var(--m3-surface-container); color:var(--m3-text-muted)">✕</button>
+                <button type="button" data-action="close-modal" class="w-9 h-9 rounded-full flex items-center justify-center m3-press" style="background:var(--m3-surface-container)">✕</button>
               </div>
 
-              <div class="p-4 rounded-2xl space-y-3" style="background:var(--m3-surface-low); border:1px solid var(--m3-outline);">
-                <div class="flex items-center justify-between text-xs font-bold tabular-nums">
-                  <span style="color:var(--m3-text-muted)">v. 1</span>
-                  <span id="verse-val-label" class="text-base font-bold" style="color:var(--m3-primary)">Hasta v. ${currentV}</span>
-                  <span style="color:var(--m3-text-muted)">v. ${maxV}</span>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between text-xs font-medium" style="color:var(--m3-text-muted)">
+                  <span>¿Hasta qué versículo leíste?</span>
+                  <span id="verse-val-label" class="text-sm font-bold tabular-nums" style="color:var(--m3-primary)">Hasta v. ${currentV}</span>
                 </div>
-                <input id="verse-range" data-action="sync-verse-range" type="range" min="1" max="${maxV}" value="${currentV}"
-                  class="w-full accent-[var(--m3-primary)] cursor-pointer" />
-                <div class="flex items-center gap-2.5 pt-1">
-                  <input id="verse-num" data-action="sync-verse-num" type="number" min="1" max="${maxV}" value="${currentV}"
-                    class="w-24 px-3 py-2.5 m3-input text-sm font-bold text-center tabular-nums" />
-                  <button type="button" data-action="save-verse" data-book="${bookId}" data-ch="${chapter}"
-                    class="flex-1 py-3 m3-btn-primary text-sm font-bold m3-press">
-                    Guardar avance
-                  </button>
+                <input id="verse-range" type="range" min="1" max="${maxV}" value="${currentV}" data-action="sync-verse-range" class="w-full accent-blue-600" />
+                <div class="flex items-center gap-2">
+                  <input id="verse-num" type="number" min="1" max="${maxV}" value="${currentV}" data-action="sync-verse-num"
+                    class="w-24 px-3 py-2 m3-input text-center font-bold tabular-nums text-sm" />
+                  <span class="text-xs" style="color:var(--m3-text-muted)">de ${maxV} versículos (retomarás en v. ${Math.min(maxV, currentV + 1)})</span>
                 </div>
               </div>
 
-              <button type="button" data-action="save-verse-full" data-book="${bookId}" data-ch="${chapter}" data-max="${maxV}"
-                class="w-full py-3 rounded-full text-xs font-bold m3-press"
-                style="background:var(--m3-success-container); color:var(--m3-on-success-container);">
-                Marcar capítulo completo (${maxV} versículos)
-              </button>
+              <div class="flex gap-2 pt-1">
+                <button type="button" data-action="save-verse" data-book="${bookId}" data-ch="${chapter}"
+                  class="flex-1 py-3 m3-btn-primary text-xs font-bold m3-press">
+                  Guardar avance parcial
+                </button>
+                <button type="button" data-action="save-verse-full" data-book="${bookId}" data-ch="${chapter}" data-max="${maxV}"
+                  class="px-4 py-3 rounded-full text-xs font-bold m3-press"
+                  style="background:var(--m3-success-container); color:var(--m3-on-success-container);">
+                  Capítulo completo
+                </button>
+              </div>
             </div>
           </div>
         `;
@@ -1304,47 +1325,50 @@
       function openBookModal(bookId) {
         const b = BOOK_MAP[bookId];
         if (!b) return;
-        let doneCount = 0;
-        for (let c = 1; c <= b.ch; c++) if (state.completedChapters[chapKey(b.id, c)]) doneCount++;
-        const pct = Math.round((doneCount / b.ch) * 100);
+        let done = 0;
+        for (let c = 1; c <= b.ch; c++) if (state.completedChapters[chapKey(b.id, c)]) done++;
+        const pct = Math.round((done / b.ch) * 100);
+        const root = document.getElementById('modal-root');
 
-        document.getElementById('modal-root').innerHTML = `
-          <div class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" data-action="modal-backdrop">
-            <div class="w-full max-w-md max-h-[86vh] flex flex-col m3-card-hero p-5 animate-sheet">
-              <div class="w-10 h-1 rounded-full mx-auto -mt-1 mb-3" style="background:var(--m3-outline-strong)"></div>
-              <div class="flex items-center justify-between mb-3">
+        let gridHtml = '';
+        for (let c = 1; c <= b.ch; c++) {
+          const k = chapKey(b.id, c);
+          const isDone = !!state.completedChapters[k];
+          const partial = state.partialVerses[k];
+          const cls = isDone
+            ? 'background:var(--m3-primary); color:#FFFFFF;'
+            : partial
+              ? 'background:var(--m3-amber-container); color:var(--m3-on-amber-container); border:1px solid var(--m3-amber);'
+              : 'background:var(--m3-surface-container); color:var(--m3-text);';
+          gridHtml += `
+            <button type="button" data-action="toggle-book-chapter" data-book="${b.id}" data-ch="${c}"
+              class="h-11 rounded-2xl text-xs font-bold tabular-nums flex flex-col items-center justify-center m3-press" style="${cls}">
+              <span>${c}</span>
+              ${partial && !isDone ? `<span class="text-[9px] leading-none">v.${partial}</span>` : ''}
+            </button>
+          `;
+        }
+
+        root.innerHTML = `
+          <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 bg-black/50 backdrop-blur-sm" data-action="modal-backdrop">
+            <div class="w-full max-w-md max-h-[84vh] flex flex-col m3-card-hero p-5 animate-sheet">
+              <div class="flex items-center justify-between pb-3" style="border-bottom:1px solid var(--m3-outline)">
                 <div>
-                  <h3 class="font-bold text-xl">${b.name}</h3>
-                  <p class="text-xs tabular-nums" style="color:var(--m3-text-muted)">${doneCount} de ${b.ch} capítulos (${pct}%)</p>
+                  <h3 class="text-lg font-bold">${escapeHtml(b.name)}</h3>
+                  <p class="text-xs tabular-nums" style="color:var(--m3-text-muted)">${done}/${b.ch} capítulos (${pct}%)</p>
                 </div>
-                <button type="button" data-action="close-modal" class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold m3-press" style="background:var(--m3-surface-container); color:var(--m3-text-muted)">✕</button>
+                <button type="button" data-action="close-modal" class="w-9 h-9 rounded-full flex items-center justify-center m3-press" style="background:var(--m3-surface-container)">✕</button>
               </div>
-              <div class="w-full h-2 rounded-full overflow-hidden mb-4" style="background:var(--m3-surface-container)">
-                <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:var(--m3-primary)"></div>
+
+              <div class="overflow-y-auto py-4 grid grid-cols-6 gap-2 no-scrollbar">
+                ${gridHtml}
               </div>
-              <div class="overflow-y-auto grid grid-cols-5 gap-2 pr-1">
-                ${Array.from({ length: b.ch }, (_, i) => {
-                  const c = i + 1;
-                  const k = chapKey(b.id, c);
-                  const done = Boolean(state.completedChapters[k]);
-                  const part = state.partialVerses[k];
-                  let style = 'background:var(--m3-surface-low); color:var(--m3-text); border:1px solid var(--m3-outline);';
-                  if (done) style = 'background:var(--m3-primary); color:#FFFFFF; border:1px solid var(--m3-primary);';
-                  else if (part) style = 'background:var(--m3-amber-container); color:var(--m3-on-amber-container); border:1px solid var(--m3-amber);';
-                  return `
-                    <button type="button" data-action="toggle-book-chapter" data-book="${b.id}" data-ch="${c}"
-                      class="py-2.5 rounded-2xl text-sm font-bold tabular-nums flex flex-col items-center justify-center m3-press" style="${style}">
-                      <span>${c}</span>
-                      ${part ? `<span class="text-[9px] font-bold leading-none mt-0.5">v.${part}</span>` : ''}
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-              <div class="pt-4 mt-3 flex gap-2" style="border-top:1px solid var(--m3-outline)">
-                <button type="button" data-action="open-jw" data-book="${b.id}" data-ch="1" data-v="1"
-                  class="flex-1 py-3 m3-btn-primary text-xs font-bold m3-press">
-                  Abrir en JW Library
-                </button>
+
+              <div class="pt-3 flex gap-2" style="border-top:1px solid var(--m3-outline)">
+                <a ${buildJwLinkAttrs(b.id, 1, 1)}
+                  class="flex-1 py-3 m3-btn-primary text-xs font-bold text-center m3-press">
+                  Abrir
+                </a>
                 <button type="button" data-action="open-note-modal" data-book="${b.id}" data-ch="1"
                   class="px-4 py-3 rounded-full text-xs font-bold m3-press"
                   style="background:var(--m3-amethyst-container); color:var(--m3-on-amethyst-container);">
@@ -1356,47 +1380,49 @@
         `;
       }
 
-      function openNoteModal(noteId, defaultBookId = 40, defaultChapter = 1) {
-        const existing = noteId ? state.learningNotes.find(n => n.id === noteId) : null;
-        const bId = existing ? existing.bookId : Number(defaultBookId);
-        const ch = existing ? existing.chapter : Number(defaultChapter);
-        const verse = existing ? existing.verse : '';
+      function openNoteModal(editId = null, defaultBookId = 40, defaultChapter = 1) {
+        const existing = editId ? state.learningNotes.find(n => n.id === editId) : null;
+        const bId = existing ? existing.bookId : defaultBookId;
+        const ch = existing ? existing.chapter : defaultChapter;
+        const vStr = existing ? existing.verse : '';
         const text = existing ? existing.text : '';
+        const root = document.getElementById('modal-root');
 
-        document.getElementById('modal-root').innerHTML = `
-          <div class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" data-action="modal-backdrop">
-            <div class="w-full max-w-md m3-card-hero p-5 space-y-4 animate-sheet">
-              <div class="w-10 h-1 rounded-full mx-auto -mt-1" style="background:var(--m3-outline-strong)"></div>
+        root.innerHTML = `
+          <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 bg-black/50 backdrop-blur-sm" data-action="modal-backdrop">
+            <div class="w-full max-w-md m3-card-hero p-5 animate-sheet space-y-4">
               <div class="flex items-center justify-between">
-                <h3 class="font-bold text-lg">${existing ? 'Editar nota de aprendizaje' : 'Nueva nota de aprendizaje'}</h3>
-                <button type="button" data-action="close-modal" class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold m3-press" style="background:var(--m3-surface-container); color:var(--m3-text-muted)">✕</button>
+                <h3 class="text-lg font-bold">${existing ? 'Editar aprendizaje' : 'Nueva nota de aprendizaje'}</h3>
+                <button type="button" data-action="close-modal" class="w-9 h-9 rounded-full flex items-center justify-center m3-press" style="background:var(--m3-surface-container)">✕</button>
               </div>
-              <div class="grid grid-cols-3 gap-2.5">
+
+              <div class="grid grid-cols-3 gap-2">
                 <div class="col-span-2">
-                  <label class="block text-[11px] font-bold mb-1" style="color:var(--m3-text-muted)">Libro</label>
+                  <label class="block text-[11px] font-medium mb-1" style="color:var(--m3-text-muted)">Libro</label>
                   <select id="note-book-sel" data-action="note-book-change" class="w-full px-3 py-2.5 m3-input text-xs font-medium">
-                    ${BOOKS.map(b => `<option value="${b.id}" ${b.id === bId ? 'selected' : ''}>${b.name}</option>`).join('')}
+                    ${BOOKS.map(b => `<option value="${b.id}" ${b.id === Number(bId) ? 'selected' : ''}>${escapeHtml(b.name)}</option>`).join('')}
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold mb-1" style="color:var(--m3-text-muted)">Capítulo</label>
-                  <input id="note-ch-in" type="number" min="1" max="${BOOK_MAP[bId].ch}" value="${ch}"
-                    class="w-full px-3 py-2.5 m3-input text-xs font-bold text-center tabular-nums" />
+                  <label class="block text-[11px] font-medium mb-1" style="color:var(--m3-text-muted)">Capítulo</label>
+                  <input id="note-ch-in" type="number" min="1" max="${BOOK_MAP[bId] ? BOOK_MAP[bId].ch : 28}" value="${ch}" class="w-full px-3 py-2.5 m3-input text-xs font-bold tabular-nums" />
                 </div>
               </div>
+
               <div>
-                <label class="block text-[11px] font-bold mb-1" style="color:var(--m3-text-muted)">Versículo (opcional, ej. 1-3 o 14)</label>
-                <input id="note-verse-in" type="text" value="${escapeHtml(verse)}" placeholder="Opcional"
-                  class="w-full px-3.5 py-2.5 m3-input text-xs" />
+                <label class="block text-[11px] font-medium mb-1" style="color:var(--m3-text-muted)">Versículo(s) (opcional)</label>
+                <input id="note-verse-in" type="text" value="${escapeHtml(vStr)}" placeholder="Ej. 1-3 o 14" class="w-full px-3 py-2.5 m3-input text-xs" />
               </div>
+
               <div>
-                <label class="block text-[11px] font-bold mb-1" style="color:var(--m3-text-muted)">Lección o perla espiritual</label>
-                <textarea id="note-text-in" rows="4" placeholder="¿Qué aprendiste sobre Jehová o cómo puedes aplicarlo hoy?"
-                  class="w-full p-3.5 m3-input text-sm">${escapeHtml(text)}</textarea>
+                <label class="block text-[11px] font-medium mb-1" style="color:var(--m3-text-muted)">¿Qué aprendiste?</label>
+                <textarea id="note-text-in" rows="4" placeholder="Escribe una lección práctica o idea clave..."
+                  class="w-full px-3 py-2.5 m3-input text-sm leading-relaxed">${escapeHtml(text)}</textarea>
               </div>
+
               <button type="button" data-action="save-note-modal" data-id="${existing ? escapeHtml(existing.id) : ''}"
-                class="w-full py-3.5 rounded-full text-sm font-bold m3-press text-white" style="background:var(--m3-amethyst);">
-                Guardar nota
+                class="w-full py-3.5 rounded-full text-xs font-bold text-white m3-press" style="background:var(--m3-amethyst);">
+                ${existing ? 'Guardar cambios' : 'Guardar en Aprendizaje'}
               </button>
             </div>
           </div>
@@ -1404,16 +1430,17 @@
       }
 
       function openResetConfirmModal() {
-        document.getElementById('modal-root').innerHTML = `
-          <div class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4" data-action="modal-backdrop">
-            <div class="w-full max-w-sm m3-card-hero p-6 space-y-4 animate-sheet">
-              <h3 class="font-bold text-lg" style="color:var(--m3-danger)">¿Reiniciar todo el progreso?</h3>
+        const root = document.getElementById('modal-root');
+        root.innerHTML = `
+          <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" data-action="modal-backdrop">
+            <div class="w-full max-w-sm m3-card-hero p-5 animate-sheet space-y-4">
+              <h3 class="text-lg font-bold">¿Reiniciar todo el progreso?</h3>
               <p class="text-xs leading-relaxed" style="color:var(--m3-text-muted)">
-                Se borrarán los capítulos marcados, versículos en progreso y racha. Tus notas de aprendizaje se conservarán intactas.
+                Se borrarán los capítulos marcados, avances parciales y rachas. Tus notas de Aprendizaje se mantendrán intactas.
               </p>
-              <div class="flex gap-2.5 pt-1">
-                <button type="button" data-action="close-modal" class="flex-1 py-3 rounded-full text-xs font-bold m3-press" style="background:var(--m3-surface-container); color:var(--m3-text);">Cancelar</button>
-                <button type="button" data-action="confirm-reset" class="flex-1 py-3 rounded-full text-xs font-bold text-white m3-press" style="background:var(--m3-danger);">Sí, reiniciar</button>
+              <div class="flex gap-2">
+                <button type="button" data-action="close-modal" class="flex-1 py-3 rounded-full text-xs font-bold m3-press" style="background:var(--m3-surface-container)">Cancelar</button>
+                <button type="button" data-action="confirm-reset" class="flex-1 py-3 rounded-full text-xs font-bold text-white m3-press" style="background:var(--m3-danger)">Sí, reiniciar</button>
               </div>
             </div>
           </div>
@@ -1421,49 +1448,50 @@
       }
 
       /* =========================================================================
-         10. PANTALLA DE CONFIGURACIÓN INICIAL (ONBOARDING)
+         11. PANTALLA 1: ONBOARDING
          ========================================================================= */
       function renderOnboarding() {
         const allowedMonths = getAllowedMonths(state.profile);
         return `
-          <div class="px-5 py-7 space-y-6 animate-m3">
-            <div class="space-y-4">
-              <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full m3-card">
-                <div class="w-6 h-6 rounded-lg overflow-hidden shrink-0">${SILVER_BIBLE_SVG}</div>
-                <span class="text-xs font-bold tracking-tight">Mi Lectura Bíblica</span>
-              </div>
-
-              <h1 class="text-3xl font-bold leading-tight">Crea tu plan de lectura</h1>
-
-              <div class="p-5 rounded-3xl relative overflow-hidden" style="background:var(--m3-primary-container); color:var(--m3-on-primary-container); box-shadow:var(--m3-specular);">
-                <span class="text-5xl font-bold leading-none opacity-20 absolute top-2 left-3 select-none">“</span>
-                <p class="text-[13px] italic font-medium leading-relaxed relative z-10 pl-3">
-                  "Feliz el que [...] disfruta con la ley de Jehová; día y noche lee su ley y medita en ella. Todo lo que él haga tendrá éxito".
-                </p>
-                <p class="text-[11px] font-bold mt-2 text-right opacity-85">(Salmo 1: 1-3)</p>
+          <div class="px-4 py-6 pb-12 space-y-5 animate-m3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 shrink-0">${SILVER_BIBLE_SVG}</div>
+              <div>
+                <div class="text-xs font-medium uppercase tracking-wider" style="color:var(--m3-text-muted)">Mi Lectura Bíblica</div>
+                <h1 class="text-2xl font-bold leading-tight">Crea tu plan de lectura</h1>
               </div>
             </div>
 
-            <div class="space-y-2">
-              <label class="block text-sm font-bold">1. ¿Cómo te llamas?</label>
+            <!-- Cita bíblica motivadora -->
+            <div class="p-4 rounded-3xl border" style="background:var(--m3-primary-container); border-color:var(--m3-outline); color:var(--m3-on-primary-container);">
+              <p class="text-xs leading-relaxed italic font-medium">
+                "Feliz el que [...] disfruta con la ley de Jehová; día y noche lee su ley y medita en ella. Todo lo que él haga tendrá éxito".
+              </p>
+              <div class="text-[11px] font-bold text-right mt-1.5">(Salmo 1: 1-3)</div>
+            </div>
+
+            <!-- 1. Nombre -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold">1. ¿Cómo te llamas?</label>
               <input type="text" data-action="set-name" value="${escapeHtml(state.name)}" placeholder="Tu nombre (ej. Raúl)"
-                class="w-full px-4 py-3.5 m3-input text-sm font-medium" />
+                class="w-full px-4 py-3 m3-input text-sm font-medium" />
             </div>
 
+            <!-- 2. Perfil -->
             <div class="space-y-2.5">
-              <label class="block text-sm font-bold">2. Elige tu perfil de lectura</label>
+              <label class="block text-xs font-bold">2. Elige tu perfil de lectura</label>
 
               <button type="button" data-action="onb-profile" data-value="principiante"
-                class="w-full text-left p-4 rounded-3xl m3-press border-2 transition"
+                class="w-full text-left p-4 rounded-3xl border-2 m3-press space-y-1.5"
                 style="${state.profile === 'principiante'
-                  ? 'border-color:var(--m3-primary); background:var(--m3-primary-container); box-shadow:var(--m3-specular), var(--m3-shadow-sm);'
+                  ? 'border-color:var(--m3-primary); background:var(--m3-primary-container);'
                   : 'border-color:var(--m3-outline); background:var(--m3-surface-lowest);'}">
-                <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-2xl p-1 flex items-center justify-center shrink-0" style="background:var(--m3-surface-lowest); box-shadow:var(--m3-shadow-sm);">${SEEDLING_SVG}</span>
-                    <span class="font-bold text-base">Lector principiante</span>
+                    <span class="w-7 h-7 shrink-0">${SEEDLING_SVG}</span>
+                    <span class="font-bold text-sm">Lector principiante</span>
                   </div>
-                  <span class="px-3 py-1 rounded-full text-[11px] font-bold tabular-nums" style="background:var(--m3-success-container); color:var(--m3-on-success-container);">12 a 48 meses</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background:var(--m3-success-container); color:var(--m3-on-success-container);">12 a 48 meses</span>
                 </div>
                 <p class="text-xs leading-relaxed" style="color:var(--m3-text-muted)">
                   Ideal para formar el hábito sin presión. Permite marcar por capítulo completo o hasta un versículo específico e incluye temporizador por minutos. <strong style="color:var(--m3-text)">(1 Pedro 2:2)</strong>
@@ -1471,16 +1499,16 @@
               </button>
 
               <button type="button" data-action="onb-profile" data-value="experiencia"
-                class="w-full text-left p-4 rounded-3xl m3-press border-2 transition"
+                class="w-full text-left p-4 rounded-3xl border-2 m3-press space-y-1.5"
                 style="${state.profile === 'experiencia'
-                  ? 'border-color:var(--m3-primary); background:var(--m3-primary-container); box-shadow:var(--m3-specular), var(--m3-shadow-sm);'
+                  ? 'border-color:var(--m3-primary); background:var(--m3-primary-container);'
                   : 'border-color:var(--m3-outline); background:var(--m3-surface-lowest);'}">
-                <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-2xl p-1 flex items-center justify-center shrink-0" style="background:var(--m3-surface-lowest); box-shadow:var(--m3-shadow-sm);">${TREE_SVG}</span>
-                    <span class="font-bold text-base">Lector con experiencia</span>
+                    <span class="w-7 h-7 shrink-0">${TREE_SVG}</span>
+                    <span class="font-bold text-sm">Lector con experiencia</span>
                   </div>
-                  <span class="px-3 py-1 rounded-full text-[11px] font-bold tabular-nums" style="background:var(--m3-surface-lowest); color:var(--m3-primary);">3 a 12 meses</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background:var(--m3-primary-container); color:var(--m3-on-primary-container);">3 a 12 meses</span>
                 </div>
                 <p class="text-xs leading-relaxed" style="color:var(--m3-text-muted)">
                   Interfaz ágil centrada en capítulos completos para quienes ya tienen el hábito y desean leer la Biblia en un año o menos. <strong style="color:var(--m3-text)">(Hebreos 6:1)</strong>
@@ -1488,14 +1516,15 @@
               </button>
             </div>
 
-            <div class="space-y-2.5">
-              <label class="block text-sm font-bold">3. Período de lectura</label>
+            <!-- 3. Período -->
+            <div class="space-y-2">
+              <label class="block text-xs font-bold">3. Período de lectura</label>
               <div class="flex flex-wrap gap-2">
                 ${allowedMonths.map(m => `
                   <button type="button" data-action="set-months" data-value="${m}"
                     class="px-4 py-2.5 rounded-full text-xs font-bold tabular-nums m3-press border"
                     style="${state.months === m
-                      ? 'background:var(--m3-primary); color:#FFFFFF; border-color:var(--m3-primary); box-shadow:var(--m3-shadow-sm);'
+                      ? 'background:var(--m3-primary); color:#FFFFFF; border-color:var(--m3-primary);'
                       : 'background:var(--m3-surface-lowest); color:var(--m3-text); border-color:var(--m3-outline-strong);'}">
                     ${m} meses
                   </button>
@@ -1503,34 +1532,36 @@
               </div>
             </div>
 
-            <div class="space-y-2.5">
-              <label class="block text-sm font-bold">4. ¿Cómo deseas leer la Biblia?</label>
+            <!-- 4. Modo -->
+            <div class="space-y-2">
+              <label class="block text-xs font-bold">4. ¿Cómo deseas leer la Biblia?</label>
               <div class="space-y-2">
                 ${[
                   { id: 'canonico', title: 'Canónico (Oficial sbr-S)', desc: 'Orden de Génesis a Apocalipsis en las 11 secciones oficiales.' },
                   { id: 'cronologico', title: 'Cronológico (365 días)', desc: 'Orden histórico de los sucesos, entrelazando Salmos, profetas, Evangelios y cartas.' },
-                  { id: 'tematico', title: 'Temático (Categorías sbr-S)', desc: 'Agrupado por las 11 categorías oficiales + recorridos combinados de Profetas y Cartas.' }
+                  { id: 'tematico', title: 'Temático (Categorías sbr-S)', desc: 'Agrupado en las 11 categorías oficiales + recorridos combinados de Profetas y Cartas.' }
                 ].map(m => `
                   <button type="button" data-action="set-mode" data-value="${m.id}"
-                    class="w-full text-left p-4 rounded-3xl m3-press border-2 transition"
+                    class="w-full text-left p-3.5 rounded-2xl border-2 m3-press"
                     style="${state.mode === m.id
                       ? 'border-color:var(--m3-primary); background:var(--m3-primary-container);'
                       : 'border-color:var(--m3-outline); background:var(--m3-surface-lowest);'}">
-                    <div class="font-bold text-sm mb-0.5">${m.title}</div>
-                    <div class="text-xs leading-relaxed" style="color:var(--m3-text-muted)">${m.desc}</div>
+                    <div class="font-bold text-sm">${m.title}</div>
+                    <div class="text-xs mt-0.5" style="color:var(--m3-text-muted)">${m.desc}</div>
                   </button>
                 `).join('')}
               </div>
             </div>
 
-            <div class="space-y-2">
-              <label class="block text-sm font-bold">5. Fecha de inicio</label>
+            <!-- 5. Fecha -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold">5. Fecha de inicio</label>
               <input type="date" data-action="set-start-date" value="${state.startDate}"
-                class="w-full px-4 py-3.5 m3-input text-sm font-medium" />
+                class="w-full px-4 py-3 m3-input text-sm font-medium" />
             </div>
 
             <button type="button" data-action="finish-onboarding"
-              class="w-full py-4 m3-btn-primary font-bold text-base m3-press">
+              class="w-full py-4 m3-btn-primary text-sm font-bold m3-press">
               Crear mi plan
             </button>
           </div>
@@ -1538,87 +1569,88 @@
       }
 
       /* =========================================================================
-         11. PESTAÑA 1: HOY (INDEPENDIENTE)
+         12. PESTAÑA 1: HOY (INDEPENDIENTE)
          ========================================================================= */
       function renderTodayTab() {
         const schedule = getSchedule();
-        const calIdx = getCalendarDayIndex(schedule);
         const firstPendingIdx = getFirstPendingIndex(schedule);
-        const activeIdx = Math.max(0, Math.min(schedule.length - 1, firstPendingIdx + (state.selectedDayOffset || 0)));
-        const day = schedule[activeIdx];
+        const expectedIdx = getExpectedDayIndex(schedule);
+        const currentIdx = Math.max(0, Math.min(schedule.length - 1, firstPendingIdx + (state.selectedDayOffset || 0)));
+        const day = schedule[currentIdx];
         const stats = getGlobalStats();
         const streak = calculateStreak();
-        const isBehindOrAhead = Math.abs(firstPendingIdx - calIdx) >= 2;
-        const dayDone = isDayComplete(day);
+        const dayDone = isDayCompleted(day);
 
-        const h = new Date().getHours();
-        const greeting = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
-        const profileSvg = state.profile === 'principiante' ? SEEDLING_SVG : TREE_SVG;
-        const profileLabel = state.profile === 'principiante' ? 'Principiante' : 'Con experiencia';
+        const hour = new Date().getHours();
+        const greeting = hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches';
+        const dateLabel = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase();
 
         const firstUnfinished = day.passages.find(p => !state.completedChapters[chapKey(p.bookId, p.chapter)]) || day.passages[0];
         const partialV = state.partialVerses[chapKey(firstUnfinished.bookId, firstUnfinished.chapter)];
-        const resumeVerse = (state.profile === 'principiante' && partialV) ? partialV + 1 : firstUnfinished.vStart;
-        const primaryBook = BOOK_MAP[firstUnfinished.bookId];
-        const metaText = (state.profile === 'principiante' && partialV)
-          ? `Retomar desde ${primaryBook.name} ${firstUnfinished.chapter}:${resumeVerse}`
-          : `Meta: ${day.passages.map(p => p.label).join(' · ')}`;
+        const resumeVerse = partialV ? Math.min(BOOK_MAP[firstUnfinished.bookId].v[firstUnfinished.chapter - 1], partialV + 1) : firstUnfinished.vStart;
 
-        const estMin = Math.max(3, Math.round(day.passages.reduce((acc, p) => acc + (p.vEnd - p.vStart + 1), 0) * 0.14));
+        const passageTitle = day.passages.map(p => p.label).join(' · ');
+        const minsEst = estimateMinutes(day.passages);
+        const isBehind = expectedIdx > firstPendingIdx;
+        const isAhead = firstPendingIdx > expectedIdx;
+
+        const profileIcon = state.profile === 'principiante' ? SEEDLING_SVG : TREE_SVG;
+        const profileText = state.profile === 'principiante' ? 'Principiante' : 'Con experiencia';
+
+        const timerDisplayVal = timer.mode === 'countdown'
+          ? Math.max(0, timer.targetSeconds - timer.elapsedSeconds)
+          : timer.elapsedSeconds;
 
         return `
           <div class="px-4 pt-5 safe-bottom space-y-4 animate-m3">
-            <!-- Encabezado -->
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2.5">
-                <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-11 h-11 rounded-2xl overflow-hidden shrink-0">${SILVER_BIBLE_SVG}</div>
-                  <div class="min-w-0">
-                    <p class="text-[11px] font-medium uppercase tracking-wider truncate" style="color:var(--m3-text-muted)">
-                      ${new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' })}
-                    </p>
-                    <h1 class="text-xl font-bold leading-tight truncate">
-                      ${greeting}${state.name ? `, ${escapeHtml(state.name)}` : ''}
-                    </h1>
-                  </div>
-                </div>
-
-                <!-- Accesos directos a Progreso -->
-                <div class="flex items-center gap-1.5 shrink-0 tabular-nums">
-                  <button type="button" data-action="switch-tab" data-value="progreso" aria-label="Ver progreso y racha"
-                    class="px-2.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 m3-press"
-                    style="background:var(--m3-amber-container); color:var(--m3-on-amber-container);">
-                    ${FLAME_SVG}
-                    <span>${streak}d</span>
-                  </button>
-                  <button type="button" data-action="switch-tab" data-value="progreso" aria-label="Ver progreso general"
-                    class="px-2.5 py-1.5 rounded-full text-xs font-bold m3-press"
-                    style="background:var(--m3-primary-container); color:var(--m3-on-primary-container);">
-                    ${stats.pct}%
-                  </button>
+            <!-- Encabezado con ícono plateado y accesos directos a Progreso -->
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 shrink-0">${SILVER_BIBLE_SVG}</div>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold tracking-wider truncate" style="color:var(--m3-text-muted)">${escapeHtml(dateLabel)}</div>
+                  <h1 class="text-xl font-bold truncate leading-tight">${greeting}${state.name ? `, ${escapeHtml(state.name)}` : ''}</h1>
                 </div>
               </div>
 
-              <!-- Chip de plan activo -->
-              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full m3-card text-xs font-medium">
-                <span>Plan ${getModeLabel(state.mode)} · ${state.months} meses</span>
-                <span style="color:var(--m3-text-subtle)">·</span>
-                <span class="w-4 h-4 inline-block shrink-0">${profileSvg}</span>
-                <span class="font-bold">${profileLabel}</span>
+              <!-- Chips interactivos: Flamita y Porcentaje -> Progreso -->
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-action="switch-tab" data-value="progreso" aria-label="Ver racha en Progreso"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold tabular-nums m3-press"
+                  style="background:var(--m3-amber-container); color:var(--m3-on-amber-container);">
+                  ${FLAME_SVG}
+                  <span>${streak}d</span>
+                </button>
+                <button type="button" data-action="switch-tab" data-value="progreso" aria-label="Ver porcentaje en Progreso"
+                  class="inline-flex items-center px-2.5 py-1.5 rounded-full text-xs font-bold tabular-nums m3-press"
+                  style="background:var(--m3-primary-container); color:var(--m3-on-primary-container);">
+                  ${stats.pct}%
+                </button>
               </div>
             </div>
 
-            <!-- Banner discreto de ritmo -->
-            ${isBehindOrAhead ? `
-              <div class="p-3.5 rounded-2xl flex items-center justify-between gap-3" style="background:var(--m3-primary-container); color:var(--m3-on-primary-container);">
-                <p class="text-xs font-medium leading-snug">
-                  ${firstPendingIdx < calIdx
-                    ? `Tienes ${calIdx - firstPendingIdx} día(s) pendiente(s). Puedes sincronizar tu ritmo desde hoy.`
-                    : '¡Vas adelantado en tu plan! Puedes sincronizar tu calendario desde hoy.'}
+            <!-- Píldora de Plan Activo -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium m3-card">
+              <span>Plan ${getModeLabel(state.mode)} · ${state.months} meses</span>
+              <span style="color:var(--m3-text-subtle)">·</span>
+              <span class="inline-flex items-center gap-1 font-bold">
+                <span class="w-4 h-4 inline-block">${profileIcon}</span>
+                <span>${profileText}</span>
+              </span>
+            </div>
+
+            <!-- Aviso de ritmo opcional -->
+            ${(isBehind || isAhead) ? `
+              <div class="p-3.5 rounded-2xl flex items-center justify-between gap-3"
+                style="background:var(--m3-surface-container); border:1px solid var(--m3-outline);">
+                <p class="text-xs leading-snug" style="color:var(--m3-text-muted)">
+                  ${isBehind
+                    ? `Tienes ${expectedIdx - firstPendingIdx} día(s) pendiente(s). Puedes reajustar tu calendario sin perder progreso.`
+                    : `¡Vas adelantado ${firstPendingIdx - expectedIdx} día(s) en tu plan!`}
                 </p>
                 <button type="button" data-action="readjust-pace"
                   class="px-3 py-1.5 rounded-full text-xs font-bold shrink-0 m3-press"
-                  style="background:var(--m3-surface-lowest); color:var(--m3-primary);">
+                  style="background:var(--m3-primary-container); color:var(--m3-on-primary-container);">
                   Reajustar
                 </button>
               </div>
@@ -1627,32 +1659,30 @@
             <!-- Temporizador de sesión (SOLO visible si state.showTimer === true) -->
             ${state.showTimer ? `
               <div class="p-4 m3-card space-y-3">
-                <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center justify-between">
                   <div>
                     <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--m3-text-muted)">Temporizador de sesión</div>
-                    <div id="timer-display" class="text-2xl font-bold tabular-nums mt-0.5">
-                      ${formatTimer(timer.mode === 'countdown' ? Math.max(0, timer.targetSeconds - timer.elapsedSeconds) : timer.elapsedSeconds)}
-                    </div>
+                    <div id="timer-display" class="text-2xl font-bold tabular-nums leading-tight mt-0.5">${formatTimer(timerDisplayVal)}</div>
                   </div>
                   <div class="flex items-center gap-2">
-                    <button id="timer-toggle-btn" type="button" data-action="timer-toggle"
-                      class="px-4 py-2 m3-btn-primary text-xs font-bold m3-press">
+                    <button type="button" data-action="timer-toggle" class="px-4 py-2 m3-btn-primary text-xs font-bold m3-press">
                       ${timer.running ? 'Pausar' : 'Iniciar'}
                     </button>
-                    <button type="button" data-action="timer-reset"
-                      class="px-3 py-2 rounded-full text-xs font-bold m3-press"
-                      style="background:var(--m3-surface-container); color:var(--m3-text-muted);">
+                    <button type="button" data-action="timer-reset" class="px-3 py-2 rounded-full text-xs font-bold m3-press"
+                      style="background:var(--m3-surface-container); color:var(--m3-text);">
                       Reiniciar
                     </button>
                   </div>
                 </div>
-                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <div class="flex flex-wrap gap-1.5">
                   ${[5, 10, 15, 20, 0].map(m => {
                     const active = (m === 0 && timer.mode === 'stopwatch') || (m > 0 && timer.mode === 'countdown' && timer.targetSeconds === m * 60);
                     return `
                       <button type="button" data-action="timer-preset" data-value="${m}"
-                        class="px-3 py-1.5 rounded-full text-xs font-bold tabular-nums m3-press shrink-0"
-                        style="${active ? 'background:var(--m3-text); color:var(--m3-surface-lowest);' : 'background:var(--m3-surface-container); color:var(--m3-text-muted);'}">
+                        class="px-3 py-1.5 rounded-full text-xs font-bold m3-press"
+                        style="${active
+                          ? 'background:var(--m3-text); color:var(--m3-bg);'
+                          : 'background:var(--m3-surface-container); color:var(--m3-text-muted);'}">
                         ${m === 0 ? 'Libre' : `${m} min`}
                       </button>
                     `;
@@ -1661,58 +1691,56 @@
               </div>
             ` : ''}
 
-            <!-- Tarjeta Hero de Lectura -->
+            <!-- Tarjeta Hero de Lectura del Día -->
             <div class="p-5 m3-card-hero space-y-4">
               <div class="flex items-center justify-between gap-2">
-                <button type="button" data-action="day-nav" data-value="-1" ${activeIdx <= 0 ? 'disabled' : ''}
-                  class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold m3-press ${activeIdx <= 0 ? 'opacity-30 pointer-events-none' : ''}"
-                  style="background:var(--m3-surface-container); color:var(--m3-text);">
-                  ←
-                </button>
-                <div class="text-center space-y-1.5 min-w-0">
+                <button type="button" data-action="day-nav" data-value="-1" ${currentIdx <= 0 ? 'disabled' : ''}
+                  class="w-9 h-9 rounded-full flex items-center justify-center m3-press disabled:opacity-30"
+                  style="background:var(--m3-surface-container);">←</button>
+                <div class="text-center min-w-0">
                   <div class="text-xs font-medium tabular-nums" style="color:var(--m3-text-muted)">
-                    Día ${day.dayNumber} de ${schedule.length} · ${state.selectedDayOffset === 0 ? 'Hoy' : state.selectedDayOffset < 0 ? 'Día anterior' : 'Adelanto'}
+                    Día ${day.dayNumber} de ${schedule.length} · ${state.selectedDayOffset === 0 ? 'Hoy' : state.selectedDayOffset < 0 ? 'Anterior' : 'Adelanto'}
                   </div>
-                  <div class="inline-block px-3 py-1 rounded-full text-[11px] font-bold text-white truncate max-w-[210px]" style="background:${day.color}">
+                  <div class="inline-block mt-1 px-3 py-0.5 rounded-full text-[11px] font-bold text-white truncate max-w-[210px]"
+                    style="background:${day.color}">
                     ${escapeHtml(day.sectionTitle)}
                   </div>
                 </div>
-                <button type="button" data-action="day-nav" data-value="1" ${activeIdx >= schedule.length - 1 ? 'disabled' : ''}
-                  class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold m3-press ${activeIdx >= schedule.length - 1 ? 'opacity-30 pointer-events-none' : ''}"
-                  style="background:var(--m3-surface-container); color:var(--m3-text);">
-                  →
-                </button>
+                <button type="button" data-action="day-nav" data-value="1" ${currentIdx >= schedule.length - 1 ? 'disabled' : ''}
+                  class="w-9 h-9 rounded-full flex items-center justify-center m3-press disabled:opacity-30"
+                  style="background:var(--m3-surface-container);">→</button>
               </div>
 
               <div class="text-center space-y-1.5">
-                <h2 class="text-2xl font-bold leading-snug">${day.passages.map(p => p.label).join(' · ')}</h2>
-                <p class="text-xs font-medium" style="color:var(--m3-text-muted)">~${estMin} min estimados</p>
-                <div class="inline-block px-3 py-1 rounded-full text-[11px] font-medium" style="background:var(--m3-surface-container); color:var(--m3-text-muted);">
-                  ${escapeHtml(metaText)}
+                <h2 class="text-2xl font-bold leading-snug">${escapeHtml(passageTitle)}</h2>
+                <div class="text-xs" style="color:var(--m3-text-muted)">~${minsEst} min estimados</div>
+                <div class="inline-block px-3 py-1 rounded-full text-xs font-medium"
+                  style="background:var(--m3-surface-container); color:var(--m3-text);">
+                  Meta: ${partialV ? `${BOOK_MAP[firstUnfinished.bookId].name} ${firstUnfinished.chapter} (desde v. ${resumeVerse})` : escapeHtml(passageTitle)}
                 </div>
               </div>
 
-              <!-- Botón principal JW Library -->
-              <button type="button" data-action="open-jw" data-book="${firstUnfinished.bookId}" data-ch="${firstUnfinished.chapter}" data-v="${resumeVerse}"
+              <!-- Botón principal de lectura: texto exacto "Leer" + enlace nativo directo a JW Library -->
+              <a ${buildJwLinkAttrs(firstUnfinished.bookId, firstUnfinished.chapter, resumeVerse)}
                 class="w-full py-3.5 m3-btn-primary text-sm font-bold flex items-center justify-center gap-2 m3-press">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
-                Leer en JW Library
-              </button>
+                Leer
+              </a>
 
               <!-- Lista de capítulos de la sesión -->
               <div class="space-y-2">
                 ${day.passages.map(p => {
                   const k = chapKey(p.bookId, p.chapter);
-                  const done = Boolean(state.completedChapters[k]);
-                  const partV = state.partialVerses[k];
-                  const targetV = (state.profile === 'principiante' && partV) ? partV + 1 : p.vStart;
+                  const done = !!state.completedChapters[k];
+                  const part = state.partialVerses[k];
+                  const targetV = part ? Math.min(BOOK_MAP[p.bookId].v[p.chapter - 1], part + 1) : p.vStart;
                   return `
-                    <div class="p-3 rounded-2xl flex items-center justify-between gap-2 transition"
+                    <div class="p-3 rounded-2xl flex items-center justify-between gap-2 border"
                       style="${done
-                        ? 'background:var(--m3-success-container); border:1px solid var(--m3-success);'
-                        : 'background:var(--m3-surface-low); border:1px solid var(--m3-outline);'}">
+                        ? 'background:var(--m3-success-container); border-color:transparent;'
+                        : 'background:var(--m3-surface-low); border-color:var(--m3-outline);'}">
                       <button type="button" data-action="toggle-chapter" data-book="${p.bookId}" data-ch="${p.chapter}"
-                        class="flex items-center gap-3 min-w-0 flex-1 text-left m3-press">
+                        class="flex items-center gap-3 flex-1 text-left min-w-0 m3-press">
                         <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs font-bold"
                           style="${done
                             ? 'background:var(--m3-success); color:#FFFFFF;'
@@ -1720,54 +1748,55 @@
                           ${done ? '✓' : ''}
                         </span>
                         <div class="min-w-0">
-                          <div class="text-sm font-bold truncate ${done ? 'line-through opacity-75' : ''}">${p.label}</div>
-                          ${(!done && partV) ? `<div class="text-[11px] font-bold" style="color:var(--m3-on-amber-container)">En progreso · Hasta v. ${partV}</div>` : ''}
+                          <div class="text-sm font-bold truncate ${done ? 'line-through opacity-75' : ''}">${escapeHtml(p.label)}</div>
+                          ${part && !done ? `<div class="text-[11px] font-medium" style="color:var(--m3-amber)">En progreso · hasta v. ${part}</div>` : ''}
                         </div>
                       </button>
 
                       <div class="flex items-center gap-1.5 shrink-0">
-                        ${(state.profile === 'principiante' && !done) ? `
+                        ${state.profile === 'principiante' && !done ? `
                           <button type="button" data-action="open-verse-modal" data-book="${p.bookId}" data-ch="${p.chapter}"
                             class="px-2.5 py-1.5 rounded-full text-[11px] font-bold m3-press"
                             style="background:var(--m3-surface-lowest); color:var(--m3-text); border:1px solid var(--m3-outline-strong);">
-                            ${partV ? `v. ${partV}` : 'Hasta v...'}
+                            ${part ? `v. ${part}` : 'Hasta v...'}
                           </button>
                         ` : ''}
-                        <button type="button" data-action="open-jw" data-book="${p.bookId}" data-ch="${p.chapter}" data-v="${targetV}" aria-label="Abrir ${p.label} en JW Library"
+                        <a ${buildJwLinkAttrs(p.bookId, p.chapter, targetV)}
+                          aria-label="Abrir ${escapeHtml(p.label)} en JW Library"
                           class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold m3-press"
                           style="background:var(--m3-surface-lowest); color:var(--m3-primary); border:1px solid var(--m3-outline);">
                           ↗
-                        </button>
+                        </a>
                       </div>
                     </div>
                   `;
                 }).join('')}
               </div>
 
-              <button type="button" data-action="complete-day" data-value="${activeIdx}"
+              <button type="button" data-action="complete-day" data-value="${currentIdx}"
                 class="w-full py-3.5 rounded-full text-sm font-bold m3-press"
                 style="${dayDone
-                  ? 'background:var(--m3-success-container); color:var(--m3-on-success-container);'
-                  : 'background:var(--m3-text); color:var(--m3-surface-lowest);'}">
-                ${dayDone ? '✓ Lectura completada (toca para desmarcar)' : 'Completar lectura de hoy'}
+                  ? 'background:var(--m3-surface-container); color:var(--m3-text);'
+                  : 'background:var(--m3-text); color:var(--m3-bg);'}">
+                ${dayDone ? 'Desmarcar lectura de hoy' : 'Completar lectura de hoy'}
               </button>
             </div>
 
-            <!-- Tarjeta rápida de Nota de Aprendizaje -->
+            <!-- Nota rápida de Aprendizaje -->
             <div class="p-4 m3-card space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style="color:var(--m3-amethyst)">
-                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/></svg>
-                  <span>Nota de aprendizaje (${primaryBook.name} ${firstUnfinished.chapter})</span>
+                <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style="color:var(--m3-amethyst)">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 22 8.5 9 12 3 15.5 9 12 22"/></svg>
+                  <span>Nota de aprendizaje (${escapeHtml(firstUnfinished.label)})</span>
                 </div>
-                <button type="button" data-action="switch-tab" data-value="aprendizaje" class="text-xs font-bold m3-press" style="color:var(--m3-amethyst)">
+                <button type="button" data-action="switch-tab" data-value="aprendizaje" class="text-xs font-bold m3-press" style="color:var(--m3-primary)">
                   Ver cuaderno →
                 </button>
               </div>
               <textarea id="quick-note-input" rows="2" placeholder="Anota una idea clave o lección práctica de tu lectura..."
-                class="w-full p-3 m3-input text-xs"></textarea>
+                class="w-full px-3.5 py-2.5 m3-input text-xs leading-relaxed"></textarea>
               <button type="button" data-action="save-quick-note" data-book="${firstUnfinished.bookId}" data-ch="${firstUnfinished.chapter}"
-                class="w-full py-2.5 rounded-full text-xs font-bold m3-press"
+                class="px-4 py-2 rounded-full text-xs font-bold m3-press"
                 style="background:var(--m3-amethyst-container); color:var(--m3-on-amethyst-container);">
                 Guardar en Aprendizaje
               </button>
@@ -1777,94 +1806,87 @@
       }
 
       /* =========================================================================
-         12. PESTAÑA 2: PLAN (INDEPENDIENTE + BUSCADOR SIN CERRAR TECLADO)
+         13. PESTAÑA 2: PLAN (PROGRAMA + 66 LIBROS, BUSCADOR FLUIDO SIN CERRAR TECLADO)
          ========================================================================= */
       function buildPlanResultsHTML() {
         const schedule = getSchedule();
-        const q = normalizeText(state.planSearch);
+        const q = normStr(state.planSearch);
 
-        const filtered = schedule
-          .map((d, idx) => ({ d, idx }))
-          .filter(({ d }) => {
-            if (state.mode === 'tematico' && state.thematicSelection !== 'all') {
-              if (state.thematicSelection === 'profetas_juntados') {
-                if (d.sectionId !== 'profetas') return false;
-              } else if (state.thematicSelection === 'cartas_juntadas') {
-                if (d.sectionId !== 'pablo' && d.sectionId !== 'otros_apostoles') return false;
-              } else if (d.sectionId !== state.thematicSelection) {
-                return false;
-              }
-            }
-            const done = isDayComplete(d);
-            if (state.planFilter === 'pendientes' && done) return false;
-            if (state.planFilter === 'completadas' && !done) return false;
-            if (q) {
-              const hay = normalizeText(`dia ${d.dayNumber} ${d.sectionTitle} ${d.passages.map(p => p.label).join(' ')}`);
-              if (!hay.includes(q)) return false;
-            }
-            return true;
+        let list = schedule.map((d, idx) => ({ d, idx }));
+
+        if (state.mode === 'tematico' && state.thematicSelection !== 'all') {
+          if (state.thematicSelection === 'profetas_juntados') {
+            list = list.filter(x => x.d.sectionId === 'profetas' || x.d.sectionId === 'otros_apostoles');
+          } else if (state.thematicSelection === 'cartas_juntadas') {
+            list = list.filter(x => x.d.sectionId === 'pablo' || x.d.sectionId === 'otros_apostoles');
+          } else {
+            list = list.filter(x => x.d.sectionId === state.thematicSelection);
+          }
+        }
+
+        if (state.planFilter === 'pendientes') list = list.filter(x => !isDayCompleted(x.d));
+        else if (state.planFilter === 'completadas') list = list.filter(x => isDayCompleted(x.d));
+
+        if (q) {
+          list = list.filter(({ d }) => {
+            const hay = normStr(`dia ${d.dayNumber} ${d.sectionTitle} ${d.passages.map(p => p.label).join(' ')}`);
+            return hay.includes(q);
           });
+        }
 
-        const shown = filtered.slice(0, 120);
+        const shown = list.slice(0, 120);
+        if (!shown.length) {
+          return `<div class="p-8 text-center text-xs m3-card" style="color:var(--m3-text-muted)">No se encontraron sesiones con ese filtro.</div>`;
+        }
 
         return `
-          <div class="text-xs font-medium mb-2.5 tabular-nums" style="color:var(--m3-text-muted)">
-            Mostrando ${shown.length} de ${filtered.length} sesiones (${state.months} meses)
+          <div class="text-xs font-medium mb-2" style="color:var(--m3-text-muted)">
+            Mostrando ${shown.length} de ${list.length} sesiones (${state.months} meses)
           </div>
-          ${shown.length === 0 ? `
-            <div class="p-8 m3-card text-center text-xs" style="color:var(--m3-text-muted)">
-              No se encontraron sesiones con ese filtro.
-            </div>
-          ` : `
-            <div class="space-y-2.5">
-              ${shown.map(({ d, idx }) => {
-                const done = isDayComplete(d);
-                const partial = isDayPartial(d);
-                const firstP = d.passages[0];
-                return `
-                  <div class="p-3.5 m3-card flex items-center justify-between gap-2.5">
-                    <button type="button" data-action="jump-day" data-value="${idx}" class="min-w-0 flex-1 text-left m3-press">
-                      <div class="text-[11px] font-medium truncate" style="color:var(--m3-text-muted)">
-                        Día ${d.dayNumber} · ${escapeHtml(d.sectionTitle)}
-                      </div>
-                      <div class="text-sm font-bold truncate mt-0.5 ${done ? 'line-through opacity-65' : ''}">
-                        ${d.passages.map(p => p.label).join(' · ')}
-                      </div>
-                      ${partial ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:var(--m3-amber-container); color:var(--m3-on-amber-container);">En progreso</span>` : ''}
-                    </button>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                      <button type="button" data-action="open-jw" data-book="${firstP.bookId}" data-ch="${firstP.chapter}" data-v="${firstP.vStart}"
-                        class="px-2.5 py-1.5 rounded-full text-[11px] font-bold m3-press"
-                        style="background:var(--m3-primary-container); color:var(--m3-on-primary-container);">
-                        JW
-                      </button>
-                      <button type="button" data-action="complete-day" data-value="${idx}" aria-label="Marcar día ${d.dayNumber}"
-                        class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold m3-press"
-                        style="${done
-                          ? 'background:var(--m3-success); color:#FFFFFF;'
-                          : 'border:2px solid var(--m3-outline-strong); background:var(--m3-surface-low);'}">
-                        ${done ? '✓' : ''}
-                      </button>
+          <div class="space-y-2.5">
+            ${shown.map(({ d, idx }) => {
+              const done = isDayCompleted(d);
+              const firstP = d.passages[0];
+              return `
+                <div class="p-3.5 m3-card flex items-center justify-between gap-2">
+                  <button type="button" data-action="jump-day" data-value="${idx}" class="flex-1 text-left min-w-0 m3-press">
+                    <div class="text-[11px] font-medium truncate" style="color:var(--m3-text-muted)">
+                      Día ${d.dayNumber} · ${escapeHtml(d.sectionTitle)}
                     </div>
+                    <div class="text-sm font-bold truncate mt-0.5 ${done ? 'line-through opacity-60' : ''}">
+                      ${escapeHtml(d.passages.map(p => p.label).join(' · '))}
+                    </div>
+                  </button>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <a ${buildJwLinkAttrs(firstP.bookId, firstP.chapter, firstP.vStart)}
+                      class="px-2.5 py-1.5 rounded-full text-[11px] font-bold m3-press"
+                      style="background:var(--m3-primary-container); color:var(--m3-on-primary-container);">
+                      JW
+                    </a>
+                    <button type="button" data-action="complete-day" data-value="${idx}" aria-label="Marcar día ${d.dayNumber}"
+                      class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold m3-press"
+                      style="${done
+                        ? 'background:var(--m3-success); color:#FFFFFF;'
+                        : 'border:2px solid var(--m3-outline-strong); background:var(--m3-surface-low);'}">
+                      ${done ? '✓' : ''}
+                    </button>
                   </div>
-                `;
-              }).join('')}
-            </div>
-          `}
+                </div>
+              `;
+            }).join('')}
+          </div>
         `;
       }
 
       function buildBooksResultsHTML() {
-        const q = normalizeText(state.booksSearch);
-        const matches = (b) => !q || normalizeText(`${b.name} ${b.abbr}`).includes(q);
-        const hbBooks = BOOKS.filter(b => b.t === 'hb' && matches(b));
-        const grBooks = BOOKS.filter(b => b.t === 'gr' && matches(b));
+        const q = normStr(state.booksSearch);
+        const filterBooks = (t) => BOOKS.filter(b => b.t === t && (!q || normStr(`${b.name} ${b.abbr}`).includes(q)));
 
-        const renderGrid = (title, list) => {
+        const renderGroup = (title, list) => {
           if (!list.length) return '';
           return `
             <div class="space-y-2.5">
-              <h3 class="text-xs font-bold uppercase tracking-wider px-1" style="color:var(--m3-text-muted)">${title}</h3>
+              <h2 class="text-xs font-bold tracking-wider uppercase px-1" style="color:var(--m3-text-muted)">${title}</h2>
               <div class="grid grid-cols-2 gap-2.5">
                 ${list.map(b => {
                   let done = 0;
@@ -1873,16 +1895,13 @@
                   return `
                     <button type="button" data-action="open-book-modal" data-book="${b.id}"
                       class="p-3.5 m3-card text-left space-y-2 m3-press">
-                      <div class="flex items-center justify-between gap-1">
-                        <span class="font-bold text-sm truncate">${b.name}</span>
-                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md" style="background:var(--m3-surface-container); color:var(--m3-text-muted)">${b.abbr}</span>
-                      </div>
-                      <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--m3-surface-container)">
-                        <div class="h-full rounded-full" style="width:${pct}%; background:${pct === 100 ? 'var(--m3-success)' : 'var(--m3-primary)'}"></div>
-                      </div>
+                      <div class="font-bold text-sm truncate">${escapeHtml(b.name)}</div>
                       <div class="flex items-center justify-between text-[11px] tabular-nums" style="color:var(--m3-text-muted)">
                         <span>${done}/${b.ch}</span>
-                        <span class="font-bold">${pct}%</span>
+                        <span>${pct}%</span>
+                      </div>
+                      <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--m3-surface-container)">
+                        <div class="h-full rounded-full" style="width:${pct}%; background:var(--m3-primary)"></div>
                       </div>
                     </button>
                   `;
@@ -1892,54 +1911,51 @@
           `;
         };
 
-        const html = renderGrid('ESCRITURAS HEBREOARAMEAS', hbBooks) + renderGrid('ESCRITURAS GRIEGAS CRISTIANAS', grBooks);
-        return html || `<div class="p-8 m3-card text-center text-xs" style="color:var(--m3-text-muted)">No se encontraron libros con "${escapeHtml(state.booksSearch)}".</div>`;
+        const hbHtml = renderGroup('ESCRITURAS HEBREOARAMEAS', filterBooks('hb'));
+        const grHtml = renderGroup('ESCRITURAS GRIEGAS CRISTIANAS', filterBooks('gr'));
+        if (!hbHtml && !grHtml) {
+          return `<div class="p-8 text-center text-xs m3-card" style="color:var(--m3-text-muted)">No se encontraron libros con ese nombre.</div>`;
+        }
+        return `<div class="space-y-5">${hbHtml}${grHtml}</div>`;
       }
 
       function renderPlanTab() {
         const isBooks = state.planSubView === 'libros';
-        let thematicChips = '';
-        if (!isBooks && state.mode === 'tematico') {
-          const themes = [
-            { id: 'all', label: 'Todos los temas', color: 'var(--m3-text)' },
-            ...CANONICAL_SECTIONS.map(s => ({ id: s.id, label: s.title, color: s.color })),
-            { id: 'profetas_juntados', label: 'Todos los Profetas', color: '#6A44B8' },
-            { id: 'cartas_juntadas', label: 'Todas las Cartas', color: '#16A34A' }
-          ];
-          thematicChips = `
-            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-              ${themes.map(t => {
-                const active = state.thematicSelection === t.id;
-                return `
-                  <button type="button" data-action="set-thematic" data-value="${t.id}"
-                    class="px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap m3-press border"
-                    style="${active
-                      ? `background:${t.color}; color:#FFFFFF; border-color:${t.color};`
-                      : 'background:var(--m3-surface-lowest); color:var(--m3-text); border-color:var(--m3-outline-strong);'}">
-                    ${escapeHtml(t.label)}
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          `;
-        }
+        const thematicPills = state.mode === 'tematico' && !isBooks ? `
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            ${[
+              { id: 'all', title: 'Todos los temas' },
+              ...CANONICAL_SECTIONS.map(s => ({ id: s.id, title: s.title })),
+              { id: 'profetas_juntados', title: 'Todos los Profetas' },
+              { id: 'cartas_juntadas', title: 'Todas las Cartas' }
+            ].map(t => `
+              <button type="button" data-action="set-thematic" data-value="${t.id}"
+                class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap m3-press"
+                style="${state.thematicSelection === t.id
+                  ? 'background:var(--m3-primary); color:#FFFFFF;'
+                  : 'background:var(--m3-surface-lowest); color:var(--m3-text-muted); border:1px solid var(--m3-outline);'}">
+                ${escapeHtml(t.title)}
+              </button>
+            `).join('')}
+          </div>
+        ` : '';
 
         return `
           <div class="px-4 pt-5 safe-bottom space-y-4 animate-m3">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
               <div>
                 <h1 class="text-2xl font-bold leading-tight">Plan de lectura</h1>
                 <p class="text-xs font-medium mt-0.5" style="color:var(--m3-text-muted)">
-                  ${getModeLabel(state.mode)} · ${state.months} meses
+                  Plan ${getModeLabel(state.mode)} · ${state.months} meses
                 </p>
               </div>
               <div class="m3-segmented flex shrink-0">
                 <button type="button" data-action="plan-subview" data-value="programa"
-                  class="px-3.5 py-1.5 text-xs font-bold m3-seg-btn ${!isBooks ? 'active' : ''}">
+                  class="px-3 py-1.5 text-xs font-bold m3-seg-btn ${!isBooks ? 'active' : ''}">
                   Programa
                 </button>
                 <button type="button" data-action="plan-subview" data-value="libros"
-                  class="px-3.5 py-1.5 text-xs font-bold m3-seg-btn ${isBooks ? 'active' : ''}">
+                  class="px-3 py-1.5 text-xs font-bold m3-seg-btn ${isBooks ? 'active' : ''}">
                   66 Libros
                 </button>
               </div>
@@ -1949,7 +1965,7 @@
               <input type="search" data-action="plan-search" value="${escapeHtml(state.planSearch)}"
                 placeholder="Buscar libro, capítulo o día (ej. Mateo, Salmos, Día 15)..."
                 class="w-full px-4 py-3 m3-input text-xs font-medium" />
-              ${thematicChips}
+              ${thematicPills}
               <div class="flex gap-1.5">
                 ${[
                   { id: 'todas', label: 'Todas' },
@@ -1957,10 +1973,10 @@
                   { id: 'completadas', label: 'Completadas' }
                 ].map(f => `
                   <button type="button" data-action="set-plan-filter" data-value="${f.id}"
-                    class="px-3.5 py-1.5 rounded-full text-xs font-bold m3-press border"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-bold m3-press"
                     style="${state.planFilter === f.id
-                      ? 'background:var(--m3-text); color:var(--m3-surface-lowest); border-color:var(--m3-text);'
-                      : 'background:var(--m3-surface-lowest); color:var(--m3-text-muted); border-color:var(--m3-outline-strong);'}">
+                      ? 'background:var(--m3-text); color:var(--m3-bg);'
+                      : 'background:var(--m3-surface-lowest); color:var(--m3-text-muted); border:1px solid var(--m3-outline);'}">
                     ${f.label}
                   </button>
                 `).join('')}
@@ -1968,45 +1984,43 @@
               <div id="plan-results">${buildPlanResultsHTML()}</div>
             ` : `
               <input type="search" data-action="books-search" value="${escapeHtml(state.booksSearch)}"
-                placeholder="Buscar libro de la Biblia (ej. Génesis, Mateo, Salmos)..."
+                placeholder="Buscar entre los 66 libros (ej. Génesis, Mateo)..."
                 class="w-full px-4 py-3 m3-input text-xs font-medium" />
-              <div id="books-results" class="space-y-5">${buildBooksResultsHTML()}</div>
+              <div id="books-results">${buildBooksResultsHTML()}</div>
             `}
           </div>
         `;
       }
 
       /* =========================================================================
-         13. PESTAÑA 3: APRENDIZAJE (INDEPENDIENTE + BUSCADOR SIN CERRAR TECLADO)
+         14. PESTAÑA 3: APRENDIZAJE (CUADERNO DE NOTAS CON BUSCADOR FLUIDO)
          ========================================================================= */
       function buildNotesResultsHTML() {
-        const q = normalizeText(state.notesSearch);
+        const q = normStr(state.notesSearch);
         let list = [...state.learningNotes];
 
         if (state.notesBookFilter !== 'all') {
           list = list.filter(n => Number(n.bookId) === Number(state.notesBookFilter));
         }
+
         if (q) {
           list = list.filter(n => {
             const b = BOOK_MAP[n.bookId];
-            const hay = normalizeText(`${b ? b.name : ''} ${n.chapter} ${n.verse || ''} ${n.text}`);
-            return hay.includes(q);
+            return normStr(`${b ? b.name : ''} ${n.chapter} ${n.verse} ${n.text}`).includes(q);
           });
         }
 
         if (state.notesSort === 'biblico') {
           list.sort((a, b) => (a.bookId - b.bookId) || (a.chapter - b.chapter));
         } else {
-          list.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+          list.sort((a, b) => String(b.updatedAt || b.createdAt).localeCompare(String(a.updatedAt || a.createdAt)));
         }
 
         if (!list.length) {
           return `
-            <div class="p-8 m3-card text-center space-y-2">
-              <p class="text-sm font-bold">Tu cuaderno de aprendizaje está listo</p>
-              <p class="text-xs leading-relaxed" style="color:var(--m3-text-muted)">
-                Guarda lecciones, perlas espirituales y aplicaciones prácticas de cada capítulo que leas.
-              </p>
+            <div class="p-8 text-center m3-card space-y-2">
+              <div class="text-sm font-bold">Tu cuaderno de aprendizaje está vacío</div>
+              <p class="text-xs" style="color:var(--m3-text-muted)">Guarda ideas clave o lecciones prácticas desde Hoy o pulsando "+ Nueva nota".</p>
             </div>
           `;
         }
@@ -2015,23 +2029,23 @@
           <div class="space-y-3">
             ${list.map(n => {
               const b = BOOK_MAP[n.bookId];
-              const ref = `${b ? b.name : 'Libro'} ${n.chapter}${n.verse ? ':' + n.verse : ''}`;
-              const dateStr = n.updatedAt ? new Date(n.updatedAt).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+              const ref = `${b ? b.name : 'Libro'} ${n.chapter}${n.verse ? `:${n.verse}` : ''}`;
+              const dateTxt = n.updatedAt ? new Date(n.updatedAt).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }) : '';
               return `
                 <div class="p-4 m3-card space-y-2.5">
                   <div class="flex items-center justify-between gap-2">
                     <span class="px-2.5 py-1 rounded-full text-xs font-bold" style="background:var(--m3-amethyst-container); color:var(--m3-on-amethyst-container);">
                       ${escapeHtml(ref)}
                     </span>
-                    <span class="text-[11px]" style="color:var(--m3-text-muted)">${escapeHtml(dateStr)}</span>
+                    <span class="text-[11px]" style="color:var(--m3-text-subtle)">${escapeHtml(dateTxt)}</span>
                   </div>
                   <p class="text-sm leading-relaxed whitespace-pre-wrap">${escapeHtml(n.text)}</p>
-                  <div class="flex items-center justify-end gap-2 pt-1" style="border-top:1px solid var(--m3-outline)">
-                    <button type="button" data-action="open-jw" data-book="${n.bookId}" data-ch="${n.chapter}" data-v="${parseInt(n.verse, 10) || 1}"
+                  <div class="flex items-center justify-end gap-2 pt-1.5" style="border-top:1px solid var(--m3-outline)">
+                    <a ${buildJwLinkAttrs(n.bookId, n.chapter, parseInt(n.verse, 10) || 1)}
                       class="px-2.5 py-1 rounded-full text-[11px] font-bold m3-press"
                       style="background:var(--m3-primary-container); color:var(--m3-on-primary-container);">
                       JW
-                    </button>
+                    </a>
                     <button type="button" data-action="edit-note" data-id="${escapeHtml(n.id)}"
                       class="px-2.5 py-1 rounded-full text-[11px] font-bold m3-press"
                       style="background:var(--m3-surface-container); color:var(--m3-text);">
@@ -2092,7 +2106,7 @@
               <button type="button" data-action="copy-notes"
                 class="px-3 py-1.5 rounded-full text-xs font-bold m3-press"
                 style="background:var(--m3-surface-container); color:var(--m3-text);">
-                Copiar .txt
+                Copiar (.txt)
               </button>
             </div>
 
@@ -2107,7 +2121,7 @@
                   <button type="button" data-action="notes-book-filter" data-value="${b.id}"
                     class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap m3-press"
                     style="${Number(state.notesBookFilter) === b.id ? 'background:var(--m3-amethyst); color:#FFFFFF;' : 'background:var(--m3-surface-container); color:var(--m3-text-muted);'}">
-                    ${b.name}
+                    ${escapeHtml(b.name)}
                   </button>
                 `).join('')}
               </div>
@@ -2119,7 +2133,7 @@
       }
 
       /* =========================================================================
-         14. PESTAÑA 4: PROGRESO (INDEPENDIENTE + FLAMITA SINCRONIZADA)
+         15. PESTAÑA 4: PROGRESO (INDEPENDIENTE + FLAMITA SINCRONIZADA)
          ========================================================================= */
       function renderProgressTab() {
         const stats = getGlobalStats();
@@ -2245,7 +2259,7 @@
       }
 
       /* =========================================================================
-         15. PESTAÑA 5: AJUSTES (INDEPENDIENTE)
+         16. PESTAÑA 5: AJUSTES (INDEPENDIENTE)
          ========================================================================= */
       function renderSettingsTab() {
         const allowedMonths = getAllowedMonths(state.profile);
@@ -2369,7 +2383,7 @@
                 <div>
                   <div class="font-bold text-sm">Temporizador en pantalla principal</div>
                   <div class="text-xs leading-relaxed mt-0.5" style="color:var(--m3-text-muted)">
-                    Al activarlo o desactivarlo aquí se muestra u oculta el cronómetro en la pantalla Hoy para mantenerla limpia.
+                    Al desactivarlo aquí desaparece por completo de la pantalla Hoy para mantenerla limpia.
                   </div>
                 </div>
                 <button type="button" role="switch" aria-checked="${state.showTimer ? 'true' : 'false'}"
@@ -2418,7 +2432,7 @@
       }
 
       /* =========================================================================
-         16. PÍLDORA FLOTANTE INFERIOR (5 PESTAÑAS)
+         17. PÍLDORA FLOTANTE INFERIOR (5 PESTAÑAS)
          ========================================================================= */
       function renderBottomNav() {
         const tabs = [
@@ -2479,29 +2493,36 @@
       }
 
       /* =========================================================================
-         17. RENDER PRINCIPAL
+         18. RENDER PRINCIPAL PROTEGIDO CON TRY/CATCH
          ========================================================================= */
       function render() {
-        const app = document.getElementById('app');
-        if (!app) return;
+        try {
+          const app = document.getElementById('app');
+          if (!app) return;
 
-        if (!state.onboarded) {
-          app.innerHTML = renderOnboarding();
-          return;
+          if (!state.onboarded) {
+            app.innerHTML = renderOnboarding();
+            return;
+          }
+
+          let content = '';
+          if (state.activeTab === 'hoy') content = renderTodayTab();
+          else if (state.activeTab === 'plan') content = renderPlanTab();
+          else if (state.activeTab === 'aprendizaje') content = renderLearningTab();
+          else if (state.activeTab === 'progreso') content = renderProgressTab();
+          else content = renderSettingsTab();
+
+          app.innerHTML = content + renderBottomNav();
+        } catch (err) {
+          const app = document.getElementById('app');
+          if (app) {
+            app.innerHTML = `<div class="p-6 text-center text-sm">Ocurrió un error al cargar la vista. Recarga la página.</div>`;
+          }
         }
-
-        let content = '';
-        if (state.activeTab === 'hoy') content = renderTodayTab();
-        else if (state.activeTab === 'plan') content = renderPlanTab();
-        else if (state.activeTab === 'aprendizaje') content = renderLearningTab();
-        else if (state.activeTab === 'progreso') content = renderProgressTab();
-        else content = renderSettingsTab();
-
-        app.innerHTML = content + renderBottomNav();
       }
 
       /* =========================================================================
-         18. DELEGACIÓN CENTRALIZADA DE EVENTOS (CLICK, INPUT, CHANGE)
+         19. DELEGACIÓN CENTRALIZADA DE EVENTOS (CLICK, INPUT, CHANGE)
          ========================================================================= */
       document.addEventListener('click', (e) => {
         const target = e.target.closest('[data-action]');
@@ -2564,9 +2585,6 @@
           case 'day-nav':
             state.selectedDayOffset = (state.selectedDayOffset || 0) + Number(val);
             render();
-            break;
-          case 'open-jw':
-            openInJwLibrary(Number(target.dataset.book), Number(target.dataset.ch), Number(target.dataset.v) || 1);
             break;
           case 'toggle-chapter':
             toggleChapterComplete(Number(target.dataset.book), Number(target.dataset.ch));
@@ -2807,13 +2825,18 @@
       });
 
       /* =========================================================================
-         19. INICIALIZACIÓN GARANTIZADA
+         20. INICIALIZACIÓN GARANTIZADA (ANTI-PANTALLA EN BLANCO)
          ========================================================================= */
       function init() {
-        auditAllBooks();
-        applyTheme();
-        initPwaIconsAndManifest();
-        render();
+        try {
+          auditAllBooks();
+          applyTheme();
+          initPwaIconsAndManifest();
+          render();
+        } catch (err) {
+          const app = document.getElementById('app');
+          if (app) app.innerHTML = '<div class="p-6 text-center text-sm">Error al iniciar la aplicación.</div>';
+        }
       }
 
       if (document.readyState === 'loading') {
