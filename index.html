@@ -14,10 +14,10 @@
   <link id="apple-icon-link" rel="apple-touch-icon" />
   <link id="manifest-link" rel="manifest" />
 
-  <!-- Tipografía Plus Jakarta Sans + Roboto -->
+  <!-- Tipografía estilo JW Library: Roboto -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <style>
     /* =====================================================================
@@ -172,12 +172,12 @@
       font-size: 15px;
       line-height: 1.48;
       overflow-x: hidden;
-      padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px));
       transition: background-color 0.25s var(--standard-easing), color 0.25s var(--standard-easing);
     }
 
-    h1, h2, h3, .app-title, .day-nav-center, .modal-title, .hero-passage, .stat-big, .timer-digits, .card-title {
-      font-family: 'Plus Jakarta Sans', 'Roboto', sans-serif;
+    h1, h2, h3, .app-greeting, .day-nav-center, .modal-title, .hero-passage, .stat-big, .timer-digits, .card-title {
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     button, input, select, textarea {
@@ -223,40 +223,17 @@
     .header-left {
       display: flex;
       align-items: center;
-      gap: 12px;
       min-width: 0;
+      flex: 1;
     }
 
-    .app-logo-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 16px;
-      box-shadow: 0 4px 14px rgba(39, 77, 130, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .header-titles {
-      min-width: 0;
-    }
-
-    .app-title {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      margin: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .app-subtitle {
-      font-size: 12.5px;
-      color: var(--md-sys-color-on-surface-variant);
+    .app-greeting {
+      font-size: 19px;
       font-weight: 500;
+      letter-spacing: 0;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--md-sys-color-on-surface);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -276,9 +253,9 @@
       padding: 6px 10px;
       border-radius: var(--shape-full);
       border: none;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 500;
       cursor: pointer;
       transition: transform 0.2s var(--spring-easing), filter 0.15s ease;
     }
@@ -370,8 +347,8 @@
 
     .card-title {
       font-size: 16.5px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
+      font-weight: 500;
+      letter-spacing: 0;
       margin: 0;
       display: flex;
       align-items: center;
@@ -379,9 +356,9 @@
     }
 
     .section-eyebrow {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11.5px;
-      font-weight: 800;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--md-sys-color-on-surface-variant);
@@ -398,9 +375,9 @@
       border: none;
       background: var(--md-sys-color-primary);
       color: var(--md-sys-color-on-primary);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 14.5px;
-      font-weight: 700;
+      font-weight: 500;
       letter-spacing: 0.01em;
       cursor: pointer;
       display: inline-flex;
@@ -424,9 +401,9 @@
       border: none;
       background: var(--md-sys-color-surface-container-high);
       color: var(--md-sys-color-on-surface);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -452,9 +429,9 @@
       border: none;
       background: var(--md-sys-color-primary-container);
       color: var(--md-sys-color-on-primary-container);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -474,9 +451,9 @@
       border: none;
       background: var(--amethyst);
       color: #FFFFFF;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -498,9 +475,9 @@
       border: none;
       background: var(--amethyst-container);
       color: var(--on-amethyst-container);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -518,9 +495,9 @@
       border: none;
       background: var(--md-sys-color-error-container);
       color: var(--md-sys-color-on-error-container);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -538,9 +515,9 @@
       border: none;
       background: var(--md-sys-color-on-surface);
       color: var(--md-sys-color-background);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 14.5px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -559,9 +536,9 @@
       border: 1.5px solid var(--md-sys-color-outline-variant);
       background: var(--md-sys-color-surface-container-lowest);
       color: var(--md-sys-color-on-surface-variant);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
       transition: transform 0.18s var(--spring-easing), background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -603,9 +580,9 @@
       color: var(--md-sys-color-on-surface-variant);
       border-radius: var(--shape-full);
       padding: 7px 14px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       transition: all 0.22s var(--spring-easing);
     }
@@ -661,7 +638,7 @@
     .form-group { margin-bottom: 15px; }
     .form-label {
       display: block;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 12.5px;
       font-weight: 700;
       color: var(--md-sys-color-on-surface-variant);
@@ -700,19 +677,7 @@
       text-align: center;
       margin-bottom: 20px;
     }
-    .onboarding-logo {
-      width: 84px;
-      height: 84px;
-      border-radius: 28px;
-      margin: 0 auto 14px;
-      box-shadow: 0 12px 28px rgba(39, 77, 130, 0.28);
-      overflow: hidden;
-      transition: transform 0.35s var(--spring-easing), border-radius 0.35s var(--spring-easing);
-    }
-    .onboarding-logo:hover {
-      transform: scale(1.04) rotate(-2deg);
-      border-radius: 34px;
-    }
+
     .quote-banner {
       background: color-mix(in srgb, var(--md-sys-color-primary-container) 62%, var(--md-sys-color-surface-container-lowest));
       color: var(--md-sys-color-on-primary-container);
@@ -746,7 +711,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 700;
       font-size: 15px;
       margin-bottom: 5px;
@@ -762,9 +727,9 @@
       gap: 5px;
       padding: 4px 11px;
       border-radius: var(--shape-full);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11px;
-      font-weight: 800;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
       white-space: nowrap;
     }
     .badge-primary {
@@ -797,7 +762,7 @@
       border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 65%, transparent);
       box-shadow: var(--elevation-1);
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 500;
       margin-bottom: 14px;
       flex-wrap: wrap;
     }
@@ -853,9 +818,9 @@
     .nav-arrow:disabled { opacity: 0.35; cursor: default; }
 
     .hero-passage {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       line-height: 1.25;
       margin: 0 0 6px;
       text-align: center;
@@ -901,7 +866,7 @@
       justify-content: center;
       flex-shrink: 0;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 700;
       transition: all 0.2s var(--spring-easing);
     }
     .chapter-row.done .check-circle {
@@ -912,8 +877,8 @@
     html.dark .chapter-row.done .check-circle { color: #052E16; }
 
     .chapter-label {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 500;
       font-size: 14.5px;
       white-space: nowrap;
       overflow: hidden;
@@ -930,9 +895,9 @@
       border: 1px solid var(--md-sys-color-outline-variant);
       background: var(--md-sys-color-surface-container-lowest);
       color: var(--md-sys-color-on-surface);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
       transition: transform 0.16s var(--spring-easing);
@@ -950,7 +915,7 @@
       align-items: center;
       justify-content: center;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 700;
       flex-shrink: 0;
       transition: transform 0.16s var(--spring-easing), background-color 0.15s ease;
     }
@@ -963,7 +928,7 @@
     /* Temporizador */
     .timer-digits {
       font-size: 30px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.1;
     }
@@ -1002,7 +967,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 14px;
       cursor: pointer;
       flex-shrink: 0;
@@ -1048,9 +1013,9 @@
       height: 36px;
       border-radius: 11px;
       color: #FFFFFF;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1088,7 +1053,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 13px;
       background: var(--md-sys-color-surface-container);
       color: var(--md-sys-color-outline);
@@ -1146,9 +1111,9 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       transition: color 0.18s ease;
     }
@@ -1165,6 +1130,7 @@
 
     .nav-item.active {
       color: var(--md-sys-color-on-surface);
+      font-weight: 700;
     }
 
     .nav-item.active .nav-icon-pill {
@@ -1253,8 +1219,8 @@
 
     .modal-title {
       font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
+      font-weight: 500;
+      letter-spacing: 0;
       margin: 0;
     }
 
@@ -1280,7 +1246,7 @@
       border: 1.5px solid transparent;
       background: var(--md-sys-color-surface-container);
       color: var(--md-sys-color-on-surface);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 13px;
       font-weight: 700;
       display: flex;
@@ -1311,9 +1277,9 @@
       color: var(--md-sys-color-inverse-on-surface);
       padding: 11px 20px;
       border-radius: var(--shape-full);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
       box-shadow: var(--elevation-3);
       z-index: 160;
       opacity: 0;
@@ -1379,31 +1345,6 @@
       /* =========================================================================
          1. ÍCONOS SVG: BIBLIA AZUL CON DETALLES PLATEADOS/GRISES, BROTE, ÁRBOL
          ========================================================================= */
-      const BLUE_SILVER_BIBLE_SVG = `
-        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;" aria-hidden="true">
-          <defs>
-            <linearGradient id="bibleAppBg" x1="10" y1="6" x2="90" y2="94" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#4A77B5"/>
-              <stop offset="55%" stop-color="#315C96"/>
-              <stop offset="100%" stop-color="#224474"/>
-            </linearGradient>
-            <linearGradient id="bibleSilverStroke" x1="20" y1="28" x2="84" y2="76" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#F1F5F9"/>
-              <stop offset="50%" stop-color="#CBD5E1"/>
-              <stop offset="100%" stop-color="#94A3B8"/>
-            </linearGradient>
-          </defs>
-          <rect width="100" height="100" rx="24" fill="url(#bibleAppBg)"/>
-          <rect x="2.5" y="2.5" width="95" height="95" rx="21.5" stroke="#DCE5F0" stroke-opacity="0.28" stroke-width="2"/>
-          <path d="M22 57L38 30C45 30.5 51.5 33.5 55.5 38.5C61 34 68.5 33 76 35.5L83 38L68 68L61 65.5C54 63 47 64 42 68.5C37.5 63.5 31 60.5 22 59.5V57Z"
-                fill="#E2E8F0" fill-opacity="0.16"
-                stroke="url(#bibleSilverStroke)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M55.5 38.5L42 68.5" stroke="#CBD5E1" stroke-width="3.6" stroke-linecap="round"/>
-          <path d="M22 59.5L26 65.5C34 66.5 40 69.5 44.5 74.5C50 70.5 57.5 69.5 65 72L72 74.5L85 45.5L83 38"
-                stroke="#B4C0CF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      `;
-
       const SEEDLING_SVG = `
         <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;" aria-hidden="true">
           <defs>
@@ -2440,7 +2381,7 @@
               <div class="flex-row" style="gap:12px;">
                 <span style="width:30px;height:30px;flex-shrink:0;">${SEEDLING_SVG}</span>
                 <div style="min-width:0;">
-                  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13.5px;">Lector principiante (1 Pedro 2:2)</div>
+                  <div style="font-family:'Roboto',sans-serif;font-weight:700;font-size:13.5px;">Lector principiante (1 Pedro 2:2)</div>
                   <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">12 a 48 meses · Avance por versículos y capítulos</div>
                 </div>
               </div>
@@ -2451,7 +2392,7 @@
               <div class="flex-row" style="gap:12px;">
                 <span style="width:30px;height:30px;flex-shrink:0;">${TREE_SVG}</span>
                 <div style="min-width:0;">
-                  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13.5px;">Lector con experiencia (Hebreos 6:1)</div>
+                  <div style="font-family:'Roboto',sans-serif;font-weight:700;font-size:13.5px;">Lector con experiencia (Hebreos 6:1)</div>
                   <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">3 a 12 meses · Avance ágil por capítulos completos</div>
                 </div>
               </div>
@@ -2499,7 +2440,7 @@
           <!-- Apariencia y Temporizador -->
           <div style="background:var(--md-sys-color-surface-container-low); border-radius:var(--shape-lg); padding:14px 16px; margin-bottom:14px;">
             <div style="margin-bottom:10px;">
-              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;">Apariencia</div>
+              <div style="font-family:'Roboto',sans-serif;font-weight:700;font-size:14px;">Apariencia</div>
               <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">${themeDesc}</div>
             </div>
             <div class="segmented full" style="margin-bottom:14px;">
@@ -2517,7 +2458,7 @@
 
             <div class="flex-between" style="padding-top:12px; border-top:1px solid var(--md-sys-color-outline-variant);">
               <div style="padding-right:8px;">
-                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13.5px;">Temporizador en pantalla Hoy</div>
+                <div style="font-family:'Roboto',sans-serif;font-weight:700;font-size:13.5px;">Temporizador en pantalla Hoy</div>
                 <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);margin-top:2px;">
                   Desactívalo para mantener la pantalla principal más limpia.
                 </div>
@@ -2538,7 +2479,7 @@
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                 <polyline points="9 12 11 14 15 10"></polyline>
               </svg>
-              <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:14.5px;">Respaldo y datos</span>
+              <span style="font-family:'Roboto',sans-serif;font-weight:700;font-size:14.5px;">Respaldo y datos</span>
             </div>
             <p style="font-size:12px;color:var(--md-sys-color-on-surface-variant);margin:0 0 12px;line-height:1.45;">
               Guarda una copia periódica de tu progreso y notas de aprendizaje para protegerlos si cambias de dispositivo.
@@ -2604,14 +2545,14 @@
 
               <div class="form-group">
                 <div class="flex-between" style="margin-bottom:8px;">
-                  <span style="font-size:13px;color:var(--md-sys-color-on-surface-variant);font-weight:600;">¿Hasta qué versículo leíste?</span>
-                  <span id="verse-val-label" class="tabular-nums" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;color:var(--md-sys-color-primary);">Hasta v. ${currentV}</span>
+                  <span style="font-size:13px;color:var(--md-sys-color-on-surface-variant);font-weight:500;">¿Hasta qué versículo leíste?</span>
+                  <span id="verse-val-label" class="tabular-nums" style="font-family:'Roboto',sans-serif;font-weight:700;color:var(--md-sys-color-primary);">Hasta v. ${currentV}</span>
                 </div>
                 <input id="verse-range" type="range" min="1" max="${maxV}" value="${currentV}" data-action="sync-verse-range"
                   style="width:100%; accent-color:var(--md-sys-color-primary); margin-bottom:12px;" />
                 <div class="flex-row">
                   <input id="verse-num" type="number" min="1" max="${maxV}" value="${currentV}" data-action="sync-verse-num"
-                    class="form-control tabular-nums" style="width:92px; text-align:center; font-weight:800;" />
+                    class="form-control tabular-nums" style="width:92px; text-align:center; font-weight:700;" />
                   <span id="verse-resume-hint" style="font-size:12.5px;color:var(--md-sys-color-on-surface-variant);">de ${maxV} versículos (retomarás en v. ${Math.min(maxV, currentV + 1)})</span>
                 </div>
               </div>
@@ -2769,19 +2710,15 @@
         const streak = calculateStreak();
         const hour = new Date().getHours();
         const greeting = hour < 12 ? 'Buenos días' : (hour < 19 ? 'Buenas tardes' : 'Buenas noches');
-        const subText = state.name
+        const greetingText = state.name
           ? `${greeting}, ${escapeHtml(state.name)}`
-          : `Plan ${getModeLabel(state.mode)} · ${state.months} meses`;
+          : greeting;
 
         return `
           <header class="app-header">
             <div class="header-inner">
               <div class="header-left">
-                <div class="app-logo-box">${BLUE_SILVER_BIBLE_SVG}</div>
-                <div class="header-titles">
-                  <h1 class="app-title">Mi Lectura Bíblica</h1>
-                  <div class="app-subtitle">${subText}</div>
-                </div>
+                <h1 class="app-greeting">${greetingText}</h1>
               </div>
               <div class="header-right">
                 <button type="button" class="header-chip streak tabular-nums" data-action="switch-tab" data-value="progreso" aria-label="Ver racha en Progreso">
@@ -2807,11 +2744,10 @@
         const allowedMonths = getAllowedMonths(state.profile);
         return `
           <div class="onboarding-wrap view-animate">
-            <div class="onboarding-hero">
-              <div class="onboarding-logo">${BLUE_SILVER_BIBLE_SVG}</div>
-              <h1 style="margin:0 0 6px; font-size:24px; font-weight:800; letter-spacing:-0.02em;">Mi Lectura Bíblica</h1>
+            <div class="onboarding-hero" style="text-align:left;">
+              <h1 style="margin:0 0 4px; font-size:22px; font-weight:500; letter-spacing:0;">Crea tu plan de lectura</h1>
               <p style="margin:0; color:var(--md-sys-color-on-surface-variant); font-size:14px;">
-                Crea tu plan personalizado de lectura diaria de la Biblia.
+                Personaliza tu ritmo diario para leer la Biblia.
               </p>
             </div>
 
@@ -2819,7 +2755,7 @@
               <div style="font-style:italic; font-weight:500;">
                 "Feliz el que [...] disfruta con la ley de Jehová; día y noche lee su ley y medita en ella. Todo lo que él haga tendrá éxito".
               </div>
-              <div style="text-align:right; font-weight:800; font-size:12px; margin-top:6px;">(Salmo 1: 1-3)</div>
+              <div style="text-align:right; font-weight:700; font-size:12px; margin-top:6px;">(Salmo 1: 1-3)</div>
             </div>
 
             <div class="card">
@@ -2881,7 +2817,7 @@
                 ].map(m => `
                   <button type="button" data-action="set-mode" data-value="${m.id}"
                     class="choice-card ${state.mode === m.id ? 'selected' : ''}">
-                    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;margin-bottom:3px;">${m.title}</div>
+                    <div style="font-family:'Roboto',sans-serif;font-weight:700;font-size:14.5px;margin-bottom:3px;">${m.title}</div>
                     <div class="choice-card-desc">${m.desc}</div>
                   </button>
                 `).join('')}
@@ -3066,12 +3002,12 @@
             <!-- Nota rápida de Aprendizaje -->
             <div class="card">
               <div class="flex-between" style="margin-bottom:10px;">
-                <div class="flex-row" style="gap:6px; color:var(--amethyst); font-family:'Plus Jakarta Sans',sans-serif; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em;">
+                <div class="flex-row" style="gap:6px; color:var(--amethyst); font-family:'Roboto',sans-serif; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
                   <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 22 8.5 9 12 3 15.5 9 12 22"/></svg>
                   <span>Aprendizaje (${escapeHtml(firstUnfinished.label)})</span>
                 </div>
                 <button type="button" data-action="switch-tab" data-value="aprendizaje"
-                  style="border:none; background:transparent; color:var(--md-sys-color-primary); font-family:'Plus Jakarta Sans',sans-serif; font-size:12.5px; font-weight:700; cursor:pointer;">
+                  style="border:none; background:transparent; color:var(--md-sys-color-primary); font-family:'Roboto',sans-serif; font-size:12.5px; font-weight:700; cursor:pointer;">
                   Ver cuaderno →
                 </button>
               </div>
@@ -3118,7 +3054,7 @@
         }
 
         return `
-          <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant); font-weight:600; margin-bottom:10px;">
+          <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant); font-weight:500; margin-bottom:10px;">
             Mostrando ${shown.length} de ${list.length} sesiones (${state.months} meses)
           </div>
           ${shown.map(({ d, idx }) => {
@@ -3127,10 +3063,10 @@
             return `
               <div class="session-item">
                 <button type="button" class="session-main-btn" data-action="jump-day" data-value="${idx}">
-                  <div style="font-size:11.5px; font-weight:600; color:var(--md-sys-color-on-surface-variant); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                  <div style="font-size:11.5px; font-weight:500; color:var(--md-sys-color-on-surface-variant); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                     Día ${d.dayNumber} · ${escapeHtml(d.sectionTitle)}
                   </div>
-                  <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14.5px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; ${done ? 'text-decoration:line-through; opacity:0.6;' : ''}">
+                  <div style="font-family:'Roboto',sans-serif; font-weight:700; font-size:14.5px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; ${done ? 'text-decoration:line-through; opacity:0.6;' : ''}">
                     ${escapeHtml(d.passages.map(p => p.label).join(' · '))}
                   </div>
                 </button>
@@ -3166,7 +3102,7 @@
                       <div class="book-card-top">
                         <span class="jw-book-tile" style="background:${tileColor};">${escapeHtml(b.abbr)}</span>
                         <div style="min-width:0; flex:1;">
-                          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                          <div style="font-family:'Roboto',sans-serif; font-weight:700; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                             ${escapeHtml(b.name)}
                           </div>
                           <div class="tabular-nums" style="font-size:11.5px; color:var(--md-sys-color-on-surface-variant);">
@@ -3215,7 +3151,7 @@
           <main class="container view-animate">
             <div class="flex-between" style="margin-bottom:14px; flex-wrap:wrap;">
               <div>
-                <h2 style="margin:0; font-size:22px; font-weight:800; letter-spacing:-0.02em;">Plan de lectura</h2>
+                <h2 style="margin:0; font-size:22px; font-weight:700; letter-spacing:-0.02em;">Plan de lectura</h2>
                 <div style="font-size:12.5px; color:var(--md-sys-color-on-surface-variant); margin-top:2px;">
                   Plan ${getModeLabel(state.mode)} · ${state.months} meses
                 </div>
@@ -3281,7 +3217,7 @@
         return `
           <main class="container view-animate">
             <div style="margin-bottom:14px;">
-              <h2 style="margin:0; font-size:22px; font-weight:800; letter-spacing:-0.02em;">Progreso</h2>
+              <h2 style="margin:0; font-size:22px; font-weight:700; letter-spacing:-0.02em;">Progreso</h2>
               <div style="font-size:12.5px; color:var(--md-sys-color-on-surface-variant); margin-top:2px;">
                 Resumen general de tu lectura bíblica
               </div>
@@ -3297,12 +3233,12 @@
                       stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" />
                   </svg>
                   <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;">
-                    <span class="stat-big tabular-nums" style="font-size:20px; font-weight:800;">${stats.pct}%</span>
-                    <span style="font-size:10px; font-weight:600; color:var(--md-sys-color-on-surface-variant);">Completado</span>
+                    <span class="stat-big tabular-nums" style="font-size:20px; font-weight:700;">${stats.pct}%</span>
+                    <span style="font-size:10px; font-weight:500; color:var(--md-sys-color-on-surface-variant);">Completado</span>
                   </div>
                 </div>
                 <div style="min-width:0;">
-                  <div class="stat-big tabular-nums" style="font-size:24px; font-weight:800; line-height:1.15;">${stats.total} / 1,189</div>
+                  <div class="stat-big tabular-nums" style="font-size:24px; font-weight:700; line-height:1.15;">${stats.total} / 1,189</div>
                   <div style="font-size:13px; color:var(--md-sys-color-on-surface-variant); margin-bottom:10px;">capítulos leídos</div>
                   <span class="badge-pill badge-amber tabular-nums" style="padding:6px 12px; font-size:12px;">
                     ${FLAME_SVG}
@@ -3319,7 +3255,7 @@
                 ${last7.map(item => `
                   <div>
                     <div class="week-circle ${item.active ? 'active' : ''}">${item.active ? '✓' : '·'}</div>
-                    <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:11.5px; font-weight:700; color:var(--md-sys-color-on-surface-variant);">${item.letter}</div>
+                    <div style="font-family:'Roboto',sans-serif; font-size:11.5px; font-weight:700; color:var(--md-sys-color-on-surface-variant);">${item.letter}</div>
                   </div>
                 `).join('')}
               </div>
@@ -3328,7 +3264,7 @@
             <!-- Escrituras Hebreoarameas y Griegas Cristianas -->
             <div class="card">
               <div style="margin-bottom:14px;">
-                <div class="flex-between tabular-nums" style="font-family:'Plus Jakarta Sans',sans-serif; font-size:12px; font-weight:800; margin-bottom:6px;">
+                <div class="flex-between tabular-nums" style="font-family:'Roboto',sans-serif; font-size:12px; font-weight:700; margin-bottom:6px;">
                   <span>ESCRITURAS HEBREOARAMEAS</span>
                   <span>${stats.hb} / 929 (${hbPct}%)</span>
                 </div>
@@ -3337,7 +3273,7 @@
                 </div>
               </div>
               <div>
-                <div class="flex-between tabular-nums" style="font-family:'Plus Jakarta Sans',sans-serif; font-size:12px; font-weight:800; margin-bottom:6px;">
+                <div class="flex-between tabular-nums" style="font-family:'Roboto',sans-serif; font-size:12px; font-weight:700; margin-bottom:6px;">
                   <span>ESCRITURAS GRIEGAS CRISTIANAS</span>
                   <span>${stats.gr} / 260 (${grPct}%)</span>
                 </div>
@@ -3362,7 +3298,7 @@
                   return `
                     <div>
                       <div class="flex-between" style="font-size:12.5px; margin-bottom:5px;">
-                        <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(sec.title)}</span>
+                        <span style="font-family:'Roboto',sans-serif; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(sec.title)}</span>
                         <span class="tabular-nums" style="color:var(--md-sys-color-on-surface-variant); flex-shrink:0;">${doneSec}/${totalSec} (${secPct}%)</span>
                       </div>
                       <div class="progress-track" style="height:8px;">
@@ -3404,7 +3340,7 @@
         if (!list.length) {
           return `
             <div class="card empty-state">
-              <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; color:var(--md-sys-color-on-surface); margin-bottom:4px;">
+              <div style="font-family:'Roboto',sans-serif; font-weight:700; color:var(--md-sys-color-on-surface); margin-bottom:4px;">
                 Tu cuaderno de aprendizaje está vacío
               </div>
               Guarda ideas clave o lecciones prácticas desde Hoy o pulsando "+ Nueva nota".
@@ -3448,7 +3384,7 @@
                   <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 22 8.5 9 12 3 15.5 9 12 22"/></svg>
                 </div>
                 <div>
-                  <h2 style="margin:0; font-size:22px; font-weight:800; letter-spacing:-0.02em;">Aprendizaje</h2>
+                  <h2 style="margin:0; font-size:22px; font-weight:700; letter-spacing:-0.02em;">Aprendizaje</h2>
                   <div style="font-size:12.5px; color:var(--md-sys-color-on-surface-variant);">${state.learningNotes.length} nota(s) guardadas</div>
                 </div>
               </div>
@@ -3825,11 +3761,11 @@
           state.name = target.value;
           saveState();
           if (state.onboarded) {
-            const sub = document.querySelector('.app-subtitle');
-            if (sub) {
+            const greetEl = document.querySelector('.app-greeting');
+            if (greetEl) {
               const hour = new Date().getHours();
               const greeting = hour < 12 ? 'Buenos días' : (hour < 19 ? 'Buenas tardes' : 'Buenas noches');
-              sub.textContent = state.name ? `${greeting}, ${state.name}` : `Plan ${getModeLabel(state.mode)} · ${state.months} meses`;
+              greetEl.textContent = state.name ? `${greeting}, ${state.name}` : greeting;
             }
           }
         } else if (action === 'plan-search') {
