@@ -1126,6 +1126,24 @@
        11. NAVEGACIÓN INFERIOR FLOATING PILL (MISMO TAMAÑO Y EFECTO QUE MI INFORME)
            Orden: Hoy · Plan · Progreso · Aprendizaje
     ===================================================================== */
+    .bottom-nav-backdrop {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(78px + env(safe-area-inset-bottom, 0px));
+      background-color: var(--md-sys-color-background);
+      background-image: none;
+      z-index: 25;
+      pointer-events: none;
+      transition: background-color 0.25s var(--standard-easing);
+    }
+
+    html.dark .bottom-nav-backdrop {
+      background-color: var(--md-sys-color-background);
+      background-image: none;
+    }
+
     .bottom-nav {
       position: fixed;
       bottom: max(14px, env(safe-area-inset-bottom, 14px));
@@ -1716,7 +1734,7 @@ const BIBLE_APP_ICON_SVG = `
           </defs>
 
           <!-- Fondo azul Material Expressive 3 (squircle) -->
-          <rect width="100" height="100" rx="24" fill="#4A6DA7"/>
+          <rect width="100" height="100" rx="24" fill="#3B69B5"/>
 
           <!-- Contorno exterior plateado/blanco (efecto doble línea minimalista) -->
           <path
@@ -1730,8 +1748,8 @@ const BIBLE_APP_ICON_SVG = `
           <!-- Separación interior azul para lograr el doble contorno limpio -->
           <path
             d="M34 24.5 C43.5 25.5 50.5 27.5 54 33 C57.5 27.5 65.5 29.2 77 34 L83.5 40.5 L68.5 73.5 L46 68.4 L43.6 70.6 L33.2 68.2 L31.8 65.2 L14.5 61.2 L17.5 52.5 Z"
-            fill="#4A6DA7"
-            stroke="#4A6DA7"
+            fill="#3B69B5"
+            stroke="#3B69B5"
             stroke-width="2.9"
             stroke-linejoin="round"
             stroke-linecap="round"
@@ -1799,114 +1817,114 @@ function drawBlueSilverBibleToCanvas(size) {
           canvas.height = size;
           const ctx = canvas.getContext('2d');
           if (!ctx) return '';
-          const s = size / 100;
-          const r = 24 * s;
 
-          // Fondo azul sólido (#4A6DA7)
-          const bgColor = '#4A6DA7';
+          // Zona segura interior para que, al recortar el ícono en círculo o máscara de pantalla de inicio,
+          // el libro quede bien centrado y nunca se salga del contorno circular.
+          const padRatio = 0.08;
+          const drawSize = size * (1 - padRatio * 2);
+          const ox = size * padRatio;
+          const oy = size * padRatio;
+          const s = drawSize / 100;
 
-          ctx.beginPath();
-          ctx.moveTo(r, 0);
-          ctx.lineTo(size - r, 0);
-          ctx.quadraticCurveTo(size, 0, size, r);
-          ctx.lineTo(size, size - r);
-          ctx.quadraticCurveTo(size, size, size - r, size);
-          ctx.lineTo(r, size);
-          ctx.quadraticCurveTo(0, size, 0, size - r);
-          ctx.lineTo(0, r);
-          ctx.quadraticCurveTo(0, 0, r, 0);
-          ctx.closePath();
+          // Fondo azul sólido (#3B69B5) en todo el lienzo base
+          const bgColor = '#3B69B5';
           ctx.fillStyle = bgColor;
-          ctx.fill();
+          ctx.fillRect(0, 0, size, size);
 
-          const outerSilver = ctx.createLinearGradient(14 * s, 22 * s, 86 * s, 76 * s);
+          // Escalado ligeramente compacto (~0.84) dentro del área segura para mayor margen circular
+          const bookScale = 0.84;
+          const bx = ox + drawSize * ((1 - bookScale) / 2);
+          const by = oy + drawSize * ((1 - bookScale) / 2);
+          const bs = (drawSize * bookScale) / 100;
+
+          const outerSilver = ctx.createLinearGradient(bx + 14 * bs, by + 22 * bs, bx + 86 * bs, by + 76 * bs);
           outerSilver.addColorStop(0, '#FFFFFF');
-          outerSilver.addColorStop(0.48, '#E2EAF5');
-          outerSilver.addColorStop(1, '#B8C9DF');
+          outerSilver.addColorStop(0.5, '#E4ECF7');
+          outerSilver.addColorStop(1, '#BCCCE2');
 
-          const mainWhite = ctx.createLinearGradient(18 * s, 24 * s, 80 * s, 72 * s);
+          const mainWhite = ctx.createLinearGradient(bx + 18 * bs, by + 24 * bs, bx + 80 * bs, by + 72 * bs);
           mainWhite.addColorStop(0, '#FFFFFF');
-          mainWhite.addColorStop(0.65, '#F1F6FC');
-          mainWhite.addColorStop(1, '#CBD8E9');
+          mainWhite.addColorStop(0.65, '#F3F7FC');
+          mainWhite.addColorStop(1, '#CFDCEB');
 
-          const silverAccent = ctx.createLinearGradient(34 * s, 40 * s, 82 * s, 74 * s);
-          silverAccent.addColorStop(0, 'rgba(220, 230, 242, 0.9)');
-          silverAccent.addColorStop(1, 'rgba(156, 179, 206, 0.78)');
+          const silverAccent = ctx.createLinearGradient(bx + 34 * bs, by + 40 * bs, bx + 82 * bs, by + 74 * bs);
+          silverAccent.addColorStop(0, 'rgba(226, 236, 248, 0.92)');
+          silverAccent.addColorStop(1, 'rgba(164, 185, 212, 0.82)');
 
           const traceSilhouette = () => {
             ctx.beginPath();
-            ctx.moveTo(34 * s, 24.5 * s);
-            ctx.bezierCurveTo(43.5 * s, 25.5 * s, 50.5 * s, 27.5 * s, 54 * s, 33 * s);
-            ctx.bezierCurveTo(57.5 * s, 27.5 * s, 65.5 * s, 29.2 * s, 77 * s, 34 * s);
-            ctx.lineTo(83.5 * s, 40.5 * s);
-            ctx.lineTo(68.5 * s, 73.5 * s);
-            ctx.lineTo(46 * s, 68.4 * s);
-            ctx.lineTo(43.6 * s, 70.6 * s);
-            ctx.lineTo(33.2 * s, 68.2 * s);
-            ctx.lineTo(31.8 * s, 65.2 * s);
-            ctx.lineTo(14.5 * s, 61.2 * s);
-            ctx.lineTo(17.5 * s, 52.5 * s);
+            ctx.moveTo(bx + 34 * bs, by + 24.5 * bs);
+            ctx.bezierCurveTo(bx + 43.5 * bs, by + 25.5 * bs, bx + 50.5 * bs, by + 27.5 * bs, bx + 54 * bs, by + 33 * bs);
+            ctx.bezierCurveTo(bx + 57.5 * bs, by + 27.5 * bs, bx + 65.5 * bs, by + 29.2 * bs, bx + 77 * bs, by + 34 * bs);
+            ctx.lineTo(bx + 83.5 * bs, by + 40.5 * bs);
+            ctx.lineTo(bx + 68.5 * bs, by + 73.5 * bs);
+            ctx.lineTo(bx + 46 * bs, by + 68.4 * bs);
+            ctx.lineTo(bx + 43.6 * bs, by + 70.6 * bs);
+            ctx.lineTo(bx + 33.2 * bs, by + 68.2 * bs);
+            ctx.lineTo(bx + 31.8 * bs, by + 65.2 * bs);
+            ctx.lineTo(bx + 14.5 * bs, by + 61.2 * bs);
+            ctx.lineTo(bx + 17.5 * bs, by + 52.5 * bs);
             ctx.closePath();
           };
 
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
 
-          // 1. Contorno exterior blanco/plata
+          // 1. Contorno exterior blanco/plata más fino
           traceSilhouette();
           ctx.strokeStyle = outerSilver;
-          ctx.lineWidth = Math.max(2.0, 6.2 * s);
+          ctx.lineWidth = Math.max(1.2, 4.2 * bs);
           ctx.stroke();
 
-          // 2. Separación interior azul para doble línea limpia
+          // 2. Separación interior azul para doble línea limpia y delicada
           traceSilhouette();
           ctx.fillStyle = bgColor;
           ctx.fill();
           ctx.strokeStyle = bgColor;
-          ctx.lineWidth = Math.max(1.2, 2.9 * s);
+          ctx.lineWidth = Math.max(0.8, 2.15 * bs);
           ctx.stroke();
 
-          // 3. Silueta principal del libro abierto
+          // 3. Silueta principal del libro abierto con trazo refinado
           traceSilhouette();
           ctx.strokeStyle = mainWhite;
-          ctx.lineWidth = Math.max(1.2, 2.15 * s);
+          ctx.lineWidth = Math.max(0.9, 1.55 * bs);
           ctx.stroke();
 
           // 4. Borde inferior de las páginas abiertas y borde derecho
           ctx.beginPath();
-          ctx.moveTo(17.5 * s, 52.5 * s);
-          ctx.bezierCurveTo(26.8 * s, 53.5 * s, 35.5 * s, 55.8 * s, 39 * s, 62.2 * s);
-          ctx.bezierCurveTo(42.8 * s, 56.2 * s, 51.8 * s, 58 * s, 62.5 * s, 63 * s);
-          ctx.lineTo(77 * s, 34 * s);
+          ctx.moveTo(bx + 17.5 * bs, by + 52.5 * bs);
+          ctx.bezierCurveTo(bx + 26.8 * bs, by + 53.5 * bs, bx + 35.5 * bs, by + 55.8 * bs, bx + 39 * bs, by + 62.2 * bs);
+          ctx.bezierCurveTo(bx + 42.8 * bs, by + 56.2 * bs, bx + 51.8 * bs, by + 58 * bs, bx + 62.5 * bs, by + 63 * bs);
+          ctx.lineTo(bx + 77 * bs, by + 34 * bs);
           ctx.strokeStyle = mainWhite;
-          ctx.lineWidth = Math.max(1.2, 2.15 * s);
+          ctx.lineWidth = Math.max(0.9, 1.55 * bs);
           ctx.stroke();
 
           // 5. Pliegue central del lomo
           ctx.beginPath();
-          ctx.moveTo(54 * s, 33 * s);
-          ctx.lineTo(39 * s, 62.2 * s);
+          ctx.moveTo(bx + 54 * bs, by + 33 * bs);
+          ctx.lineTo(bx + 39 * bs, by + 62.2 * bs);
           ctx.strokeStyle = mainWhite;
-          ctx.lineWidth = Math.max(1.1, 2.1 * s);
+          ctx.lineWidth = Math.max(0.85, 1.5 * bs);
           ctx.stroke();
 
           // 6. Detalles plateados sutiles en lomo inferior y canto de hojas
           ctx.strokeStyle = silverAccent;
-          ctx.lineWidth = Math.max(0.9, 1.35 * s);
+          ctx.lineWidth = Math.max(0.65, 1.0 * bs);
           ctx.beginPath();
-          ctx.moveTo(35.2 * s, 65.6 * s);
-          ctx.quadraticCurveTo(39.5 * s, 63.4 * s, 43.2 * s, 66.8 * s);
+          ctx.moveTo(bx + 35.2 * bs, by + 65.6 * bs);
+          ctx.quadraticCurveTo(bx + 39.5 * bs, by + 63.4 * bs, bx + 43.2 * bs, by + 66.8 * bs);
           ctx.stroke();
 
-          ctx.lineWidth = Math.max(0.85, 1.25 * s);
+          ctx.lineWidth = Math.max(0.6, 0.95 * bs);
           ctx.beginPath();
-          ctx.moveTo(62.5 * s, 63 * s);
-          ctx.lineTo(67.6 * s, 71.2 * s);
+          ctx.moveTo(bx + 62.5 * bs, by + 63 * bs);
+          ctx.lineTo(bx + 67.6 * bs, by + 71.2 * bs);
           ctx.stroke();
 
           ctx.beginPath();
-          ctx.moveTo(79.2 * s, 42.5 * s);
-          ctx.lineTo(67.8 * s, 66.4 * s);
+          ctx.moveTo(bx + 79.2 * bs, by + 42.5 * bs);
+          ctx.lineTo(bx + 67.8 * bs, by + 66.4 * bs);
           ctx.stroke();
 
           return canvas.toDataURL('image/png');
@@ -1935,7 +1953,7 @@ function drawBlueSilverBibleToCanvas(size) {
             start_url: './',
             display: 'standalone',
             background_color: '#F5F8FC',
-            theme_color: '#4A6DA7',
+            theme_color: '#3B69B5',
             icons: [
               { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
               { src: png512 || png192, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
@@ -4462,6 +4480,7 @@ function drawBlueSilverBibleToCanvas(size) {
         ];
 
         return `
+          <div class="bottom-nav-backdrop" aria-hidden="true"></div>
           <nav class="bottom-nav" aria-label="Navegación principal">
             ${tabs.map(t => {
               const active = state.activeTab === t.id;
