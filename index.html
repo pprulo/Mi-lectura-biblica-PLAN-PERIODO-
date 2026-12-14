@@ -40,7 +40,7 @@
       --md-sys-color-outline: #6E819B;
       --md-sys-color-outline-variant: #BFCFE2;
 
-      /* Azul Zafiro Sereno Principal (Equilibrado, luminoso, sin neón) */
+      /* Azul Zafiro Sereno Principal */
       --md-sys-color-primary: #2B5F9E;
       --md-sys-color-primary-vibrant: #3C75BA;
       --md-sys-color-on-primary: #FFFFFF;
@@ -62,7 +62,7 @@
       --amethyst-container: #EDE6FD;
       --on-amethyst-container: #2F1761;
 
-      /* Ámbar Cálido (Racha y progreso parcial por versículo) */
+      /* Ámbar Cálido (Racha, progreso parcial y avisos) */
       --amber: #D97706;
       --amber-text: #92400E;
       --amber-container: #FEF3C7;
@@ -194,7 +194,7 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* =====================================================================
-       2. CABECERA PRINCIPAL (TOP APP BAR STICKY CON BLUR COMO MI INFORME)
+       2. CABECERA PRINCIPAL (MINIMALISTA, SOLO SALUDO Y NOMBRE)
     ===================================================================== */
     .app-header {
       position: sticky;
@@ -253,7 +253,6 @@
       padding: 6px 10px;
       border-radius: var(--shape-full);
       border: none;
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
@@ -261,16 +260,8 @@
     }
 
     .header-chip:active { transform: scale(0.92); }
-
-    .header-chip.streak {
-      background: var(--amber-container);
-      color: var(--amber-text);
-    }
-
-    .header-chip.pct {
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
-    }
+    .header-chip.streak { background: var(--amber-container); color: var(--amber-text); }
+    .header-chip.pct { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
 
     .icon-btn {
       width: 42px;
@@ -293,9 +284,7 @@
       color: var(--md-sys-color-on-primary-container);
     }
 
-    .icon-btn:active {
-      transform: scale(0.91);
-    }
+    .icon-btn:active { transform: scale(0.91); }
 
     /* =====================================================================
        3. CONTENEDOR, TARJETAS TONALES Y ANIMACIONES
@@ -337,26 +326,7 @@
       box-shadow: var(--elevation-2);
     }
 
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      gap: 10px;
-    }
-
-    .card-title {
-      font-size: 16.5px;
-      font-weight: 500;
-      letter-spacing: 0;
-      margin: 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
     .section-eyebrow {
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
@@ -375,7 +345,6 @@
       border: none;
       background: var(--md-sys-color-primary);
       color: var(--md-sys-color-on-primary);
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 14.5px;
       font-weight: 500;
       letter-spacing: 0.01em;
@@ -389,10 +358,7 @@
     }
 
     .btn-primary:hover { filter: brightness(1.06); }
-    .btn-primary:active {
-      transform: scale(0.97);
-      border-radius: var(--shape-md);
-    }
+    .btn-primary:active { transform: scale(0.97); border-radius: var(--shape-md); }
 
     .btn-secondary {
       min-height: 44px;
@@ -401,7 +367,6 @@
       border: none;
       background: var(--md-sys-color-surface-container-high);
       color: var(--md-sys-color-on-surface);
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
@@ -417,10 +382,7 @@
       color: var(--md-sys-color-on-primary-container);
     }
 
-    .btn-secondary:active {
-      transform: scale(0.96);
-      border-radius: var(--shape-md);
-    }
+    .btn-secondary:active { transform: scale(0.96); border-radius: var(--shape-md); }
 
     .btn-tonal-primary {
       min-height: 44px;
@@ -429,7 +391,6 @@
       border: none;
       background: var(--md-sys-color-primary-container);
       color: var(--md-sys-color-on-primary-container);
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
@@ -439,10 +400,7 @@
       gap: 7px;
       transition: transform 0.2s var(--spring-easing), border-radius 0.2s var(--spring-easing);
     }
-    .btn-tonal-primary:active {
-      transform: scale(0.96);
-      border-radius: var(--shape-md);
-    }
+    .btn-tonal-primary:active { transform: scale(0.96); border-radius: var(--shape-md); }
 
     .btn-amethyst {
       min-height: 44px;
@@ -451,7 +409,6 @@
       border: none;
       background: var(--amethyst);
       color: #FFFFFF;
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
@@ -463,10 +420,7 @@
       transition: transform 0.2s var(--spring-easing), border-radius 0.2s var(--spring-easing);
     }
     html.dark .btn-amethyst { color: #1C0D3D; }
-    .btn-amethyst:active {
-      transform: scale(0.96);
-      border-radius: var(--shape-md);
-    }
+    .btn-amethyst:active { transform: scale(0.96); border-radius: var(--shape-md); }
 
     .btn-amethyst-tonal {
       min-height: 38px;
@@ -475,7 +429,6 @@
       border: none;
       background: var(--amethyst-container);
       color: var(--on-amethyst-container);
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
@@ -495,7 +448,6 @@
       border: none;
       background: var(--md-sys-color-error-container);
       color: var(--md-sys-color-on-error-container);
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
@@ -515,7 +467,6 @@
       border: none;
       background: var(--md-sys-color-on-surface);
       color: var(--md-sys-color-background);
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 14.5px;
       font-weight: 500;
       cursor: pointer;
@@ -525,10 +476,23 @@
       gap: 8px;
       transition: transform 0.2s var(--spring-easing), border-radius 0.2s var(--spring-easing);
     }
-    .btn-dark-solid:active {
-      transform: scale(0.97);
-      border-radius: var(--shape-md);
+    .btn-dark-solid:active { transform: scale(0.97); border-radius: var(--shape-md); }
+
+    .guide-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--md-sys-color-primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 10px 4px 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
     }
+    .guide-link-btn:hover { text-decoration: underline; }
 
     .pill-chip {
       padding: 7px 14px;
@@ -536,7 +500,6 @@
       border: 1.5px solid var(--md-sys-color-outline-variant);
       background: var(--md-sys-color-surface-container-lowest);
       color: var(--md-sys-color-on-surface-variant);
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
@@ -544,21 +507,9 @@
       transition: transform 0.18s var(--spring-easing), background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
     .pill-chip:active { transform: scale(0.94); }
-    .pill-chip.active {
-      background: var(--md-sys-color-primary);
-      color: var(--md-sys-color-on-primary);
-      border-color: var(--md-sys-color-primary);
-    }
-    .pill-chip.active-dark {
-      background: var(--md-sys-color-on-surface);
-      color: var(--md-sys-color-background);
-      border-color: var(--md-sys-color-on-surface);
-    }
-    .pill-chip.active-amethyst {
-      background: var(--amethyst);
-      color: #FFFFFF;
-      border-color: var(--amethyst);
-    }
+    .pill-chip.active { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); border-color: var(--md-sys-color-primary); }
+    .pill-chip.active-dark { background: var(--md-sys-color-on-surface); color: var(--md-sys-color-background); border-color: var(--md-sys-color-on-surface); }
+    .pill-chip.active-amethyst { background: var(--amethyst); color: #FFFFFF; border-color: var(--amethyst); }
     html.dark .pill-chip.active-amethyst { color: #1C0D3D; }
 
     /* Segmented Control */
@@ -569,18 +520,13 @@
       padding: 4px;
       gap: 2px;
     }
-    .segmented.full {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      width: 100%;
-    }
+    .segmented.full { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
     .seg-btn {
       border: none;
       background: transparent;
       color: var(--md-sys-color-on-surface-variant);
       border-radius: var(--shape-full);
       padding: 7px 14px;
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
@@ -638,7 +584,6 @@
     .form-group { margin-bottom: 15px; }
     .form-label {
       display: block;
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 12.5px;
       font-weight: 700;
       color: var(--md-sys-color-on-surface-variant);
@@ -673,10 +618,7 @@
       margin: 0 auto;
       padding: 26px 16px 48px;
     }
-    .onboarding-hero {
-      text-align: center;
-      margin-bottom: 20px;
-    }
+    .onboarding-hero { margin-bottom: 20px; }
 
     .quote-banner {
       background: color-mix(in srgb, var(--md-sys-color-primary-container) 62%, var(--md-sys-color-surface-container-lowest));
@@ -711,7 +653,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 700;
       font-size: 15px;
       margin-bottom: 5px;
@@ -727,27 +668,14 @@
       gap: 5px;
       padding: 4px 11px;
       border-radius: var(--shape-full);
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11.5px;
       font-weight: 500;
       white-space: nowrap;
     }
-    .badge-primary {
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
-    }
-    .badge-success {
-      background: var(--md-sys-color-success-container);
-      color: var(--md-sys-color-on-success-container);
-    }
-    .badge-amber {
-      background: var(--amber-container);
-      color: var(--amber-text);
-    }
-    .badge-amethyst {
-      background: var(--amethyst-container);
-      color: var(--on-amethyst-container);
-    }
+    .badge-primary { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+    .badge-success { background: var(--md-sys-color-success-container); color: var(--md-sys-color-on-success-container); }
+    .badge-amber { background: var(--amber-container); color: var(--amber-text); }
+    .badge-amethyst { background: var(--amethyst-container); color: var(--on-amethyst-container); }
 
     /* =====================================================================
        7. PESTAÑA HOY (NAVEGADOR EN PÍLDORA, CAPÍTULOS, TEMPORIZADOR)
@@ -790,11 +718,7 @@
       margin-bottom: 16px;
       gap: 8px;
     }
-    .day-nav-center {
-      text-align: center;
-      min-width: 0;
-      flex: 1;
-    }
+    .day-nav-center { text-align: center; min-width: 0; flex: 1; }
     .nav-arrow {
       width: 38px;
       height: 38px;
@@ -838,10 +762,7 @@
       margin-bottom: 9px;
       transition: background-color 0.18s ease, border-color 0.18s ease;
     }
-    .chapter-row.done {
-      background: var(--md-sys-color-success-container);
-      border-color: transparent;
-    }
+    .chapter-row.done { background: var(--md-sys-color-success-container); border-color: transparent; }
     .chapter-check-btn {
       display: flex;
       align-items: center;
@@ -877,17 +798,13 @@
     html.dark .chapter-row.done .check-circle { color: #052E16; }
 
     .chapter-label {
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 500;
       font-size: 14.5px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .chapter-row.done .chapter-label {
-      text-decoration: line-through;
-      opacity: 0.78;
-    }
+    .chapter-row.done .chapter-label { text-decoration: line-through; opacity: 0.78; }
 
     .mini-pill-btn {
       padding: 6px 11px;
@@ -895,7 +812,6 @@
       border: 1px solid var(--md-sys-color-outline-variant);
       background: var(--md-sys-color-surface-container-lowest);
       color: var(--md-sys-color-on-surface);
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11.5px;
       font-weight: 500;
       cursor: pointer;
@@ -919,19 +835,10 @@
       flex-shrink: 0;
       transition: transform 0.16s var(--spring-easing), background-color 0.15s ease;
     }
-    .jw-circle-btn:hover {
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
-    }
+    .jw-circle-btn:hover { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
     .jw-circle-btn:active { transform: scale(0.91); }
 
-    /* Temporizador */
-    .timer-digits {
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
+    .timer-digits { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
 
     /* =====================================================================
        8. PESTAÑA PLAN (SESIONES + 66 LIBROS CON TONOS JW.ORG)
@@ -980,11 +887,7 @@
     }
     html.dark .session-check-box.done { color: #052E16; }
 
-    .books-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    .books-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .book-card {
       background: var(--md-sys-color-surface-container-lowest);
       border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
@@ -1001,19 +904,12 @@
     }
     .book-card:hover { border-color: var(--md-sys-color-primary); }
     .book-card:active { transform: scale(0.97); }
-
-    .book-card-top {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
+    .book-card-top { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .jw-book-tile {
       width: 36px;
       height: 36px;
       border-radius: 11px;
       color: #FFFFFF;
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 12px;
       font-weight: 500;
       display: flex;
@@ -1024,7 +920,7 @@
     }
 
     /* =====================================================================
-       9. PROGRESO Y BARRAS LINEALES M3
+       9. PROGRESO, BARRAS LINEALES Y APRENDIZAJE
     ===================================================================== */
     .progress-track {
       width: 100%;
@@ -1033,18 +929,9 @@
       border-radius: var(--shape-full);
       overflow: hidden;
     }
-    .progress-fill {
-      height: 100%;
-      border-radius: var(--shape-full);
-      transition: width 0.45s var(--spring-easing);
-    }
+    .progress-fill { height: 100%; border-radius: var(--shape-full); transition: width 0.45s var(--spring-easing); }
 
-    .week-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-      text-align: center;
-    }
+    .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; }
     .week-circle {
       width: 36px;
       height: 36px;
@@ -1058,15 +945,9 @@
       background: var(--md-sys-color-surface-container);
       color: var(--md-sys-color-outline);
     }
-    .week-circle.active {
-      background: var(--md-sys-color-success);
-      color: #FFFFFF;
-    }
+    .week-circle.active { background: var(--md-sys-color-success); color: #FFFFFF; }
     html.dark .week-circle.active { color: #052E16; }
 
-    /* =====================================================================
-       10. APRENDIZAJE (CUADERNO DE NOTAS)
-    ===================================================================== */
     .note-card {
       background: var(--md-sys-color-surface-container-lowest);
       border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
@@ -1077,8 +958,7 @@
     }
 
     /* =====================================================================
-       11. NAVEGACIÓN INFERIOR FLOATING PILL (MISMO TAMAÑO Y EFECTO QUE MI INFORME)
-           Orden: Hoy · Plan · Progreso · Aprendizaje
+       10. NAVEGACIÓN INFERIOR FLOATING PILL (HOY · PLAN · PROGRESO · APRENDIZAJE)
     ===================================================================== */
     .bottom-nav {
       position: fixed;
@@ -1111,7 +991,6 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11.5px;
       font-weight: 500;
       cursor: pointer;
@@ -1128,23 +1007,16 @@
       transition: background-color 0.22s ease, transform 0.25s var(--spring-easing), color 0.18s ease;
     }
 
-    .nav-item.active {
-      color: var(--md-sys-color-on-surface);
-      font-weight: 700;
-    }
-
+    .nav-item.active { color: var(--md-sys-color-on-surface); font-weight: 700; }
     .nav-item.active .nav-icon-pill {
       background: var(--md-sys-color-primary-container);
       color: var(--md-sys-color-on-primary-container);
       transform: scale(1.03);
     }
-
-    .nav-item:active .nav-icon-pill {
-      transform: scale(0.94);
-    }
+    .nav-item:active .nav-icon-pill { transform: scale(0.94); }
 
     /* =====================================================================
-       12. BOTTOM SHEETS PARCIALES CON REBOTE ELÁSTICO (COMO MI INFORME)
+       11. BOTTOM SHEETS PARCIALES CON REBOTE ELÁSTICO + GUÍAS Y RESPALDO
     ===================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1157,20 +1029,11 @@
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-backdrop.priority-modal {
-      z-index: 90;
-    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.priority-modal { z-index: 90; }
 
     @media (min-width: 600px) {
-      .modal-backdrop {
-        align-items: center;
-        padding: 16px;
-      }
+      .modal-backdrop { align-items: center; padding: 16px; }
     }
 
     .modal-sheet {
@@ -1194,13 +1057,8 @@
     }
 
     @media (min-width: 600px) {
-      .modal-sheet {
-        border-radius: 32px;
-        padding-top: 18px;
-      }
-      .sheet-drag-handle {
-        display: none;
-      }
+      .modal-sheet { border-radius: 32px; padding-top: 18px; }
+      .sheet-drag-handle { display: none; }
     }
 
     @keyframes m3SheetSlideUp {
@@ -1219,16 +1077,184 @@
 
     .modal-title {
       font-size: 19px;
-      font-weight: 500;
+      font-weight: 700;
       letter-spacing: 0;
       margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
     }
 
+    /* Hub de Respaldo, Guías Educativas y Modales de Backup/Restore (100% Azul Sereno) */
     .backup-hub-card {
       background: var(--md-sys-color-surface-container);
       border-radius: var(--shape-lg);
       padding: 16px;
       margin-top: 12px;
+    }
+
+    .tutorial-banner {
+      background: color-mix(in srgb, var(--md-sys-color-primary-container) 52%, var(--md-sys-color-surface-container-low));
+      color: var(--md-sys-color-on-surface);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .tutorial-banner.amber {
+      background: var(--amber-container);
+      color: var(--amber-text);
+      border-color: color-mix(in srgb, var(--amber-border) 35%, transparent);
+    }
+
+    .tutorial-icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--shape-full);
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .tutorial-icon-circle.amber {
+      background: var(--amber);
+      color: #FFFFFF;
+    }
+
+    .tutorial-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tutorial-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--md-sys-color-surface-container-low);
+      border-radius: 20px;
+      padding: 12px 14px;
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--shape-full);
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-text {
+      font-size: 13.5px;
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.42;
+    }
+
+    .step-text strong { color: var(--md-sys-color-primary); }
+
+    .format-selector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .format-option-btn {
+      padding: 12px;
+      border-radius: 20px;
+      border: 1.5px solid var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .format-option-btn.selected {
+      border-color: var(--md-sys-color-primary);
+      background: color-mix(in srgb, var(--md-sys-color-primary-container) 55%, var(--md-sys-color-surface-container-lowest));
+    }
+
+    .format-option-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .format-option-btn.selected .format-option-title { color: var(--md-sys-color-primary); }
+    .format-option-sub { font-size: 11px; color: var(--md-sys-color-on-surface-variant); display: block; }
+
+    .filename-pill-box {
+      background: var(--md-sys-color-surface-container-low);
+      border: 1.5px dashed var(--md-sys-color-primary);
+      border-radius: var(--shape-md);
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .filename-pill-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .filename-pill-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--md-sys-color-primary);
+      word-break: break-all;
+    }
+
+    .restore-summary-box {
+      background: var(--md-sys-color-surface-container-low);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      gap: 10px;
+    }
+
+    .summary-label { color: var(--md-sys-color-on-surface-variant); font-weight: 500; }
+    .summary-value { font-weight: 700; text-align: right; }
+
+    .paste-drawer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--md-sys-color-outline-variant);
     }
 
     .book-chapters-grid {
@@ -1246,7 +1272,6 @@
       border: 1.5px solid transparent;
       background: var(--md-sys-color-surface-container);
       color: var(--md-sys-color-on-surface);
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 13px;
       font-weight: 700;
       display: flex;
@@ -1257,15 +1282,8 @@
       transition: transform 0.16s var(--spring-easing);
     }
     .chapter-cell:active { transform: scale(0.91); }
-    .chapter-cell.done {
-      background: var(--md-sys-color-primary);
-      color: var(--md-sys-color-on-primary);
-    }
-    .chapter-cell.partial {
-      background: var(--amber-container);
-      color: var(--amber-text);
-      border-color: var(--amber);
-    }
+    .chapter-cell.done { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+    .chapter-cell.partial { background: var(--amber-container); color: var(--amber-text); border-color: var(--amber); }
 
     /* Snackbar */
     .toast {
@@ -1277,7 +1295,6 @@
       color: var(--md-sys-color-inverse-on-surface);
       padding: 11px 20px;
       border-radius: var(--shape-full);
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 13px;
       font-weight: 500;
       box-shadow: var(--elevation-3);
@@ -1288,10 +1305,7 @@
       max-width: 90vw;
       text-align: center;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0) scale(1);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 
     .flex-row { display: flex; align-items: center; gap: 8px; }
     .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -1300,19 +1314,14 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stack-10 { display: flex; flex-direction: column; gap: 10px; }
-    .empty-state {
-      text-align: center;
-      padding: 28px 14px;
-      color: var(--md-sys-color-on-surface-variant);
-      font-size: 13.5px;
-    }
+    .empty-state { text-align: center; padding: 28px 14px; color: var(--md-sys-color-on-surface-variant); font-size: 13.5px; }
   </style>
 </head>
 <body>
   <!-- Contenedor principal -->
   <div id="app"></div>
 
-  <!-- Bottom Sheet persistente de Ajustes (se abre parcial con rebote y actualiza sin rebotar) -->
+  <!-- Bottom Sheet persistente de Ajustes -->
   <div class="modal-backdrop" id="modal-settings" data-action="close-settings-backdrop">
     <div class="modal-sheet" id="settings-sheet">
       <div class="sheet-drag-handle"></div>
@@ -1329,22 +1338,25 @@
     </div>
   </div>
 
-  <!-- Contenedor para modales secundarios (Versículo, Libro, Nota, Confirmar reinicio) -->
+  <!-- Contenedor para modales secundarios (Protege tu información, Guía, Backup, Restore, Confirmar, Versículo, Libro, Nota, Reiniciar) -->
   <div id="modal-root"></div>
 
   <!-- Toast flotante -->
   <div class="toast" id="toast"></div>
 
-  <!-- Input oculto para importar respaldo JSON -->
-  <input id="import-file-input" type="file" accept=".json,.txt,application/json,text/plain" style="display:none;" />
+  <!-- Input oculto para importar respaldo (.json o .txt) -->
+  <input id="import-file-input" type="file" accept=".json,.txt,application/json,text/plain,*/*" style="display:none;" />
 
   <script>
     (function () {
       'use strict';
 
       /* =========================================================================
-         1. ÍCONOS SVG: BIBLIA AZUL CON DETALLES PLATEADOS/GRISES, BROTE, ÁRBOL
+         1. ÍCONOS SVG (ESCUDO, BROTE, ÁRBOL, FLAMA, CERRAR) Y CANVAS PWA
          ========================================================================= */
+      const SHIELD_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`;
+      const CLOSE_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+
       const SEEDLING_SVG = `
         <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;" aria-hidden="true">
           <defs>
@@ -1593,7 +1605,6 @@
       }
       const TOTAL_CHAPTERS = 1189;
 
-      /* Colores de cada libro según la Biblia en jw.org (3 tonos azules) */
       function getJwBookColorVar(bookId) {
         if ((bookId >= 1 && bookId <= 5) || (bookId >= 23 && bookId <= 39) || (bookId >= 40 && bookId <= 43) || bookId === 66) {
           return 'var(--jw-blue-deep)';
@@ -1605,7 +1616,7 @@
       }
 
       /* =========================================================================
-         3. LAS 11 SECCIONES OFICIALES sbr-S (SIN ROMBOS NI PUNTOS)
+         3. LAS 11 SECCIONES OFICIALES sbr-S
          ========================================================================= */
       const CANONICAL_SECTIONS = [
         { id: 'moises', title: 'Escritos de Moisés', color: '#284168', books: [1, 2, 3, 4, 5] },
@@ -1690,7 +1701,7 @@
           dayNumber: idx + 1,
           sectionId: `semana_${Math.floor(idx / 7) + 1}`,
           sectionTitle: `Semana ${Math.floor(idx / 7) + 1}`,
-          color: '#2B6CB0',
+          color: '#2B5F9E',
           passages: passages.map(p => {
             const b = BOOK_MAP[p[0]];
             const c = p[1];
@@ -1932,6 +1943,8 @@
       let state = loadState();
       let cachedSchedule = null;
       let cachedScheduleKey = '';
+      let selectedBackupFormat = 'json';
+      let pendingRestorePayload = null;
 
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -1993,28 +2006,17 @@
         return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
       }
 
-      function pad(n, len) {
-        return String(n).padStart(len, '0');
-      }
-
-      function chapKey(bookId, chapter) {
-        return `${bookId}-${chapter}`;
-      }
+      function pad(n, len) { return String(n).padStart(len, '0'); }
+      function chapKey(bookId, chapter) { return `${bookId}-${chapter}`; }
 
       function isAndroidTopLevel() {
-        try {
-          return /Android/i.test(navigator.userAgent) && window.self === window.top;
-        } catch (e) {
-          return false;
-        }
+        try { return /Android/i.test(navigator.userAgent) && window.self === window.top; }
+        catch (e) { return false; }
       }
 
       function isEmbeddedPreview() {
-        try {
-          return window.self !== window.top;
-        } catch (e) {
-          return true;
-        }
+        try { return window.self !== window.top; }
+        catch (e) { return true; }
       }
 
       function getJwHref(bookNum, chapter, verse) {
@@ -2034,7 +2036,13 @@
       }
 
       function getTodayISO() {
-        return new Date().toISOString().slice(0, 10);
+        const now = new Date();
+        return `${now.getFullYear()}-${pad(now.getMonth() + 1, 2)}-${pad(now.getDate(), 2)}`;
+      }
+
+      function getExactBackupFilename(ext) {
+        const extension = ext === 'txt' ? 'txt' : 'json';
+        return `Respaldo_Mi_Lectura_${getTodayISO()}.${extension}`;
       }
 
       function getAllowedMonths(profile) {
@@ -2060,20 +2068,23 @@
         const set = new Set(state.activityDates);
         let streak = 0;
         const d = new Date();
-        if (!set.has(d.toISOString().slice(0, 10))) d.setDate(d.getDate() - 1);
-        while (set.has(d.toISOString().slice(0, 10))) {
+        const fmt = (dt) => `${dt.getFullYear()}-${pad(dt.getMonth() + 1, 2)}-${pad(dt.getDate(), 2)}`;
+        if (!set.has(fmt(d))) d.setDate(d.getDate() - 1);
+        while (set.has(fmt(d))) {
           streak++;
           d.setDate(d.getDate() - 1);
         }
         return streak;
       }
 
-      function getGlobalStats() {
+      function getGlobalStats(targetState) {
+        const s = targetState || state;
+        const completed = (s && s.completedChapters) ? s.completedChapters : {};
         let hb = 0, gr = 0;
         for (let i = 0; i < BOOKS.length; i++) {
           const b = BOOKS[i];
           for (let c = 1; c <= b.ch; c++) {
-            if (state.completedChapters[chapKey(b.id, c)]) {
+            if (completed[chapKey(b.id, c)]) {
               if (b.t === 'hb') hb++;
               else gr++;
             }
@@ -2118,24 +2129,10 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
       }
 
       function copyTextToClipboard(text, successMsg) {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(() => {
-              showToast(successMsg || 'Copiado al portapapeles');
-            }).catch(() => fallbackCopy(text, successMsg));
-          } else {
-            fallbackCopy(text, successMsg);
-          }
-        } catch (e) {
-          fallbackCopy(text, successMsg);
-        }
-      }
-
-      function fallbackCopy(text, successMsg) {
         try {
           const ta = document.createElement('textarea');
           ta.value = text;
@@ -2282,7 +2279,7 @@
         const firstPending = getFirstPendingIndex(schedule);
         const d = new Date();
         d.setDate(d.getDate() - firstPending);
-        state.startDate = d.toISOString().slice(0, 10);
+        state.startDate = `${d.getFullYear()}-${pad(d.getMonth() + 1, 2)}-${pad(d.getDate(), 2)}`;
         state.selectedDayOffset = 0;
         saveState();
         showToast('Ritmo sincronizado desde hoy');
@@ -2336,7 +2333,461 @@
       }
 
       /* =========================================================================
-         10. BOTTOM SHEET PARCIAL DE AJUSTES (CON REBOTE ELÁSTICO COMO MI INFORME)
+         10. SISTEMA COMPLETO DE RESPALDO, RECUPERACIÓN Y GUÍAS EDUCATIVAS
+         ========================================================================= */
+      function buildBackupJSONString() {
+        const backupPayload = {
+          app: 'Mi Lectura Bíblica',
+          version: 3,
+          exportedAt: new Date().toISOString(),
+          data: state
+        };
+        return JSON.stringify(backupPayload, null, 2);
+      }
+
+      function openTutorialModal(mode) {
+        const exactJsonName = getExactBackupFilename('json');
+        const root = document.getElementById('modal-root');
+        if (!root) return;
+
+        if (mode === 'onboarding') {
+          root.innerHTML = `
+            <div class="modal-backdrop priority-modal open" data-action="modal-backdrop">
+              <div class="modal-sheet">
+                <div class="sheet-drag-handle"></div>
+                <div class="modal-header">
+                  <h3 class="modal-title">${SHIELD_SVG}<span>Protege tu información</span></h3>
+                  <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">${CLOSE_SVG}</button>
+                </div>
+
+                <div class="tutorial-banner">
+                  <div class="tutorial-icon-circle">${SHIELD_SVG}</div>
+                  <div>
+                    <strong>Importante sobre tus registros:</strong> Toda tu información se guarda localmente en este teléfono y navegador. Si limpias el caché o los datos del navegador, o si cambias de dispositivo, los registros se pueden perder.
+                  </div>
+                </div>
+
+                <div style="font-size:13px; font-weight:700; color:var(--md-sys-color-on-surface-variant); margin-bottom:8px;">
+                  Cómo guardar un respaldo en 3 pasos:
+                </div>
+
+                <div class="tutorial-steps">
+                  <div class="tutorial-step-item">
+                    <div class="step-badge">1</div>
+                    <div class="step-text">
+                      Toca el icono de <strong>Ajustes (engrane)</strong> ubicado en la esquina superior derecha.
+                    </div>
+                  </div>
+                  <div class="tutorial-step-item">
+                    <div class="step-badge">2</div>
+                    <div class="step-text">
+                      Ve a la sección <strong>Respaldo y Recuperación de Datos</strong> y pulsa <strong>Guardar copia de seguridad (Backup)</strong>.
+                    </div>
+                  </div>
+                  <div class="tutorial-step-item">
+                    <div class="step-badge">3</div>
+                    <div class="step-text">
+                      Descarga o envía a tu nube/WhatsApp el archivo llamado <strong>${escapeHtml(exactJsonName)}</strong>.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stack-10" style="margin-top:16px;">
+                  <button type="button" class="btn-primary" data-action="finish-onboarding-tutorial">
+                    Entendido, comenzar
+                  </button>
+                  <button type="button" class="btn-secondary" style="width:100%;" data-action="open-backup-from-tutorial">
+                    Hacer mi primer respaldo ahora
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          root.innerHTML = `
+            <div class="modal-backdrop priority-modal open" data-action="modal-backdrop">
+              <div class="modal-sheet">
+                <div class="sheet-drag-handle"></div>
+                <div class="modal-header">
+                  <h3 class="modal-title">${SHIELD_SVG}<span>Guía de Respaldo y Recuperación</span></h3>
+                  <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">${CLOSE_SVG}</button>
+                </div>
+
+                <div class="tutorial-banner">
+                  <div class="tutorial-icon-circle">${SHIELD_SVG}</div>
+                  <div>
+                    Tus datos viven en este navegador. Si borras el caché o cambias de teléfono, necesitarás tu copia de seguridad para no perder tu historial.
+                  </div>
+                </div>
+
+                <div style="font-size:13px; font-weight:700; color:var(--md-sys-color-primary); margin-bottom:6px;">
+                  A. Cómo crear una copia de seguridad
+                </div>
+                <div class="tutorial-steps">
+                  <div class="tutorial-step-item">
+                    <div class="step-badge">1</div>
+                    <div class="step-text">En <strong>Ajustes</strong>, pulsa <strong>Guardar copia de seguridad (Backup)</strong> y elige formato <strong>.json</strong> o <strong>.txt</strong>.</div>
+                  </div>
+                  <div class="tutorial-step-item">
+                    <div class="step-badge">2</div>
+                    <div class="step-text">Pulsa <strong>Descargar archivo</strong> o <strong>Guardar / Enviar con Android</strong> para guardar el archivo <strong>${escapeHtml(exactJsonName)}</strong> en Descargas, Drive o WhatsApp.</div>
+                  </div>
+                </div>
+
+                <div style="font-size:13px; font-weight:700; color:var(--md-sys-color-primary); margin-bottom:6px;">
+                  B. Cómo recuperar tus datos
+                </div>
+                <div class="tutorial-steps">
+                  <div class="tutorial-step-item">
+                    <div class="step-badge">1</div>
+                    <div class="step-text">Abre <strong>Ajustes</strong> y pulsa <strong>Recuperar copia de seguridad</strong>.</div>
+                  </div>
+                  <div class="tutorial-step-item">
+                    <div class="step-badge">2</div>
+                    <div class="step-text">Selecciona el archivo llamado <strong>${escapeHtml(exactJsonName)}</strong> (o pega el código copiado) y confirma para restaurar toda tu información.</div>
+                  </div>
+                </div>
+
+                <button type="button" class="btn-primary" data-action="close-modal">
+                  Cerrar guía
+                </button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function openBackupExportModal() {
+        selectedBackupFormat = 'json';
+        closeSettingsSheet();
+        const fname = getExactBackupFilename('json');
+        const embedded = isEmbeddedPreview();
+        const root = document.getElementById('modal-root');
+        if (!root) return;
+
+        root.innerHTML = `
+          <div class="modal-backdrop priority-modal open" data-action="modal-backdrop">
+            <div class="modal-sheet">
+              <div class="sheet-drag-handle"></div>
+              <div class="modal-header">
+                <h3 class="modal-title">Guardar Copia de Seguridad</h3>
+                <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">${CLOSE_SVG}</button>
+              </div>
+
+              ${embedded ? `
+                <div class="tutorial-banner amber">
+                  <div class="tutorial-icon-circle amber">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="8" x2="12" y2="12"></line>
+                      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Nota:</strong> Estás en la vista previa embebida, donde el visor puede bloquear las descargas a tu carpeta Descargas. Cuando abras este archivo en Edge o Chrome, el botón <strong>«Descargar archivo»</strong> guardará tu <code>.json</code> normalmente. Mientras tanto, usa <strong>«Copiar código de respaldo»</strong>.
+                  </div>
+                </div>
+              ` : ''}
+
+              <label class="form-label">Elige el formato del archivo de respaldo</label>
+              <div class="format-selector-grid">
+                <button type="button" class="format-option-btn selected" id="fmt-btn-json" data-action="select-backup-fmt" data-value="json">
+                  <span class="format-option-title">.json (Recomendado)</span>
+                  <span class="format-option-sub">Formato estándar de respaldo</span>
+                </button>
+                <button type="button" class="format-option-btn" id="fmt-btn-txt" data-action="select-backup-fmt" data-value="txt">
+                  <span class="format-option-title">.txt (Compatible)</span>
+                  <span class="format-option-sub">Texto plano fácil de abrir en Android</span>
+                </button>
+              </div>
+
+              <div class="filename-pill-box">
+                <span class="filename-pill-label">Nombre exacto del archivo que se creará:</span>
+                <span class="filename-pill-val" id="backup-target-filename">${escapeHtml(fname)}</span>
+              </div>
+
+              <div class="stack-10" style="margin-bottom:16px;">
+                <button type="button" class="btn-primary" data-action="exec-backup-download">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  Descargar archivo
+                </button>
+
+                <button type="button" class="btn-secondary" style="width:100%;" data-action="exec-backup-share">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                  </svg>
+                  Guardar / Enviar con Android (Drive, WhatsApp, Archivos)
+                </button>
+
+                <button type="button" class="btn-secondary" style="width:100%;" data-action="copy-backup-json">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copiar código de respaldo
+                </button>
+              </div>
+
+              <div style="font-size:13px; font-weight:700; color:var(--md-sys-color-on-surface-variant); margin-bottom:8px;">
+                ¿Cómo recuperar tus datos más adelante?
+              </div>
+              <div class="tutorial-steps" style="margin-bottom:0;">
+                <div class="tutorial-step-item">
+                  <div class="step-badge">1</div>
+                  <div class="step-text">Abre <strong>Ajustes (engrane)</strong> y pulsa <strong>Recuperar copia de seguridad</strong>.</div>
+                </div>
+                <div class="tutorial-step-item">
+                  <div class="step-badge">2</div>
+                  <div class="step-text">Busca en tu carpeta Descargas o en la nube el archivo llamado <strong id="tutorial-exact-filename">${escapeHtml(fname)}</strong> y selecciónalo.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function selectBackupFormat(fmt) {
+        selectedBackupFormat = fmt === 'txt' ? 'txt' : 'json';
+        const btnJ = document.getElementById('fmt-btn-json');
+        const btnT = document.getElementById('fmt-btn-txt');
+        if (btnJ) btnJ.classList.toggle('selected', selectedBackupFormat === 'json');
+        if (btnT) btnT.classList.toggle('selected', selectedBackupFormat === 'txt');
+
+        const fname = getExactBackupFilename(selectedBackupFormat);
+        const f1 = document.getElementById('backup-target-filename');
+        const f2 = document.getElementById('tutorial-exact-filename');
+        if (f1) f1.textContent = fname;
+        if (f2) f2.textContent = fname;
+      }
+
+      function executeBackupDownload() {
+        const jsonStr = buildBackupJSONString();
+        const fileName = getExactBackupFilename(selectedBackupFormat);
+        const mimeType = selectedBackupFormat === 'json'
+          ? 'application/json;charset=utf-8'
+          : 'text/plain;charset=utf-8';
+
+        if (isEmbeddedPreview()) {
+          showToast('La vista previa bloquea descargas. Usa "Copiar código de respaldo" o ábrelo en Edge/Chrome.');
+          return;
+        }
+
+        try {
+          const blob = new Blob([jsonStr], { type: mimeType });
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = fileName;
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }, 10000);
+          showToast(`Descarga iniciada: ${fileName} — revisa tu carpeta Descargas`);
+        } catch (e) {
+          showToast('No se pudo iniciar la descarga. Usa "Guardar / Enviar con Android" o "Copiar código de respaldo".');
+        }
+      }
+
+      async function executeBackupNativeShare() {
+        if (isEmbeddedPreview()) {
+          showToast('Esta función se activa al abrir la app desde Edge/Chrome. En vista previa usa "Copiar código de respaldo".');
+          return;
+        }
+
+        const jsonStr = buildBackupJSONString();
+        const fileName = getExactBackupFilename(selectedBackupFormat);
+        const mimeType = selectedBackupFormat === 'json' ? 'application/json' : 'text/plain';
+
+        try {
+          const fileObj = new File([jsonStr], fileName, { type: mimeType });
+          if (navigator.share && navigator.canShare && navigator.canShare({ files: [fileObj] })) {
+            await navigator.share({
+              files: [fileObj],
+              title: 'Respaldo Mi Lectura Bíblica',
+              text: `Copia de seguridad: ${fileName}`
+            });
+            showToast(`Respaldo compartido: ${fileName}`);
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+
+        showToast('Tu navegador no permite compartir archivos directamente. Usa "Descargar archivo" o "Copiar código de respaldo".');
+      }
+
+      function openRestoreHubModal() {
+        closeSettingsSheet();
+        const fname = getExactBackupFilename('json');
+        const root = document.getElementById('modal-root');
+        if (!root) return;
+
+        root.innerHTML = `
+          <div class="modal-backdrop priority-modal open" data-action="modal-backdrop">
+            <div class="modal-sheet">
+              <div class="sheet-drag-handle"></div>
+              <div class="modal-header">
+                <h3 class="modal-title">Recuperar Copia de Seguridad</h3>
+                <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">${CLOSE_SVG}</button>
+              </div>
+
+              <div class="tutorial-banner">
+                <div class="tutorial-icon-circle">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                </div>
+                <div>
+                  Busca en tu teléfono (carpeta <strong>Descargas</strong> o <strong>Google Drive</strong>) el archivo llamado <strong>${escapeHtml(fname)}</strong> (o <strong>.txt</strong>).
+                </div>
+              </div>
+
+              <button type="button" class="btn-primary" data-action="trigger-restore-file">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                Seleccionar archivo de respaldo
+              </button>
+
+              <div class="paste-drawer">
+                <button type="button" class="guide-link-btn" style="padding:4px 0;" data-action="toggle-paste-box">
+                  O pega aquí el código de respaldo copiado
+                </button>
+                <div id="paste-restore-box" style="display:none; margin-top:10px;">
+                  <textarea
+                    id="paste-backup-textarea"
+                    class="form-control"
+                    rows="4"
+                    placeholder='Pega aquí el contenido que empieza con {"app": "Mi Lectura Bíblica"...'
+                  ></textarea>
+                  <button type="button" class="btn-secondary" style="width:100%; margin-top:8px;" data-action="process-pasted-backup">
+                    Validar y restaurar código pegado
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function validateAndPreviewBackupRaw(rawText) {
+        try {
+          const cleanText = String(rawText || '').trim();
+          if (cleanText.startsWith('<!DOCTYPE') || cleanText.startsWith('<html')) {
+            showToast('Seleccionaste el archivo HTML de la app, elige el respaldo .json o .txt');
+            return;
+          }
+
+          const parsed = JSON.parse(cleanText);
+          const candidate = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+
+          const hasValidStructure =
+            candidate &&
+            typeof candidate === 'object' &&
+            (typeof candidate.mode === 'string' || typeof candidate.completedChapters === 'object' || typeof candidate.profile === 'string');
+
+          if (!hasValidStructure) {
+            showToast('El archivo no contiene un respaldo válido de Mi Lectura Bíblica');
+            return;
+          }
+
+          const merged = Object.assign({}, DEFAULT_STATE, candidate, { onboarded: true });
+          merged.completedChapters = normalizeChapterMap(merged.completedChapters);
+          merged.partialVerses = normalizeChapterMap(merged.partialVerses);
+          if (!Array.isArray(merged.activityDates)) merged.activityDates = [];
+          if (!Array.isArray(merged.learningNotes)) merged.learningNotes = [];
+          if (!['system', 'light', 'dark'].includes(merged.theme)) merged.theme = 'system';
+          if (!['hoy', 'plan', 'progreso', 'aprendizaje'].includes(merged.activeTab)) merged.activeTab = 'hoy';
+
+          pendingRestorePayload = merged;
+
+          const stats = getGlobalStats(merged);
+          const exportDateLabel = parsed.exportedAt
+            ? new Date(parsed.exportedAt).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })
+            : 'Copia válida';
+
+          const root = document.getElementById('modal-root');
+          if (!root) return;
+
+          root.innerHTML = `
+            <div class="modal-backdrop priority-modal open" data-action="cancel-restore-backdrop">
+              <div class="modal-sheet">
+                <div class="sheet-drag-handle"></div>
+                <div class="modal-header">
+                  <h3 class="modal-title">Confirmar Recuperación</h3>
+                  <button type="button" class="icon-btn" data-action="cancel-restore" aria-label="Cerrar">${CLOSE_SVG}</button>
+                </div>
+
+                <div class="tutorial-banner amber">
+                  <div class="tutorial-icon-circle amber">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                      <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    Se encontró una copia de seguridad válida. Al confirmar, se restaurarán todos tus datos y se reemplazarán los registros actuales de este navegador.
+                  </div>
+                </div>
+
+                <div class="restore-summary-box">
+                  <div class="summary-row">
+                    <span class="summary-label">Lector:</span>
+                    <span class="summary-value">${escapeHtml(merged.name || 'Sin nombre')}</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-label">Plan:</span>
+                    <span class="summary-value">${getModeLabel(merged.mode)} · ${merged.months} meses</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-label">Capítulos leídos:</span>
+                    <span class="summary-value tabular-nums" style="color:var(--md-sys-color-primary);">${stats.total} / 1,189 (${stats.pct}%)</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-label">Notas de aprendizaje:</span>
+                    <span class="summary-value tabular-nums" style="color:var(--amethyst);">${merged.learningNotes.length}</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-label">Fecha de respaldo:</span>
+                    <span class="summary-value">${escapeHtml(exportDateLabel)}</span>
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <button type="button" class="btn-secondary" data-action="cancel-restore">Cancelar</button>
+                  <button type="button" class="btn-primary" data-action="confirm-restore">Restaurar ahora</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } catch (err) {
+          showToast('Formato inválido: elige el archivo Respaldo_Mi_Lectura_...json o .txt');
+        }
+      }
+
+      function confirmRestoreBackup() {
+        if (!pendingRestorePayload) return;
+        state = pendingRestorePayload;
+        pendingRestorePayload = null;
+        saveState();
+        applyTheme();
+        closeModal();
+        showToast('Copia de seguridad restaurada correctamente');
+        render();
+        if (isSettingsOpen()) renderSettingsBody();
+      }
+
+      /* =========================================================================
+         11. BOTTOM SHEET PARCIAL DE AJUSTES
          ========================================================================= */
       function isSettingsOpen() {
         const el = document.getElementById('modal-settings');
@@ -2381,7 +2832,7 @@
               <div class="flex-row" style="gap:12px;">
                 <span style="width:30px;height:30px;flex-shrink:0;">${SEEDLING_SVG}</span>
                 <div style="min-width:0;">
-                  <div style="font-family:'Roboto',sans-serif;font-weight:700;font-size:13.5px;">Lector principiante (1 Pedro 2:2)</div>
+                  <div style="font-weight:700;font-size:13.5px;">Lector principiante (1 Pedro 2:2)</div>
                   <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">12 a 48 meses · Avance por versículos y capítulos</div>
                 </div>
               </div>
@@ -2392,7 +2843,7 @@
               <div class="flex-row" style="gap:12px;">
                 <span style="width:30px;height:30px;flex-shrink:0;">${TREE_SVG}</span>
                 <div style="min-width:0;">
-                  <div style="font-family:'Roboto',sans-serif;font-weight:700;font-size:13.5px;">Lector con experiencia (Hebreos 6:1)</div>
+                  <div style="font-weight:700;font-size:13.5px;">Lector con experiencia (Hebreos 6:1)</div>
                   <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">3 a 12 meses · Avance ágil por capítulos completos</div>
                 </div>
               </div>
@@ -2440,7 +2891,7 @@
           <!-- Apariencia y Temporizador -->
           <div style="background:var(--md-sys-color-surface-container-low); border-radius:var(--shape-lg); padding:14px 16px; margin-bottom:14px;">
             <div style="margin-bottom:10px;">
-              <div style="font-family:'Roboto',sans-serif;font-weight:700;font-size:14px;">Apariencia</div>
+              <div style="font-weight:700;font-size:14px;">Apariencia</div>
               <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">${themeDesc}</div>
             </div>
             <div class="segmented full" style="margin-bottom:14px;">
@@ -2458,7 +2909,7 @@
 
             <div class="flex-between" style="padding-top:12px; border-top:1px solid var(--md-sys-color-outline-variant);">
               <div style="padding-right:8px;">
-                <div style="font-family:'Roboto',sans-serif;font-weight:700;font-size:13.5px;">Temporizador en pantalla Hoy</div>
+                <div style="font-weight:700;font-size:13.5px;">Temporizador en pantalla Hoy</div>
                 <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);margin-top:2px;">
                   Desactívalo para mantener la pantalla principal más limpia.
                 </div>
@@ -2472,36 +2923,37 @@
             </div>
           </div>
 
-          <!-- Hub de Respaldo y Recuperación (estilo Mi Informe) -->
+          <!-- SECCIÓN DESTACADA: RESPALDO Y RECUPERACIÓN DE DATOS -->
           <div class="backup-hub-card">
-            <div class="flex-row" style="margin-bottom:6px;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--md-sys-color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <polyline points="9 12 11 14 15 10"></polyline>
-              </svg>
-              <span style="font-family:'Roboto',sans-serif;font-weight:700;font-size:14.5px;">Respaldo y datos</span>
+            <div class="flex-row" style="margin-bottom:6px; color:var(--md-sys-color-on-surface);">
+              <span style="color:var(--md-sys-color-primary); display:inline-flex;">${SHIELD_SVG}</span>
+              <span style="font-weight:700;font-size:15px;">Respaldo y Recuperación de Datos</span>
             </div>
-            <p style="font-size:12px;color:var(--md-sys-color-on-surface-variant);margin:0 0 12px;line-height:1.45;">
-              Guarda una copia periódica de tu progreso y notas de aprendizaje para protegerlos si cambias de dispositivo.
+            <p style="font-size:12.5px;color:var(--md-sys-color-on-surface-variant);margin:0 0 14px;line-height:1.45;">
+              Tus registros se guardan únicamente en este navegador. Crea una copia periódica para protegerlos si borras el caché o cambias de teléfono.
             </p>
             <div class="stack-10">
-              <button type="button" data-action="export-json" class="btn-primary">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Exportar respaldo (.json)
+              <button type="button" data-action="open-backup-export" class="btn-primary">
+                <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Guardar copia de seguridad (Backup)
               </button>
-              <button type="button" data-action="import-json" class="btn-secondary" style="width:100%;">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                Importar respaldo (.json)
-              </button>
-              <button type="button" data-action="copy-backup-json" class="btn-secondary" style="width:100%;">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-                Copiar código de respaldo
+              <button type="button" data-action="open-restore-hub" class="btn-secondary" style="width:100%;">
+                <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Recuperar copia de seguridad
               </button>
               <button type="button" data-action="copy-summary" class="btn-secondary" style="width:100%;">
                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 Copiar resumen de progreso (.txt)
               </button>
             </div>
+            <button type="button" class="guide-link-btn" data-action="open-guide-modal">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              Ver guía de respaldo y recuperación
+            </button>
           </div>
 
           <div style="margin-top:12px;">
@@ -2516,7 +2968,7 @@
       }
 
       /* =========================================================================
-         11. MODALES SECUNDARIOS (VERSÍCULO, LIBRO, NOTA, CONFIRMAR REINICIO)
+         12. MODALES SECUNDARIOS (VERSÍCULO, LIBRO, NOTA, CONFIRMAR REINICIO)
          ========================================================================= */
       function closeModal() {
         const root = document.getElementById('modal-root');
@@ -2538,15 +2990,13 @@
                   <h3 class="modal-title">${escapeHtml(b.name)} ${chapter}</h3>
                   <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">Este capítulo tiene ${maxV} versículos</div>
                 </div>
-                <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
+                <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">${CLOSE_SVG}</button>
               </div>
 
               <div class="form-group">
                 <div class="flex-between" style="margin-bottom:8px;">
                   <span style="font-size:13px;color:var(--md-sys-color-on-surface-variant);font-weight:500;">¿Hasta qué versículo leíste?</span>
-                  <span id="verse-val-label" class="tabular-nums" style="font-family:'Roboto',sans-serif;font-weight:700;color:var(--md-sys-color-primary);">Hasta v. ${currentV}</span>
+                  <span id="verse-val-label" class="tabular-nums" style="font-weight:700;color:var(--md-sys-color-primary);">Hasta v. ${currentV}</span>
                 </div>
                 <input id="verse-range" type="range" min="1" max="${maxV}" value="${currentV}" data-action="sync-verse-range"
                   style="width:100%; accent-color:var(--md-sys-color-primary); margin-bottom:12px;" />
@@ -2558,9 +3008,7 @@
               </div>
 
               <div class="grid-2" style="margin-top:16px;">
-                <button type="button" data-action="save-verse" data-book="${bookId}" data-ch="${chapter}" class="btn-primary">
-                  Guardar parcial
-                </button>
+                <button type="button" data-action="save-verse" data-book="${bookId}" data-ch="${chapter}" class="btn-primary">Guardar parcial</button>
                 <button type="button" data-action="save-verse-full" data-book="${bookId}" data-ch="${chapter}" data-max="${maxV}"
                   class="btn-secondary" style="background:var(--md-sys-color-success-container); color:var(--md-sys-color-on-success-container);">
                   Capítulo completo
@@ -2606,22 +3054,14 @@
                     <div class="tabular-nums" style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">${done}/${b.ch} capítulos (${pct}%)</div>
                   </div>
                 </div>
-                <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
+                <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">${CLOSE_SVG}</button>
               </div>
 
-              <div class="book-chapters-grid no-scrollbar">
-                ${gridHtml}
-              </div>
+              <div class="book-chapters-grid no-scrollbar">${gridHtml}</div>
 
               <div class="flex-row" style="padding-top:12px; border-top:1px solid var(--md-sys-color-outline-variant); gap:10px;">
-                <a ${buildJwLinkAttrs(b.id, 1, 1)} class="btn-primary" style="flex:1;">
-                  Abrir
-                </a>
-                <button type="button" data-action="open-note-modal" data-book="${b.id}" data-ch="1" class="btn-amethyst-tonal" style="min-height:48px; padding:0 18px;">
-                  + Nota
-                </button>
+                <a ${buildJwLinkAttrs(b.id, 1, 1)} class="btn-primary" style="flex:1;">Abrir</a>
+                <button type="button" data-action="open-note-modal" data-book="${b.id}" data-ch="1" class="btn-amethyst-tonal" style="min-height:48px; padding:0 18px;">+ Nota</button>
               </div>
             </div>
           </div>
@@ -2642,9 +3082,7 @@
               <div class="sheet-drag-handle"></div>
               <div class="modal-header">
                 <h3 class="modal-title">${existing ? 'Editar aprendizaje' : 'Nueva nota de aprendizaje'}</h3>
-                <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
+                <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">${CLOSE_SVG}</button>
               </div>
 
               <div style="display:grid; grid-template-columns:2fr 1fr; gap:10px; margin-bottom:14px;">
@@ -2686,9 +3124,7 @@
               <div class="sheet-drag-handle"></div>
               <div class="modal-header">
                 <h3 class="modal-title">¿Reiniciar todo el progreso?</h3>
-                <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
+                <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">${CLOSE_SVG}</button>
               </div>
               <p style="font-size:13.5px; color:var(--md-sys-color-on-surface-variant); margin:0 0 18px; line-height:1.5;">
                 Se borrarán los capítulos marcados, avances parciales y rachas. Tus notas de Aprendizaje se mantendrán intactas.
@@ -2703,16 +3139,14 @@
       }
 
       /* =========================================================================
-         12. CABECERA PRINCIPAL Y PANTALLA DE ONBOARDING
+         13. CABECERA PRINCIPAL Y PANTALLA DE ONBOARDING
          ========================================================================= */
       function renderTopHeader() {
         const stats = getGlobalStats();
         const streak = calculateStreak();
         const hour = new Date().getHours();
         const greeting = hour < 12 ? 'Buenos días' : (hour < 19 ? 'Buenas tardes' : 'Buenas noches');
-        const greetingText = state.name
-          ? `${greeting}, ${escapeHtml(state.name)}`
-          : greeting;
+        const greetingText = state.name ? `${greeting}, ${escapeHtml(state.name)}` : greeting;
 
         return `
           <header class="app-header">
@@ -2817,7 +3251,7 @@
                 ].map(m => `
                   <button type="button" data-action="set-mode" data-value="${m.id}"
                     class="choice-card ${state.mode === m.id ? 'selected' : ''}">
-                    <div style="font-family:'Roboto',sans-serif;font-weight:700;font-size:14.5px;margin-bottom:3px;">${m.title}</div>
+                    <div style="font-weight:700;font-size:14.5px;margin-bottom:3px;">${m.title}</div>
                     <div class="choice-card-desc">${m.desc}</div>
                   </button>
                 `).join('')}
@@ -2837,7 +3271,7 @@
       }
 
       /* =========================================================================
-         13. PESTAÑA 1: HOY
+         14. PESTAÑAS PRINCIPALES (HOY, PLAN, PROGRESO, APRENDIZAJE)
          ========================================================================= */
       function renderTodayTab() {
         const schedule = getSchedule();
@@ -2874,7 +3308,6 @@
               <span class="section-eyebrow">${escapeHtml(dateCap)}</span>
             </div>
 
-            <!-- Píldora de Plan Activo -->
             <div class="active-plan-pill">
               <span>Plan ${getModeLabel(state.mode)} · ${state.months} meses</span>
               <span style="color:var(--md-sys-color-outline);">·</span>
@@ -2884,7 +3317,6 @@
               </span>
             </div>
 
-            <!-- Aviso de ritmo opcional -->
             ${(isBehind || isAhead) ? `
               <div class="pace-banner">
                 <span>
@@ -2898,7 +3330,6 @@
               </div>
             ` : ''}
 
-            <!-- Temporizador de sesión (SOLO visible si state.showTimer === true) -->
             ${state.showTimer ? `
               <div class="card">
                 <div class="flex-between" style="margin-bottom:12px;">
@@ -2929,7 +3360,6 @@
               </div>
             ` : ''}
 
-            <!-- Tarjeta Hero de Lectura del Día -->
             <div class="card-hero">
               <div class="day-nav">
                 <button type="button" class="nav-arrow" data-action="day-nav" data-value="-1" ${currentIdx <= 0 ? 'disabled' : ''} aria-label="Día anterior">
@@ -2958,13 +3388,11 @@
                 </span>
               </div>
 
-              <!-- Botón principal "Leer" -->
               <a ${buildJwLinkAttrs(firstUnfinished.bookId, firstUnfinished.chapter, resumeVerse)} class="btn-primary" style="margin-bottom:16px;">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
                 Leer
               </a>
 
-              <!-- Capítulos de la sesión -->
               <div style="margin-bottom:14px;">
                 ${day.passages.map(p => {
                   const k = chapKey(p.bookId, p.chapter);
@@ -2999,15 +3427,14 @@
               </button>
             </div>
 
-            <!-- Nota rápida de Aprendizaje -->
             <div class="card">
               <div class="flex-between" style="margin-bottom:10px;">
-                <div class="flex-row" style="gap:6px; color:var(--amethyst); font-family:'Roboto',sans-serif; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
+                <div class="flex-row" style="gap:6px; color:var(--amethyst); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
                   <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 22 8.5 9 12 3 15.5 9 12 22"/></svg>
                   <span>Aprendizaje (${escapeHtml(firstUnfinished.label)})</span>
                 </div>
                 <button type="button" data-action="switch-tab" data-value="aprendizaje"
-                  style="border:none; background:transparent; color:var(--md-sys-color-primary); font-family:'Roboto',sans-serif; font-size:12.5px; font-weight:700; cursor:pointer;">
+                  style="border:none; background:transparent; color:var(--md-sys-color-primary); font-size:12.5px; font-weight:700; cursor:pointer;">
                   Ver cuaderno →
                 </button>
               </div>
@@ -3020,9 +3447,6 @@
         `;
       }
 
-      /* =========================================================================
-         14. PESTAÑA 2: PLAN (PROGRAMA + 66 LIBROS CON TONOS JW.ORG)
-         ========================================================================= */
       function buildPlanResultsHTML() {
         const schedule = getSchedule();
         const q = normStr(state.planSearch);
@@ -3049,9 +3473,7 @@
         }
 
         const shown = list.slice(0, 120);
-        if (!shown.length) {
-          return `<div class="card empty-state">No se encontraron sesiones con ese filtro.</div>`;
-        }
+        if (!shown.length) return `<div class="card empty-state">No se encontraron sesiones con ese filtro.</div>`;
 
         return `
           <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant); font-weight:500; margin-bottom:10px;">
@@ -3066,7 +3488,7 @@
                   <div style="font-size:11.5px; font-weight:500; color:var(--md-sys-color-on-surface-variant); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                     Día ${d.dayNumber} · ${escapeHtml(d.sectionTitle)}
                   </div>
-                  <div style="font-family:'Roboto',sans-serif; font-weight:700; font-size:14.5px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; ${done ? 'text-decoration:line-through; opacity:0.6;' : ''}">
+                  <div style="font-weight:700; font-size:14.5px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; ${done ? 'text-decoration:line-through; opacity:0.6;' : ''}">
                     ${escapeHtml(d.passages.map(p => p.label).join(' · '))}
                   </div>
                 </button>
@@ -3102,7 +3524,7 @@
                       <div class="book-card-top">
                         <span class="jw-book-tile" style="background:${tileColor};">${escapeHtml(b.abbr)}</span>
                         <div style="min-width:0; flex:1;">
-                          <div style="font-family:'Roboto',sans-serif; font-weight:700; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                          <div style="font-weight:700; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                             ${escapeHtml(b.name)}
                           </div>
                           <div class="tabular-nums" style="font-size:11.5px; color:var(--md-sys-color-on-surface-variant);">
@@ -3123,9 +3545,7 @@
 
         const hbHtml = renderGroup('ESCRITURAS HEBREOARAMEAS', filterBooks('hb'));
         const grHtml = renderGroup('ESCRITURAS GRIEGAS CRISTIANAS', filterBooks('gr'));
-        if (!hbHtml && !grHtml) {
-          return `<div class="card empty-state">No se encontraron libros con ese nombre.</div>`;
-        }
+        if (!hbHtml && !grHtml) return `<div class="card empty-state">No se encontraron libros con ese nombre.</div>`;
         return hbHtml + grHtml;
       }
 
@@ -3190,9 +3610,6 @@
         `;
       }
 
-      /* =========================================================================
-         15. PESTAÑA 3: PROGRESO
-         ========================================================================= */
       function renderProgressTab() {
         const stats = getGlobalStats();
         const streak = calculateStreak();
@@ -3207,7 +3624,7 @@
         for (let i = 6; i >= 0; i--) {
           const d = new Date();
           d.setDate(d.getDate() - i);
-          const iso = d.toISOString().slice(0, 10);
+          const iso = `${d.getFullYear()}-${pad(d.getMonth() + 1, 2)}-${pad(d.getDate(), 2)}`;
           last7.push({ letter: dayLetters[d.getDay()], active: actSet.has(iso) });
         }
 
@@ -3223,7 +3640,6 @@
               </div>
             </div>
 
-            <!-- Tarjeta Hero con Anillo SVG y Racha -->
             <div class="card-hero">
               <div class="flex-row" style="gap:18px;">
                 <div style="position:relative; width:112px; height:112px; flex-shrink:0;">
@@ -3248,23 +3664,21 @@
               </div>
             </div>
 
-            <!-- Últimos 7 días -->
             <div class="card">
               <div class="section-eyebrow" style="margin-bottom:12px;">Últimos 7 días</div>
               <div class="week-grid">
                 ${last7.map(item => `
                   <div>
                     <div class="week-circle ${item.active ? 'active' : ''}">${item.active ? '✓' : '·'}</div>
-                    <div style="font-family:'Roboto',sans-serif; font-size:11.5px; font-weight:700; color:var(--md-sys-color-on-surface-variant);">${item.letter}</div>
+                    <div style="font-size:11.5px; font-weight:700; color:var(--md-sys-color-on-surface-variant);">${item.letter}</div>
                   </div>
                 `).join('')}
               </div>
             </div>
 
-            <!-- Escrituras Hebreoarameas y Griegas Cristianas -->
             <div class="card">
               <div style="margin-bottom:14px;">
-                <div class="flex-between tabular-nums" style="font-family:'Roboto',sans-serif; font-size:12px; font-weight:700; margin-bottom:6px;">
+                <div class="flex-between tabular-nums" style="font-size:12px; font-weight:700; margin-bottom:6px;">
                   <span>ESCRITURAS HEBREOARAMEAS</span>
                   <span>${stats.hb} / 929 (${hbPct}%)</span>
                 </div>
@@ -3273,7 +3687,7 @@
                 </div>
               </div>
               <div>
-                <div class="flex-between tabular-nums" style="font-family:'Roboto',sans-serif; font-size:12px; font-weight:700; margin-bottom:6px;">
+                <div class="flex-between tabular-nums" style="font-size:12px; font-weight:700; margin-bottom:6px;">
                   <span>ESCRITURAS GRIEGAS CRISTIANAS</span>
                   <span>${stats.gr} / 260 (${grPct}%)</span>
                 </div>
@@ -3283,7 +3697,6 @@
               </div>
             </div>
 
-            <!-- 11 Secciones Oficiales (sbr-S) -->
             <div class="card">
               <div class="section-eyebrow" style="margin-bottom:14px;">Secciones oficiales (sbr-S)</div>
               <div class="stack-10" style="gap:13px;">
@@ -3298,7 +3711,7 @@
                   return `
                     <div>
                       <div class="flex-between" style="font-size:12.5px; margin-bottom:5px;">
-                        <span style="font-family:'Roboto',sans-serif; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(sec.title)}</span>
+                        <span style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(sec.title)}</span>
                         <span class="tabular-nums" style="color:var(--md-sys-color-on-surface-variant); flex-shrink:0;">${doneSec}/${totalSec} (${secPct}%)</span>
                       </div>
                       <div class="progress-track" style="height:8px;">
@@ -3313,9 +3726,6 @@
         `;
       }
 
-      /* =========================================================================
-         16. PESTAÑA 4: APRENDIZAJE (AL FINAL DE LA BARRA INFERIOR)
-         ========================================================================= */
       function buildNotesResultsHTML() {
         const q = normStr(state.notesSearch);
         let list = state.learningNotes.slice();
@@ -3340,7 +3750,7 @@
         if (!list.length) {
           return `
             <div class="card empty-state">
-              <div style="font-family:'Roboto',sans-serif; font-weight:700; color:var(--md-sys-color-on-surface); margin-bottom:4px;">
+              <div style="font-weight:700; color:var(--md-sys-color-on-surface); margin-bottom:4px;">
                 Tu cuaderno de aprendizaje está vacío
               </div>
               Guarda ideas clave o lecciones prácticas desde Hoy o pulsando "+ Nueva nota".
@@ -3427,8 +3837,7 @@
       }
 
       /* =========================================================================
-         17. PÍLDORA FLOTANTE INFERIOR (MISMO TAMAÑO Y EFECTO QUE MI INFORME)
-             Orden: Hoy · Plan · Progreso · Aprendizaje
+         15. BARRA INFERIOR FLOTANTE (HOY · PLAN · PROGRESO · APRENDIZAJE)
          ========================================================================= */
       function renderBottomNav() {
         const tabs = [
@@ -3470,7 +3879,7 @@
       }
 
       /* =========================================================================
-         18. RENDER PRINCIPAL PROTEGIDO CON TRY/CATCH
+         16. RENDER PRINCIPAL Y EVENTOS
          ========================================================================= */
       function render() {
         try {
@@ -3497,9 +3906,6 @@
         }
       }
 
-      /* =========================================================================
-         19. DELEGACIÓN CENTRALIZADA DE EVENTOS (CLICK, INPUT, CHANGE)
-         ========================================================================= */
       document.addEventListener('click', (e) => {
         const target = e.target.closest('[data-action]');
         if (!target) return;
@@ -3522,6 +3928,16 @@
             break;
           case 'close-modal':
             closeModal();
+            break;
+          case 'cancel-restore-backdrop':
+            if (e.target === target) { pendingRestorePayload = null; closeModal(); }
+            break;
+          case 'cancel-restore':
+            pendingRestorePayload = null;
+            closeModal();
+            break;
+          case 'confirm-restore':
+            confirmRestoreBackup();
             break;
           case 'onb-profile':
             changeProfile(val, true);
@@ -3548,7 +3964,55 @@
             saveState();
             render();
             try { window.scrollTo(0, 0); } catch (err) {}
+            openTutorialModal('onboarding');
             break;
+          case 'finish-onboarding-tutorial':
+            closeModal();
+            showToast(state.name ? `Bienvenido, ${state.name}` : 'Plan creado correctamente');
+            break;
+          case 'open-backup-from-tutorial':
+            closeModal();
+            openBackupExportModal();
+            break;
+          case 'open-guide-modal':
+            closeSettingsSheet();
+            openTutorialModal('guide');
+            break;
+          case 'open-backup-export':
+            openBackupExportModal();
+            break;
+          case 'select-backup-fmt':
+            selectBackupFormat(val);
+            break;
+          case 'exec-backup-download':
+            executeBackupDownload();
+            break;
+          case 'exec-backup-share':
+            executeBackupNativeShare();
+            break;
+          case 'copy-backup-json':
+            copyTextToClipboard(buildBackupJSONString(), 'Código de respaldo copiado al portapapeles');
+            break;
+          case 'open-restore-hub':
+            openRestoreHubModal();
+            break;
+          case 'trigger-restore-file': {
+            const inp = document.getElementById('import-file-input');
+            if (inp) { inp.value = ''; inp.click(); }
+            break;
+          }
+          case 'toggle-paste-box': {
+            const box = document.getElementById('paste-restore-box');
+            if (box) box.style.display = box.style.display === 'none' ? 'block' : 'none';
+            break;
+          }
+          case 'process-pasted-backup': {
+            const ta = document.getElementById('paste-backup-textarea');
+            const raw = ta ? ta.value.trim() : '';
+            if (!raw) showToast('Pega primero el código de respaldo');
+            else validateAndPreviewBackupRaw(raw);
+            break;
+          }
           case 'switch-tab':
             state.activeTab = val || 'hoy';
             saveState();
@@ -3592,11 +4056,8 @@
             break;
           case 'save-quick-note': {
             const ta = document.getElementById('quick-note-input');
-            if (!ta || !ta.value.trim()) {
-              showToast('Escribe tu aprendizaje primero');
-            } else {
-              upsertNote(Number(target.dataset.book), Number(target.dataset.ch), '', ta.value, null);
-            }
+            if (!ta || !ta.value.trim()) showToast('Escribe tu aprendizaje primero');
+            else upsertNote(Number(target.dataset.book), Number(target.dataset.ch), '', ta.value, null);
             break;
           }
           case 'plan-subview':
@@ -3691,34 +4152,6 @@
             render();
             if (isSettingsOpen()) renderSettingsBody();
             break;
-          case 'export-json':
-            if (isEmbeddedPreview()) {
-              showToast('En vista previa usa "Copiar código de respaldo". En Edge/Chrome descargará el .json.');
-              return;
-            }
-            try {
-              const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
-              const url = URL.createObjectURL(blob);
-              const a = document.createElement('a');
-              a.href = url;
-              a.download = `mi-lectura-biblica-${getTodayISO()}.json`;
-              document.body.appendChild(a);
-              a.click();
-              document.body.removeChild(a);
-              setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 6000);
-              showToast('Respaldo (.json) descargado');
-            } catch (err) {
-              showToast('No se pudo exportar');
-            }
-            break;
-          case 'copy-backup-json':
-            copyTextToClipboard(JSON.stringify(state, null, 2), 'Código de respaldo copiado');
-            break;
-          case 'import-json': {
-            const inp = document.getElementById('import-file-input');
-            if (inp) inp.click();
-            break;
-          }
           case 'copy-summary': {
             const stats = getGlobalStats();
             const profileTxt = state.profile === 'principiante' ? 'Lector principiante (1 Pedro 2:2)' : 'Lector con experiencia (Hebreos 6:1)';
@@ -3801,21 +4234,10 @@
           if (!file) return;
           const reader = new FileReader();
           reader.onload = (ev) => {
-            try {
-              const imported = JSON.parse(ev.target.result);
-              state = Object.assign({}, DEFAULT_STATE, imported, { onboarded: true });
-              state.completedChapters = normalizeChapterMap(state.completedChapters);
-              state.partialVerses = normalizeChapterMap(state.partialVerses);
-              if (!['system', 'light', 'dark'].includes(state.theme)) state.theme = 'system';
-              if (!['hoy', 'plan', 'progreso', 'aprendizaje'].includes(state.activeTab)) state.activeTab = 'hoy';
-              saveState();
-              applyTheme();
-              showToast('Respaldo importado con éxito');
-              render();
-              if (isSettingsOpen()) renderSettingsBody();
-            } catch (err) {
-              showToast('Archivo JSON no válido');
-            }
+            validateAndPreviewBackupRaw(ev.target.result);
+          };
+          reader.onerror = () => {
+            showToast('No se pudo leer el archivo seleccionado');
           };
           reader.readAsText(file);
           target.value = '';
@@ -3837,9 +4259,6 @@
         }
       });
 
-      /* =========================================================================
-         20. INICIALIZACIÓN GARANTIZADA (ANTI-PANTALLA EN BLANCO)
-         ========================================================================= */
       function init() {
         try {
           auditAllBooks();
