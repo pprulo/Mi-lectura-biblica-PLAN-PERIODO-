@@ -1126,24 +1126,6 @@
        11. NAVEGACIÓN INFERIOR FLOATING PILL (MISMO TAMAÑO Y EFECTO QUE MI INFORME)
            Orden: Hoy · Plan · Progreso · Aprendizaje
     ===================================================================== */
-    .bottom-nav-backdrop {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: calc(78px + env(safe-area-inset-bottom, 0px));
-      background-color: var(--md-sys-color-background);
-      background-image: none;
-      z-index: 25;
-      pointer-events: none;
-      transition: background-color 0.25s var(--standard-easing);
-    }
-
-    html.dark .bottom-nav-backdrop {
-      background-color: var(--md-sys-color-background);
-      background-image: none;
-    }
-
     .bottom-nav {
       position: fixed;
       bottom: max(14px, env(safe-area-inset-bottom, 14px));
@@ -1717,89 +1699,84 @@
 const BIBLE_APP_ICON_SVG = `
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;" aria-hidden="true">
           <defs>
-            <linearGradient id="onbOuterSilver" x1="14" y1="22" x2="86" y2="76" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="48%" stop-color="#E2EAF5"/>
-              <stop offset="100%" stop-color="#B8C9DF"/>
+            <linearGradient id="onbBibleBg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3B6EA8"/>
+              <stop offset="55%" stop-color="#2B5F9E"/>
+              <stop offset="100%" stop-color="#1E4678"/>
             </linearGradient>
-            <linearGradient id="onbMainWhite" x1="18" y1="24" x2="80" y2="72" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="65%" stop-color="#F1F6FC"/>
-              <stop offset="100%" stop-color="#CBD8E9"/>
+            <linearGradient id="onbPageFill" x1="18" y1="24" x2="82" y2="76" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F8FAFC"/>
+              <stop offset="100%" stop-color="#E2E8F0"/>
             </linearGradient>
-            <linearGradient id="onbSilverAccent" x1="34" y1="40" x2="82" y2="74" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#DCE6F2" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="#9CB3CE" stop-opacity="0.78"/>
+            <linearGradient id="onbSilverLine" x1="18" y1="24" x2="82" y2="82" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F1F5F9"/>
+              <stop offset="50%" stop-color="#CBD5E1"/>
+              <stop offset="100%" stop-color="#94A3B8"/>
+            </linearGradient>
+            <linearGradient id="onbRibbonGrad" x1="50" y1="26" x2="50" y2="84" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E2E8F0"/>
+              <stop offset="65%" stop-color="#CBD5E1"/>
+              <stop offset="100%" stop-color="#94A3B8"/>
             </linearGradient>
           </defs>
+          <rect width="100" height="100" rx="24" fill="url(#onbBibleBg)"/>
 
-          <!-- Fondo azul Material Expressive 3 (squircle) -->
-          <rect width="100" height="100" rx="24" fill="#3B69B5"/>
+          <!-- Pasta trasera / lomo sutil -->
+          <path d="M16 32C28 28 42 29 50 33C58 29 72 28 84 32V68C72 64 58 65 50 69C42 65 28 64 16 68Z" fill="rgba(203,213,225,0.14)" stroke="url(#onbSilverLine)" stroke-width="1.35" stroke-linejoin="round"/>
 
-          <!-- Contorno exterior plateado/blanco (efecto doble línea minimalista) -->
-          <path
-            d="M34 24.5 C43.5 25.5 50.5 27.5 54 33 C57.5 27.5 65.5 29.2 77 34 L83.5 40.5 L68.5 73.5 L46 68.4 L43.6 70.6 L33.2 68.2 L31.8 65.2 L14.5 61.2 L17.5 52.5 Z"
-            stroke="url(#onbOuterSilver)"
-            stroke-width="6.2"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          />
+          <!-- Hojas abiertas curvadas -->
+          <path d="M19 30C30 26 42 27 50 31.5V67C42 62.5 30 61.5 19 65.5Z" fill="url(#onbPageFill)" stroke="url(#onbSilverLine)" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M81 30C70 26 58 27 50 31.5V67C58 62.5 70 61.5 81 65.5Z" fill="url(#onbPageFill)" stroke="url(#onbSilverLine)" stroke-width="1.4" stroke-linejoin="round"/>
 
-          <!-- Separación interior azul para lograr el doble contorno limpio -->
-          <path
-            d="M34 24.5 C43.5 25.5 50.5 27.5 54 33 C57.5 27.5 65.5 29.2 77 34 L83.5 40.5 L68.5 73.5 L46 68.4 L43.6 70.6 L33.2 68.2 L31.8 65.2 L14.5 61.2 L17.5 52.5 Z"
-            fill="#3B69B5"
-            stroke="#3B69B5"
-            stroke-width="2.9"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          />
+          <!-- División de 2 columnas en hoja izquierda -->
+          <line x1="34.5" y1="33.5" x2="34.5" y2="61.5" stroke="#94A3B8" stroke-width="0.7" stroke-dasharray="1.2 1.4" opacity="0.75"/>
+          <!-- Líneas finas de texto en columna 1 (izq) -->
+          <g stroke="#475569" stroke-width="0.95" stroke-linecap="round" opacity="0.78">
+            <line x1="22.5" y1="35.5" x2="31.8" y2="34.4"/>
+            <line x1="22.5" y1="39.2" x2="31.8" y2="38.1"/>
+            <line x1="22.5" y1="42.9" x2="30.2" y2="41.9"/>
+            <line x1="22.5" y1="46.6" x2="31.8" y2="45.5"/>
+            <line x1="22.5" y1="50.3" x2="31.8" y2="49.2"/>
+            <line x1="22.5" y1="54.0" x2="29.4" y2="53.1"/>
+            <line x1="22.5" y1="57.7" x2="31.5" y2="56.6"/>
+          </g>
+          <!-- Líneas finas de texto en columna 2 (izq) -->
+          <g stroke="#475569" stroke-width="0.95" stroke-linecap="round" opacity="0.78">
+            <line x1="37.2" y1="34.3" x2="46.8" y2="35.4"/>
+            <line x1="37.2" y1="38.0" x2="46.8" y2="39.1"/>
+            <line x1="37.2" y1="41.7" x2="45.2" y2="42.7"/>
+            <line x1="37.2" y1="45.4" x2="46.8" y2="46.5"/>
+            <line x1="37.2" y1="49.1" x2="46.8" y2="50.2"/>
+            <line x1="37.2" y1="52.8" x2="44.6" y2="53.7"/>
+            <line x1="37.2" y1="56.5" x2="46.5" y2="57.6"/>
+          </g>
 
-          <!-- Silueta estructural del libro abierto (contorno limpio estilo jw.org) -->
-          <path
-            d="M34 24.5 C43.5 25.5 50.5 27.5 54 33 C57.5 27.5 65.5 29.2 77 34 L83.5 40.5 L68.5 73.5 L46 68.4 L43.6 70.6 L33.2 68.2 L31.8 65.2 L14.5 61.2 L17.5 52.5 Z"
-            stroke="url(#onbMainWhite)"
-            stroke-width="2.15"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          />
+          <!-- División de 2 columnas en hoja derecha -->
+          <line x1="65.5" y1="33.5" x2="65.5" y2="61.5" stroke="#94A3B8" stroke-width="0.7" stroke-dasharray="1.2 1.4" opacity="0.75"/>
+          <!-- Líneas finas de texto en columna 3 (der) -->
+          <g stroke="#475569" stroke-width="0.95" stroke-linecap="round" opacity="0.78">
+            <line x1="53.2" y1="35.4" x2="62.8" y2="34.3"/>
+            <line x1="53.2" y1="39.1" x2="62.8" y2="38.0"/>
+            <line x1="53.2" y1="42.7" x2="61.2" y2="41.7"/>
+            <line x1="53.2" y1="46.5" x2="62.8" y2="45.4"/>
+            <line x1="53.2" y1="50.2" x2="62.8" y2="49.1"/>
+            <line x1="53.2" y1="53.7" x2="60.4" y2="52.8"/>
+            <line x1="53.2" y1="57.6" x2="62.5" y2="56.5"/>
+          </g>
+          <!-- Líneas finas de texto en columna 4 (der) -->
+          <g stroke="#475569" stroke-width="0.95" stroke-linecap="round" opacity="0.78">
+            <line x1="68.2" y1="34.4" x2="77.5" y2="35.5"/>
+            <line x1="68.2" y1="38.1" x2="77.5" y2="39.2"/>
+            <line x1="68.2" y1="41.9" x2="75.8" y2="42.9"/>
+            <line x1="68.2" y1="45.5" x2="77.5" y2="46.6"/>
+            <line x1="68.2" y1="49.2" x2="77.5" y2="50.3"/>
+            <line x1="68.2" y1="53.1" x2="75.2" y2="54.0"/>
+            <line x1="68.2" y1="56.6" x2="77.2" y2="57.7"/>
+          </g>
 
-          <!-- Páginas abiertas (sin marcos internos, diseño minimalista) -->
-          <path
-            d="M17.5 52.5 C26.8 53.5 35.5 55.8 39 62.2 C42.8 56.2 51.8 58 62.5 63 L77 34"
-            stroke="url(#onbMainWhite)"
-            stroke-width="2.15"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          />
-
-          <!-- Pliegue central del lomo -->
-          <path
-            d="M54 33 L39 62.2"
-            stroke="url(#onbMainWhite)"
-            stroke-width="2.1"
-            stroke-linecap="round"
-          />
-
-          <!-- Detalles plateados sutiles en el lomo inferior y canto de hojas -->
-          <path
-            d="M35.2 65.6 Q39.5 63.4 43.2 66.8"
-            stroke="url(#onbSilverAccent)"
-            stroke-width="1.35"
-            stroke-linecap="round"
-          />
-          <path
-            d="M62.5 63 L67.6 71.2"
-            stroke="url(#onbSilverAccent)"
-            stroke-width="1.25"
-            stroke-linecap="round"
-          />
-          <path
-            d="M79.2 42.5 L67.8 66.4"
-            stroke="url(#onbSilverAccent)"
-            stroke-width="1.25"
-            stroke-linecap="round"
-          />
+          <!-- Separador plateado delgado por el centro con ligera caída -->
+          <path d="M49.1 31.0H50.9L51.3 80.5L50.0 78.2L48.7 80.5Z" fill="url(#onbRibbonGrad)" stroke="#64748B" stroke-width="0.75" stroke-linejoin="round"/>
+          <line x1="50.0" y1="31.5" x2="50.0" y2="77.5" stroke="#FFFFFF" stroke-width="0.55" opacity="0.85"/>
         </svg>
       `;
 
@@ -1817,114 +1794,129 @@ function drawBlueSilverBibleToCanvas(size) {
           canvas.height = size;
           const ctx = canvas.getContext('2d');
           if (!ctx) return '';
+          const s = size / 100;
+          const r = 24 * s;
 
-          // Zona segura interior para que, al recortar el ícono en círculo o máscara de pantalla de inicio,
-          // el libro quede bien centrado y nunca se salga del contorno circular.
-          const padRatio = 0.08;
-          const drawSize = size * (1 - padRatio * 2);
-          const ox = size * padRatio;
-          const oy = size * padRatio;
-          const s = drawSize / 100;
+          const grad = ctx.createLinearGradient(0, 0, size, size);
+          grad.addColorStop(0, '#3B6EA8');
+          grad.addColorStop(0.55, '#2B5F9E');
+          grad.addColorStop(1, '#1E4678');
 
-          // Fondo azul sólido (#3B69B5) en todo el lienzo base
-          const bgColor = '#3B69B5';
-          ctx.fillStyle = bgColor;
-          ctx.fillRect(0, 0, size, size);
+          ctx.beginPath();
+          ctx.moveTo(r, 0);
+          ctx.lineTo(size - r, 0);
+          ctx.quadraticCurveTo(size, 0, size, r);
+          ctx.lineTo(size, size - r);
+          ctx.quadraticCurveTo(size, size, size - r, size);
+          ctx.lineTo(r, size);
+          ctx.quadraticCurveTo(0, size, 0, size - r);
+          ctx.lineTo(0, r);
+          ctx.quadraticCurveTo(0, 0, r, 0);
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
 
-          // Escalado ligeramente compacto (~0.84) dentro del área segura para mayor margen circular
-          const bookScale = 0.84;
-          const bx = ox + drawSize * ((1 - bookScale) / 2);
-          const by = oy + drawSize * ((1 - bookScale) / 2);
-          const bs = (drawSize * bookScale) / 100;
+          const strokeGrad = ctx.createLinearGradient(16 * s, 28 * s, 84 * s, 72 * s);
+          strokeGrad.addColorStop(0, '#F1F5F9');
+          strokeGrad.addColorStop(0.5, '#CBD5E1');
+          strokeGrad.addColorStop(1, '#94A3B8');
 
-          const outerSilver = ctx.createLinearGradient(bx + 14 * bs, by + 22 * bs, bx + 86 * bs, by + 76 * bs);
-          outerSilver.addColorStop(0, '#FFFFFF');
-          outerSilver.addColorStop(0.5, '#E4ECF7');
-          outerSilver.addColorStop(1, '#BCCCE2');
-
-          const mainWhite = ctx.createLinearGradient(bx + 18 * bs, by + 24 * bs, bx + 80 * bs, by + 72 * bs);
-          mainWhite.addColorStop(0, '#FFFFFF');
-          mainWhite.addColorStop(0.65, '#F3F7FC');
-          mainWhite.addColorStop(1, '#CFDCEB');
-
-          const silverAccent = ctx.createLinearGradient(bx + 34 * bs, by + 40 * bs, bx + 82 * bs, by + 74 * bs);
-          silverAccent.addColorStop(0, 'rgba(226, 236, 248, 0.92)');
-          silverAccent.addColorStop(1, 'rgba(164, 185, 212, 0.82)');
-
-          const traceSilhouette = () => {
-            ctx.beginPath();
-            ctx.moveTo(bx + 34 * bs, by + 24.5 * bs);
-            ctx.bezierCurveTo(bx + 43.5 * bs, by + 25.5 * bs, bx + 50.5 * bs, by + 27.5 * bs, bx + 54 * bs, by + 33 * bs);
-            ctx.bezierCurveTo(bx + 57.5 * bs, by + 27.5 * bs, bx + 65.5 * bs, by + 29.2 * bs, bx + 77 * bs, by + 34 * bs);
-            ctx.lineTo(bx + 83.5 * bs, by + 40.5 * bs);
-            ctx.lineTo(bx + 68.5 * bs, by + 73.5 * bs);
-            ctx.lineTo(bx + 46 * bs, by + 68.4 * bs);
-            ctx.lineTo(bx + 43.6 * bs, by + 70.6 * bs);
-            ctx.lineTo(bx + 33.2 * bs, by + 68.2 * bs);
-            ctx.lineTo(bx + 31.8 * bs, by + 65.2 * bs);
-            ctx.lineTo(bx + 14.5 * bs, by + 61.2 * bs);
-            ctx.lineTo(bx + 17.5 * bs, by + 52.5 * bs);
-            ctx.closePath();
-          };
+          const pageGrad = ctx.createLinearGradient(19 * s, 28 * s, 81 * s, 68 * s);
+          pageGrad.addColorStop(0, '#F8FAFC');
+          pageGrad.addColorStop(1, '#E2E8F0');
 
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
 
-          // 1. Contorno exterior blanco/plata más fino
-          traceSilhouette();
-          ctx.strokeStyle = outerSilver;
-          ctx.lineWidth = Math.max(1.2, 4.2 * bs);
-          ctx.stroke();
-
-          // 2. Separación interior azul para doble línea limpia y delicada
-          traceSilhouette();
-          ctx.fillStyle = bgColor;
+          // Pasta / cubierta trasera sutil
+          ctx.beginPath();
+          ctx.moveTo(16 * s, 32 * s);
+          ctx.quadraticCurveTo(33 * s, 28.5 * s, 50 * s, 33 * s);
+          ctx.quadraticCurveTo(67 * s, 28.5 * s, 84 * s, 32 * s);
+          ctx.lineTo(84 * s, 68 * s);
+          ctx.quadraticCurveTo(67 * s, 64.5 * s, 50 * s, 69 * s);
+          ctx.quadraticCurveTo(33 * s, 64.5 * s, 16 * s, 68 * s);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(203, 213, 225, 0.14)';
           ctx.fill();
-          ctx.strokeStyle = bgColor;
-          ctx.lineWidth = Math.max(0.8, 2.15 * bs);
+          ctx.strokeStyle = strokeGrad;
+          ctx.lineWidth = Math.max(1.0, 1.35 * s);
           ctx.stroke();
 
-          // 3. Silueta principal del libro abierto con trazo refinado
-          traceSilhouette();
-          ctx.strokeStyle = mainWhite;
-          ctx.lineWidth = Math.max(0.9, 1.55 * bs);
-          ctx.stroke();
-
-          // 4. Borde inferior de las páginas abiertas y borde derecho
+          // Hoja izquierda curvada
           ctx.beginPath();
-          ctx.moveTo(bx + 17.5 * bs, by + 52.5 * bs);
-          ctx.bezierCurveTo(bx + 26.8 * bs, by + 53.5 * bs, bx + 35.5 * bs, by + 55.8 * bs, bx + 39 * bs, by + 62.2 * bs);
-          ctx.bezierCurveTo(bx + 42.8 * bs, by + 56.2 * bs, bx + 51.8 * bs, by + 58 * bs, bx + 62.5 * bs, by + 63 * bs);
-          ctx.lineTo(bx + 77 * bs, by + 34 * bs);
-          ctx.strokeStyle = mainWhite;
-          ctx.lineWidth = Math.max(0.9, 1.55 * bs);
+          ctx.moveTo(19 * s, 30 * s);
+          ctx.quadraticCurveTo(34.5 * s, 26.5 * s, 50 * s, 31.5 * s);
+          ctx.lineTo(50 * s, 67 * s);
+          ctx.quadraticCurveTo(34.5 * s, 62 * s, 19 * s, 65.5 * s);
+          ctx.closePath();
+          ctx.fillStyle = pageGrad;
+          ctx.fill();
+          ctx.strokeStyle = strokeGrad;
+          ctx.lineWidth = Math.max(1.0, 1.4 * s);
           ctx.stroke();
 
-          // 5. Pliegue central del lomo
+          // Hoja derecha curvada
           ctx.beginPath();
-          ctx.moveTo(bx + 54 * bs, by + 33 * bs);
-          ctx.lineTo(bx + 39 * bs, by + 62.2 * bs);
-          ctx.strokeStyle = mainWhite;
-          ctx.lineWidth = Math.max(0.85, 1.5 * bs);
+          ctx.moveTo(81 * s, 30 * s);
+          ctx.quadraticCurveTo(65.5 * s, 26.5 * s, 50 * s, 31.5 * s);
+          ctx.lineTo(50 * s, 67 * s);
+          ctx.quadraticCurveTo(65.5 * s, 62 * s, 81 * s, 65.5 * s);
+          ctx.closePath();
+          ctx.fillStyle = pageGrad;
+          ctx.fill();
+          ctx.strokeStyle = strokeGrad;
+          ctx.lineWidth = Math.max(1.0, 1.4 * s);
           ctx.stroke();
 
-          // 6. Detalles plateados sutiles en lomo inferior y canto de hojas
-          ctx.strokeStyle = silverAccent;
-          ctx.lineWidth = Math.max(0.65, 1.0 * bs);
-          ctx.beginPath();
-          ctx.moveTo(bx + 35.2 * bs, by + 65.6 * bs);
-          ctx.quadraticCurveTo(bx + 39.5 * bs, by + 63.4 * bs, bx + 43.2 * bs, by + 66.8 * bs);
-          ctx.stroke();
+          // Líneas muy finas simulando texto en 2 columnas por hoja
+          ctx.strokeStyle = 'rgba(71, 85, 105, 0.72)';
+          ctx.lineWidth = Math.max(0.75, 0.95 * s);
+          const rows = [35.2, 38.9, 42.6, 46.3, 50.0, 53.7, 57.4];
+          const widths = [1.0, 1.0, 0.82, 1.0, 1.0, 0.76, 0.96];
 
-          ctx.lineWidth = Math.max(0.6, 0.95 * bs);
-          ctx.beginPath();
-          ctx.moveTo(bx + 62.5 * bs, by + 63 * bs);
-          ctx.lineTo(bx + 67.6 * bs, by + 71.2 * bs);
-          ctx.stroke();
+          rows.forEach((ry, idx) => {
+            const wFactor = widths[idx];
+            // Hoja izquierda: col 1 (22.5..31.8) y col 2 (37.2..46.8)
+            ctx.beginPath();
+            ctx.moveTo(22.5 * s, ry * s);
+            ctx.lineTo((22.5 + 9.3 * wFactor) * s, (ry - 1.0) * s);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(37.2 * s, (ry - 1.0) * s);
+            ctx.lineTo((37.2 + 9.6 * wFactor) * s, ry * s);
+            ctx.stroke();
+
+            // Hoja derecha: col 3 (53.2..62.8) y col 4 (68.2..77.5)
+            ctx.beginPath();
+            ctx.moveTo(53.2 * s, ry * s);
+            ctx.lineTo((53.2 + 9.6 * wFactor) * s, (ry - 1.0) * s);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(68.2 * s, (ry - 1.0) * s);
+            ctx.lineTo((68.2 + 9.3 * wFactor) * s, ry * s);
+            ctx.stroke();
+          });
+
+          // Separador plateado delgado por el centro con ligera caída
+          const ribGrad = ctx.createLinearGradient(50 * s, 31 * s, 50 * s, 81 * s);
+          ribGrad.addColorStop(0, '#E2E8F0');
+          ribGrad.addColorStop(0.65, '#CBD5E1');
+          ribGrad.addColorStop(1, '#94A3B8');
 
           ctx.beginPath();
-          ctx.moveTo(bx + 79.2 * bs, by + 42.5 * bs);
-          ctx.lineTo(bx + 67.8 * bs, by + 66.4 * bs);
+          ctx.moveTo(49.1 * s, 31.0 * s);
+          ctx.lineTo(50.9 * s, 31.0 * s);
+          ctx.lineTo(51.3 * s, 80.5 * s);
+          ctx.lineTo(50.0 * s, 78.2 * s);
+          ctx.lineTo(48.7 * s, 80.5 * s);
+          ctx.closePath();
+          ctx.fillStyle = ribGrad;
+          ctx.fill();
+          ctx.strokeStyle = '#64748B';
+          ctx.lineWidth = Math.max(0.7, 0.75 * s);
           ctx.stroke();
 
           return canvas.toDataURL('image/png');
@@ -1953,7 +1945,7 @@ function drawBlueSilverBibleToCanvas(size) {
             start_url: './',
             display: 'standalone',
             background_color: '#F5F8FC',
-            theme_color: '#3B69B5',
+            theme_color: '#2B5F9E',
             icons: [
               { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
               { src: png512 || png192, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
@@ -4480,7 +4472,6 @@ function drawBlueSilverBibleToCanvas(size) {
         ];
 
         return `
-          <div class="bottom-nav-backdrop" aria-hidden="true"></div>
           <nav class="bottom-nav" aria-label="Navegación principal">
             ${tabs.map(t => {
               const active = state.activeTab === t.id;
