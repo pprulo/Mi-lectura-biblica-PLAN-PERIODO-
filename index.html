@@ -1946,8 +1946,8 @@ function drawBlueSilverBibleToCanvas(size) {
             description: 'Plan de lectura bíblica Canónico, Cronológico y Temático con seguimiento por capítulos y versículos.',
             start_url: './',
             display: 'standalone',
-            background_color: '#F5F8FC',
-            theme_color: '#3B69B5',
+            background_color: getEffectiveTheme() === 'dark' ? '#0C131D' : '#F5F8FC',
+            theme_color: getEffectiveTheme() === 'dark' ? '#0C131D' : '#F5F8FC',
             icons: [
               { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
               { src: png512 || png192, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
@@ -2405,9 +2405,15 @@ function drawBlueSilverBibleToCanvas(size) {
       function applyTheme() {
         try {
           const eff = getEffectiveTheme();
+          const bg = eff === 'dark' ? '#0C131D' : '#F5F8FC';
           document.documentElement.classList.toggle('dark', eff === 'dark');
+          document.documentElement.style.backgroundColor = bg;
+          if (document.body) document.body.style.backgroundColor = bg;
           const meta = document.getElementById('meta-theme-color');
-          if (meta) meta.setAttribute('content', eff === 'dark' ? '#0C131D' : '#F5F8FC');
+          if (meta) meta.setAttribute('content', bg);
+          const appleStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+          if (appleStatus) appleStatus.setAttribute('content', eff === 'dark' ? 'black-translucent' : 'default');
+          if (typeof initPwaIconsAndManifest === 'function') initPwaIconsAndManifest();
         } catch (e) {}
       }
 
