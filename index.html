@@ -1126,6 +1126,18 @@
        11. NAVEGACIÓN INFERIOR FLOATING PILL (MISMO TAMAÑO Y EFECTO QUE MI INFORME)
            Orden: Hoy · Plan · Progreso · Aprendizaje
     ===================================================================== */
+    .bottom-nav-backdrop {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(78px + env(safe-area-inset-bottom, 0px));
+      background: var(--md-sys-color-background);
+      z-index: 25;
+      pointer-events: none;
+      transition: background-color 0.25s var(--standard-easing);
+    }
+
     .bottom-nav {
       position: fixed;
       bottom: max(14px, env(safe-area-inset-bottom, 14px));
@@ -1716,7 +1728,7 @@ const BIBLE_APP_ICON_SVG = `
           </defs>
 
           <!-- Fondo azul Material Expressive 3 (squircle) -->
-          <rect width="100" height="100" rx="24" fill="#4A6DA7"/>
+          <rect width="100" height="100" rx="24" fill="#3B69B5"/>
 
           <!-- Contorno exterior plateado/blanco (efecto doble línea minimalista) -->
           <path
@@ -1730,8 +1742,8 @@ const BIBLE_APP_ICON_SVG = `
           <!-- Separación interior azul para lograr el doble contorno limpio -->
           <path
             d="M34 24.5 C43.5 25.5 50.5 27.5 54 33 C57.5 27.5 65.5 29.2 77 34 L83.5 40.5 L68.5 73.5 L46 68.4 L43.6 70.6 L33.2 68.2 L31.8 65.2 L14.5 61.2 L17.5 52.5 Z"
-            fill="#4A6DA7"
-            stroke="#4A6DA7"
+            fill="#3B69B5"
+            stroke="#3B69B5"
             stroke-width="2.9"
             stroke-linejoin="round"
             stroke-linecap="round"
@@ -1808,8 +1820,8 @@ function drawBlueSilverBibleToCanvas(size) {
           const oy = size * padRatio;
           const s = drawSize / 100;
 
-          // Fondo azul sólido (#4A6DA7) en todo el lienzo base
-          const bgColor = '#4A6DA7';
+          // Fondo azul sólido (#3B69B5) en todo el lienzo base
+          const bgColor = '#3B69B5';
           ctx.fillStyle = bgColor;
           ctx.fillRect(0, 0, size, size);
 
@@ -1935,7 +1947,7 @@ function drawBlueSilverBibleToCanvas(size) {
             start_url: './',
             display: 'standalone',
             background_color: '#F5F8FC',
-            theme_color: '#4A6DA7',
+            theme_color: '#3B69B5',
             icons: [
               { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
               { src: png512 || png192, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
@@ -4462,6 +4474,7 @@ function drawBlueSilverBibleToCanvas(size) {
         ];
 
         return `
+          <div class="bottom-nav-backdrop" aria-hidden="true"></div>
           <nav class="bottom-nav" aria-label="Navegación principal">
             ${tabs.map(t => {
               const active = state.activeTab === t.id;
