@@ -1575,6 +1575,34 @@
       border-color: var(--amber);
     }
 
+    /* Alerta centrada en píldora azul al validar nombre en configuración inicial */
+    .name-alert-pill {
+      position: fixed;
+      top: 22%;
+      left: 50%;
+      transform: translate(-50%, -10px) scale(0.94);
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border: 2px solid var(--md-sys-color-primary);
+      padding: 13px 22px;
+      border-radius: var(--shape-full);
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      max-width: min(86vw, 340px);
+      box-shadow: var(--elevation-3), 0 10px 26px rgba(43, 98, 163, 0.22);
+      z-index: 170;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.28s var(--spring-easing);
+    }
+    .name-alert-pill.show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
     /* Snackbar */
     .toast {
       position: fixed;
@@ -1622,8 +1650,7 @@
 
   <!-- Bottom Sheet persistente de Ajustes (se abre parcial con rebote y actualiza sin rebotar) -->
   <div class="modal-backdrop" id="modal-settings" data-action="close-settings-backdrop">
-    <div class="modal-sheet" id="settings-sheet">
-      <div class="sheet-drag-handle"></div>
+    <div class="modal-sheet" id="settings-sheet" style="padding-top: 20px;">
       <div class="modal-header">
         <div>
           <h3 class="modal-title">Ajustes</h3>
@@ -1639,6 +1666,9 @@
 
   <!-- Contenedor para modales secundarios (Versículo, Libro, Nota, Confirmar reinicio) -->
   <div id="modal-root"></div>
+
+  <!-- Alerta centrada en píldora azul -->
+  <div class="name-alert-pill" id="name-alert-pill" role="alert" aria-live="assertive">Por favor escribe tu nombre de usuario</div>
 
   <!-- Toast flotante -->
   <div class="toast" id="toast"></div>
@@ -2644,6 +2674,16 @@ function drawBlueSilverBibleToCanvas(size) {
           totalWords += estimatePassageWords(p);
         });
         return totalWords;
+      }
+
+      let nameAlertTimer = null;
+      function showNameAlert(msg) {
+        const el = document.getElementById('name-alert-pill');
+        if (!el) return;
+        el.textContent = msg || 'Por favor escribe tu nombre de usuario';
+        el.classList.add('show');
+        clearTimeout(nameAlertTimer);
+        nameAlertTimer = setTimeout(() => el.classList.remove('show'), 2500);
       }
 
       let toastTimer = null;
@@ -4567,7 +4607,20 @@ function drawBlueSilverBibleToCanvas(size) {
             render();
             if (isSettingsOpen()) renderSettingsBody();
             break;
-          case 'finish-onboarding':
+          case 'finish-onboarding': {
+            const nameInputEl = document.querySelector('.onboarding-wrap input[data-action="set-name"]');
+            const currentName = (nameInputEl ? nameInputEl.value : state.name || '').trim();
+            if (!currentName) {
+              showNameAlert('Por favor escribe tu nombre de usuario');
+              if (nameInputEl) {
+                try {
+                  nameInputEl.focus({ preventScroll: true });
+                  nameInputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } catch (err) {}
+              }
+              break;
+            }
+            state.name = currentName;
             state.onboarded = true;
             state.activeTab = 'hoy';
             state.showTimer = (state.profile === 'principiante');
@@ -4576,6 +4629,7 @@ function drawBlueSilverBibleToCanvas(size) {
             try { window.scrollTo(0, 0); } catch (err) {}
             openTutorialModal('onboarding');
             break;
+          }
           case 'switch-tab':
             state.activeTab = val || 'hoy';
             saveState();
@@ -4730,7 +4784,7 @@ function drawBlueSilverBibleToCanvas(size) {
             break;
           case 'close-onboarding-tutorial':
             closeModal();
-            showToast(state.name ? `Bienvenido, ${state.name}` : '¡Tu plan está listo!');
+            showNameAlert(state.name ? `Bienvenido, ${state.name}` : '¡Tu plan está listo!');
             break;
           case 'select-backup-fmt':
             selectBackupFormat(val);
