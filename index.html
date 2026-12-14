@@ -1818,8 +1818,7 @@ function drawBlueSilverBibleToCanvas(size, options) {
           const ctx = canvas.getContext('2d');
           if (!ctx) return '';
 
-          // Fondo azul con degradado muy sutil (sin pasar a chillante) a sangre completa (full-bleed)
-          // para que al recortar en círculo o acceso directo no aparezca aro/círculo blanco exterior.
+          // Fondo azul con degradado muy sutil (sin pasar a chillante) llenando el 100% del lienzo
           const bgGrad = ctx.createLinearGradient(0, 0, size, size);
           bgGrad.addColorStop(0, '#3560A8');
           bgGrad.addColorStop(0.55, '#3B69B5');
@@ -1836,13 +1835,13 @@ function drawBlueSilverBibleToCanvas(size, options) {
           ctx.fillStyle = topSheen;
           ctx.fillRect(0, 0, size, size * 0.55);
 
-          // Área segura interior: el libro ocupa un tamaño amplio y equilibrado dentro del círculo
-          const padRatio = 0.08;
+          // Libro amplio y centrado como en la versión anterior de referencia
+          const padRatio = 0.05;
           const drawSize = size * (1 - padRatio * 2);
           const ox = size * padRatio;
           const oy = size * padRatio;
 
-          const bookScale = 0.88;
+          const bookScale = 0.92;
           const bx = ox + drawSize * ((1 - bookScale) / 2);
           const by = oy + drawSize * ((1 - bookScale) / 2);
           const bs = (drawSize * bookScale) / 100;
