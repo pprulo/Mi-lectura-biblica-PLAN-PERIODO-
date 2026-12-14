@@ -1126,24 +1126,6 @@
        11. NAVEGACIÓN INFERIOR FLOATING PILL (MISMO TAMAÑO Y EFECTO QUE MI INFORME)
            Orden: Hoy · Plan · Progreso · Aprendizaje
     ===================================================================== */
-    .bottom-nav-backdrop {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: calc(78px + env(safe-area-inset-bottom, 0px));
-      background-color: var(--md-sys-color-background);
-      background-image: none;
-      z-index: 25;
-      pointer-events: none;
-      transition: background-color 0.25s var(--standard-easing);
-    }
-
-    html.dark .bottom-nav-backdrop {
-      background-color: var(--md-sys-color-background);
-      background-image: none;
-    }
-
     .bottom-nav {
       position: fixed;
       bottom: max(14px, env(safe-area-inset-bottom, 14px));
@@ -1734,7 +1716,7 @@ const BIBLE_APP_ICON_SVG = `
           </defs>
 
           <!-- Fondo azul Material Expressive 3 (squircle) -->
-          <rect width="100" height="100" rx="24" fill="#3B69B5"/>
+          <rect width="100" height="100" rx="24" fill="#4A6DA7"/>
 
           <!-- Contorno exterior plateado/blanco (efecto doble línea minimalista) -->
           <path
@@ -1748,8 +1730,8 @@ const BIBLE_APP_ICON_SVG = `
           <!-- Separación interior azul para lograr el doble contorno limpio -->
           <path
             d="M34 24.5 C43.5 25.5 50.5 27.5 54 33 C57.5 27.5 65.5 29.2 77 34 L83.5 40.5 L68.5 73.5 L46 68.4 L43.6 70.6 L33.2 68.2 L31.8 65.2 L14.5 61.2 L17.5 52.5 Z"
-            fill="#3B69B5"
-            stroke="#3B69B5"
+            fill="#4A6DA7"
+            stroke="#4A6DA7"
             stroke-width="2.9"
             stroke-linejoin="round"
             stroke-linecap="round"
@@ -1810,7 +1792,7 @@ const BIBLE_APP_ICON_SVG = `
         </svg>
       `;
 
-function drawBlueSilverBibleToCanvas(size, options) {
+function drawBlueSilverBibleToCanvas(size) {
         try {
           const canvas = document.createElement('canvas');
           canvas.width = size;
@@ -1818,30 +1800,21 @@ function drawBlueSilverBibleToCanvas(size, options) {
           const ctx = canvas.getContext('2d');
           if (!ctx) return '';
 
-          // Fondo azul con degradado muy sutil (sin pasar a chillante) llenando el 100% del lienzo
-          const bgGrad = ctx.createLinearGradient(0, 0, size, size);
-          bgGrad.addColorStop(0, '#3560A8');
-          bgGrad.addColorStop(0.55, '#3B69B5');
-          bgGrad.addColorStop(1, '#4474C4');
-
-          const bgColor = '#3B69B5';
-          ctx.fillStyle = bgGrad;
-          ctx.fillRect(0, 0, size, size);
-
-          // Brillo superior muy sutil para profundidad elegante
-          const topSheen = ctx.createLinearGradient(0, 0, 0, size * 0.55);
-          topSheen.addColorStop(0, 'rgba(255, 255, 255, 0.09)');
-          topSheen.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
-          ctx.fillStyle = topSheen;
-          ctx.fillRect(0, 0, size, size * 0.55);
-
-          // Libro amplio y centrado como en la versión anterior de referencia
-          const padRatio = 0.05;
+          // Zona segura interior para que, al recortar el ícono en círculo o máscara de pantalla de inicio,
+          // el libro quede bien centrado y nunca se salga del contorno circular.
+          const padRatio = 0.08;
           const drawSize = size * (1 - padRatio * 2);
           const ox = size * padRatio;
           const oy = size * padRatio;
+          const s = drawSize / 100;
 
-          const bookScale = 0.92;
+          // Fondo azul sólido (#4A6DA7) en todo el lienzo base
+          const bgColor = '#4A6DA7';
+          ctx.fillStyle = bgColor;
+          ctx.fillRect(0, 0, size, size);
+
+          // Escalado ligeramente compacto (~0.84) dentro del área segura para mayor margen circular
+          const bookScale = 0.84;
           const bx = ox + drawSize * ((1 - bookScale) / 2);
           const by = oy + drawSize * ((1 - bookScale) / 2);
           const bs = (drawSize * bookScale) / 100;
@@ -1879,24 +1852,24 @@ function drawBlueSilverBibleToCanvas(size, options) {
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
 
-          // 1. Contorno exterior blanco/plata refinado
+          // 1. Contorno exterior blanco/plata más fino
           traceSilhouette();
           ctx.strokeStyle = outerSilver;
-          ctx.lineWidth = Math.max(1.2, 4.0 * bs);
+          ctx.lineWidth = Math.max(1.2, 4.2 * bs);
           ctx.stroke();
 
-          // 2. Separación interior azul para doble línea limpia
+          // 2. Separación interior azul para doble línea limpia y delicada
           traceSilhouette();
           ctx.fillStyle = bgColor;
           ctx.fill();
           ctx.strokeStyle = bgColor;
-          ctx.lineWidth = Math.max(0.8, 2.05 * bs);
+          ctx.lineWidth = Math.max(0.8, 2.15 * bs);
           ctx.stroke();
 
-          // 3. Silueta principal del libro abierto
+          // 3. Silueta principal del libro abierto con trazo refinado
           traceSilhouette();
           ctx.strokeStyle = mainWhite;
-          ctx.lineWidth = Math.max(0.9, 1.5 * bs);
+          ctx.lineWidth = Math.max(0.9, 1.55 * bs);
           ctx.stroke();
 
           // 4. Borde inferior de las páginas abiertas y borde derecho
@@ -1906,7 +1879,7 @@ function drawBlueSilverBibleToCanvas(size, options) {
           ctx.bezierCurveTo(bx + 42.8 * bs, by + 56.2 * bs, bx + 51.8 * bs, by + 58 * bs, bx + 62.5 * bs, by + 63 * bs);
           ctx.lineTo(bx + 77 * bs, by + 34 * bs);
           ctx.strokeStyle = mainWhite;
-          ctx.lineWidth = Math.max(0.9, 1.5 * bs);
+          ctx.lineWidth = Math.max(0.9, 1.55 * bs);
           ctx.stroke();
 
           // 5. Pliegue central del lomo
@@ -1914,7 +1887,7 @@ function drawBlueSilverBibleToCanvas(size, options) {
           ctx.moveTo(bx + 54 * bs, by + 33 * bs);
           ctx.lineTo(bx + 39 * bs, by + 62.2 * bs);
           ctx.strokeStyle = mainWhite;
-          ctx.lineWidth = Math.max(0.85, 1.45 * bs);
+          ctx.lineWidth = Math.max(0.85, 1.5 * bs);
           ctx.stroke();
 
           // 6. Detalles plateados sutiles en lomo inferior y canto de hojas
@@ -1942,7 +1915,7 @@ function drawBlueSilverBibleToCanvas(size, options) {
         }
       }
 
-function initPwaIconsAndManifest() {
+      function initPwaIconsAndManifest() {
         try {
           const png180 = drawBlueSilverBibleToCanvas(180);
           const png192 = drawBlueSilverBibleToCanvas(192);
@@ -1962,10 +1935,10 @@ function initPwaIconsAndManifest() {
             start_url: './',
             display: 'standalone',
             background_color: '#F5F8FC',
-            theme_color: '#3B69B5',
+            theme_color: '#4A6DA7',
             icons: [
-              { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any' },
-              { src: png512 || png192, sizes: '512x512', type: 'image/png', purpose: 'any' }
+              { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: png512 || png192, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
             ]
           };
 
@@ -4489,7 +4462,6 @@ function initPwaIconsAndManifest() {
         ];
 
         return `
-          <div class="bottom-nav-backdrop" aria-hidden="true"></div>
           <nav class="bottom-nav" aria-label="Navegación principal">
             ${tabs.map(t => {
               const active = state.activeTab === t.id;
