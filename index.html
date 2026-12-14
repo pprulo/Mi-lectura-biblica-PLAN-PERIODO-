@@ -1812,70 +1812,37 @@ const BIBLE_APP_ICON_SVG = `
 
 function drawBlueSilverBibleToCanvas(size, options) {
         try {
-          const opts = options || {};
-          const useSquircle = opts.squircle !== false;
           const canvas = document.createElement('canvas');
           canvas.width = size;
           canvas.height = size;
           const ctx = canvas.getContext('2d');
           if (!ctx) return '';
 
-          // Ligero degradado azul sereno (sin pasar a chillante)
+          // Fondo azul con degradado muy sutil (sin pasar a chillante) a sangre completa (full-bleed)
+          // para que al recortar en círculo o acceso directo no aparezca aro/círculo blanco exterior.
           const bgGrad = ctx.createLinearGradient(0, 0, size, size);
           bgGrad.addColorStop(0, '#3560A8');
           bgGrad.addColorStop(0.55, '#3B69B5');
           bgGrad.addColorStop(1, '#4474C4');
 
           const bgColor = '#3B69B5';
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, size, size);
 
-          if (useSquircle) {
-            // Squircle Material Expressive 3 con esquinas redondeadas estéticas y fondo transparente exterior
-            const outerPad = size * 0.05;
-            const boxSize = size - outerPad * 2;
-            const radius = boxSize * 0.28;
+          // Brillo superior muy sutil para profundidad elegante
+          const topSheen = ctx.createLinearGradient(0, 0, 0, size * 0.55);
+          topSheen.addColorStop(0, 'rgba(255, 255, 255, 0.09)');
+          topSheen.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+          ctx.fillStyle = topSheen;
+          ctx.fillRect(0, 0, size, size * 0.55);
 
-            ctx.save();
-            ctx.beginPath();
-            ctx.moveTo(outerPad + radius, outerPad);
-            ctx.lineTo(outerPad + boxSize - radius, outerPad);
-            ctx.quadraticCurveTo(outerPad + boxSize, outerPad, outerPad + boxSize, outerPad + radius);
-            ctx.lineTo(outerPad + boxSize, outerPad + boxSize - radius);
-            ctx.quadraticCurveTo(outerPad + boxSize, outerPad + boxSize, outerPad + boxSize - radius, outerPad + boxSize);
-            ctx.lineTo(outerPad + radius, outerPad + boxSize);
-            ctx.quadraticCurveTo(outerPad, outerPad + boxSize, outerPad, outerPad + boxSize - radius);
-            ctx.lineTo(outerPad, outerPad + radius);
-            ctx.quadraticCurveTo(outerPad, outerPad, outerPad + radius, outerPad);
-            ctx.closePath();
-
-            ctx.fillStyle = bgGrad;
-            ctx.fill();
-
-            // Recorte interior para que todo quede contenido dentro de las esquinas redondeadas
-            ctx.clip();
-
-            // Reflejo superior muy sutil para profundidad estética
-            const topSheen = ctx.createLinearGradient(0, outerPad, 0, outerPad + boxSize * 0.55);
-            topSheen.addColorStop(0, 'rgba(255, 255, 255, 0.10)');
-            topSheen.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
-            ctx.fillStyle = topSheen;
-            ctx.fillRect(outerPad, outerPad, boxSize, boxSize * 0.55);
-
-            ctx.lineWidth = Math.max(1.0, size * 0.012);
-            ctx.strokeStyle = 'rgba(226, 236, 248, 0.28)';
-            ctx.stroke();
-            ctx.restore();
-          } else {
-            ctx.fillStyle = bgGrad;
-            ctx.fillRect(0, 0, size, size);
-          }
-
-          // Área segura interior para que el libro quede bien centrado dentro de las esquinas redondeadas
-          const padRatio = useSquircle ? 0.14 : 0.19;
+          // Área segura interior: el libro ocupa un tamaño amplio y equilibrado dentro del círculo
+          const padRatio = 0.08;
           const drawSize = size * (1 - padRatio * 2);
           const ox = size * padRatio;
           const oy = size * padRatio;
 
-          const bookScale = useSquircle ? 0.86 : 0.82;
+          const bookScale = 0.88;
           const bx = ox + drawSize * ((1 - bookScale) / 2);
           const by = oy + drawSize * ((1 - bookScale) / 2);
           const bs = (drawSize * bookScale) / 100;
@@ -1978,16 +1945,16 @@ function drawBlueSilverBibleToCanvas(size, options) {
 
 function initPwaIconsAndManifest() {
         try {
-          const png180 = drawBlueSilverBibleToCanvas(180, { squircle: true });
-          const png192Squircle = drawBlueSilverBibleToCanvas(192, { squircle: true });
-          const png512Squircle = drawBlueSilverBibleToCanvas(512, { squircle: true });
-          if (!png192Squircle) return;
+          const png180 = drawBlueSilverBibleToCanvas(180);
+          const png192 = drawBlueSilverBibleToCanvas(192);
+          const png512 = drawBlueSilverBibleToCanvas(512);
+          if (!png192) return;
 
           const fav = document.getElementById('favicon-link');
           const apple = document.getElementById('apple-icon-link');
           const man = document.getElementById('manifest-link');
-          if (fav) fav.href = png192Squircle;
-          if (apple) apple.href = png180 || png512Squircle;
+          if (fav) fav.href = png192;
+          if (apple) apple.href = png180 || png512;
 
           const manifest = {
             name: 'Mi Lectura Bíblica',
@@ -1998,8 +1965,8 @@ function initPwaIconsAndManifest() {
             background_color: '#F5F8FC',
             theme_color: '#3B69B5',
             icons: [
-              { src: png192Squircle, sizes: '192x192', type: 'image/png', purpose: 'any' },
-              { src: png512Squircle || png192Squircle, sizes: '512x512', type: 'image/png', purpose: 'any' }
+              { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+              { src: png512 || png192, sizes: '512x512', type: 'image/png', purpose: 'any' }
             ]
           };
 
