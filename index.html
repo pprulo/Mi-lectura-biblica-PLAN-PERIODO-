@@ -946,19 +946,34 @@
     }
 
     .mini-pill-btn {
-      padding: 6px 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 6px 12px;
       border-radius: var(--shape-full);
-      border: 1px solid var(--md-sys-color-outline-variant);
-      background: var(--md-sys-color-surface-container-lowest);
-      color: var(--md-sys-color-on-surface);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 32%, var(--md-sys-color-outline-variant));
+      background: color-mix(in srgb, var(--md-sys-color-primary-container) 58%, var(--md-sys-color-surface-container-lowest));
+      color: var(--md-sys-color-on-primary-container);
       font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 11.5px;
-      font-weight: 500;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.005em;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.16s var(--spring-easing);
+      box-shadow: 0 1px 2px rgba(19, 29, 43, 0.04);
+      transition: transform 0.18s var(--spring-easing), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
-    .mini-pill-btn:active { transform: scale(0.93); }
+    .mini-pill-btn:hover {
+      background: var(--md-sys-color-primary-container);
+      border-color: var(--md-sys-color-primary);
+    }
+    .mini-pill-btn:active { transform: scale(0.94); }
+    .mini-pill-btn.has-partial {
+      border-color: color-mix(in srgb, var(--amber-border) 55%, transparent);
+      background: var(--amber-container);
+      color: var(--amber-text);
+    }
 
     .jw-circle-btn {
       width: 34px;
@@ -1622,30 +1637,47 @@
       border-color: var(--amber);
     }
 
-    /* Snackbar */
+    /* Snackbar / Píldora flotante de aviso y bienvenida */
     .toast {
       position: fixed;
-      top: 76px;
+      top: max(68px, calc(env(safe-area-inset-top, 0px) + 56px));
       left: 50%;
-      transform: translateX(-50%) translateY(-12px) scale(0.95);
-      background: var(--md-sys-color-inverse-surface);
-      color: var(--md-sys-color-inverse-on-surface);
-      padding: 11px 20px;
-      border-radius: var(--shape-full);
+      transform: translateX(-50%) translateY(-14px) scale(0.95);
+      background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 94%, var(--md-sys-color-primary-container));
+      color: var(--md-sys-color-on-surface);
+      border: 1.5px solid var(--md-sys-color-primary);
+      padding: 13px 24px;
+      border-radius: 26px;
       font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      box-shadow: var(--elevation-3);
-      z-index: 160;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      box-shadow: 0 10px 28px rgba(43, 98, 163, 0.18), 0 3px 10px rgba(19, 29, 43, 0.08), var(--card-highlight);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 220;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.28s var(--spring-easing);
-      max-width: 90vw;
+      transition: opacity 0.22s ease, transform 0.3s var(--spring-easing);
+      max-width: min(86vw, 340px);
+      width: max-content;
       text-align: center;
+      white-space: pre-line;
+    }
+    html.dark .toast {
+      background: color-mix(in srgb, var(--md-sys-color-surface-container-low) 94%, #0B192C);
+      color: var(--md-sys-color-on-surface);
+      border: 1.5px solid var(--md-sys-color-primary);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
     }
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0) scale(1);
+    }
+    .form-control.input-error-pulse {
+      border-color: var(--md-sys-color-primary) !important;
+      box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent) !important;
     }
 
     .flex-row { display: flex; align-items: center; gap: 8px; }
@@ -1688,6 +1720,37 @@
       padding: 28px 14px;
       color: var(--md-sys-color-on-surface-variant);
       font-size: 13.5px;
+    }
+    .quick-ref-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--shape-full);
+      border: 1px solid color-mix(in srgb, var(--amethyst) 34%, transparent);
+      background: var(--amethyst-container);
+      color: var(--on-amethyst-container);
+      font-family: 'Roboto', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      max-width: 100%;
+      transition: transform 0.18s var(--spring-easing), background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .quick-ref-pill:active { transform: scale(0.95); }
+    .quick-ref-pill.open {
+      background: var(--amethyst);
+      color: #FFFFFF;
+      border-color: var(--amethyst);
+    }
+    html.dark .quick-ref-pill.open { color: #1C0D3D; }
+    .quick-ref-drawer {
+      background: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 16px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      animation: gentleFadeIn 0.2s var(--spring-easing);
     }
   </style>
 </head>
@@ -2484,6 +2547,12 @@ function drawBlueSilverBibleToCanvas(size) {
       let cachedScheduleKey = '';
       let selectedBackupFormat = 'json';
       let pendingRestorePayload = null;
+      let pinnedTodayIdx = null;
+      let quickNoteOpen = false;
+      let quickNoteDayKey = '';
+      let quickNoteBookId = null;
+      let quickNoteChapter = null;
+      let quickNoteVerse = '';
 
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -3155,7 +3224,9 @@ function drawBlueSilverBibleToCanvas(size) {
           // 4. Si estamos en Hoy, actualizar filas de capítulos y botón de completar día en su sitio
           if (state.activeTab === 'hoy') {
             const firstPendingIdx = getFirstPendingIndex(schedule);
-            const currentIdx = Math.max(0, Math.min(schedule.length - 1, firstPendingIdx + (state.selectedDayOffset || 0)));
+            const currentIdx = pinnedTodayIdx !== null
+              ? Math.max(0, Math.min(schedule.length - 1, pinnedTodayIdx))
+              : Math.max(0, Math.min(schedule.length - 1, firstPendingIdx + (state.selectedDayOffset || 0)));
             const day = schedule[currentIdx];
             if (!day) return false;
             const dayDone = isDayCompleted(day);
@@ -3203,7 +3274,8 @@ function drawBlueSilverBibleToCanvas(size) {
                       vBtn.dataset.ch = String(p.chapter);
                       actionsWrap.insertBefore(vBtn, actionsWrap.firstChild);
                     }
-                    vBtn.textContent = part ? `v. ${part}` : 'Hasta v...';
+                    vBtn.classList.toggle('has-partial', !!part);
+                    vBtn.textContent = part ? `Hasta v. ${part}` : '+ Versículo';
                   }
                 }
               });
@@ -3266,7 +3338,19 @@ function drawBlueSilverBibleToCanvas(size) {
         return true;
       }
 
+      function keepCurrentTodayPinned(schedule) {
+        if (state.activeTab === 'hoy' && pinnedTodayIdx !== null) {
+          const newFirstPending = getFirstPendingIndex(schedule);
+          state.selectedDayOffset = pinnedTodayIdx - newFirstPending;
+        }
+      }
+
       function toggleChapterComplete(bookId, chapter) {
+        const schedule = getSchedule();
+        if (state.activeTab === 'hoy' && pinnedTodayIdx === null) {
+          const fp = getFirstPendingIndex(schedule);
+          pinnedTodayIdx = Math.max(0, Math.min(schedule.length - 1, fp + (state.selectedDayOffset || 0)));
+        }
         const key = chapKey(bookId, chapter);
         const secObj = CANONICAL_SECTIONS.find(s => s.books.includes(Number(bookId)));
         const wasDone = !!state.completedChapters[key];
@@ -3277,6 +3361,7 @@ function drawBlueSilverBibleToCanvas(size) {
           delete state.partialVerses[key];
           recordActivityToday();
         }
+        keepCurrentTodayPinned(schedule);
         saveState();
         if (!syncCheckStateInPlace()) render();
         if (!wasDone && secObj) checkThematicCategoryCompletion(secObj.id);
@@ -3297,7 +3382,13 @@ function drawBlueSilverBibleToCanvas(size) {
           state.partialVerses[key] = v;
           showToast(`Guardado hasta ${b.name} ${chapter}:${v}`);
         }
+        const schedule = getSchedule();
+        if (state.activeTab === 'hoy' && pinnedTodayIdx === null) {
+          const fp = getFirstPendingIndex(schedule);
+          pinnedTodayIdx = Math.max(0, Math.min(schedule.length - 1, fp + (state.selectedDayOffset || 0)));
+        }
         recordActivityToday();
+        keepCurrentTodayPinned(schedule);
         saveState();
         closeModal();
         if (!syncCheckStateInPlace()) render();
@@ -3311,6 +3402,9 @@ function drawBlueSilverBibleToCanvas(size) {
         const schedule = getSchedule();
         const dayObj = schedule[dayIdx];
         if (!dayObj) return;
+        if (state.activeTab === 'hoy') {
+          pinnedTodayIdx = dayIdx;
+        }
         const allDone = isDayCompleted(dayObj);
         dayObj.passages.forEach(p => {
           const key = chapKey(p.bookId, p.chapter);
@@ -3325,6 +3419,7 @@ function drawBlueSilverBibleToCanvas(size) {
           recordActivityToday();
           showToast(`Día ${dayObj.dayNumber} completado`);
         }
+        keepCurrentTodayPinned(schedule);
         saveState();
         if (!syncCheckStateInPlace()) render();
         if (!allDone && dayObj.sectionId) {
@@ -3338,6 +3433,7 @@ function drawBlueSilverBibleToCanvas(size) {
         const d = new Date();
         d.setDate(d.getDate() - firstPending);
         state.startDate = d.toISOString().slice(0, 10);
+        pinnedTodayIdx = null;
         state.selectedDayOffset = 0;
         saveState();
         showToast('Ritmo sincronizado desde hoy');
@@ -4332,8 +4428,8 @@ function drawBlueSilverBibleToCanvas(size) {
 
             <div class="card">
               <div class="form-group">
-                <label class="form-label">1. ¿Cómo te llamas?</label>
-                <input type="text" data-action="set-name" value="${escapeHtml(state.name)}" placeholder="Ej. Raúl" class="form-control" />
+                <label class="form-label" for="onb-name-input">1. ¿Cómo te llamas? <span style="color:var(--md-sys-color-primary);">*</span></label>
+                <input type="text" id="onb-name-input" data-action="set-name" value="${escapeHtml(state.name)}" placeholder="Ej. Raúl" class="form-control" autocomplete="name" enterkeyhint="done" />
               </div>
 
               <div class="form-group">
@@ -4431,6 +4527,7 @@ function drawBlueSilverBibleToCanvas(size) {
         const firstPendingIdx = getFirstPendingIndex(schedule);
         const expectedIdx = getExpectedDayIndex(schedule);
         const currentIdx = Math.max(0, Math.min(schedule.length - 1, firstPendingIdx + (state.selectedDayOffset || 0)));
+        pinnedTodayIdx = currentIdx;
         const day = schedule[currentIdx];
         const dayDone = isDayCompleted(day);
 
@@ -4567,11 +4664,10 @@ function drawBlueSilverBibleToCanvas(size) {
                       </button>
                       <div class="flex-row" style="gap:6px; flex-shrink:0;">
                         ${state.profile === 'principiante' && !done ? `
-                          <button type="button" class="mini-pill-btn" data-action="open-verse-modal" data-book="${p.bookId}" data-ch="${p.chapter}">
-                            ${part ? `v. ${part}` : 'Hasta v...'}
+                          <button type="button" class="mini-pill-btn ${part ? 'has-partial' : ''}" data-action="open-verse-modal" data-book="${p.bookId}" data-ch="${p.chapter}" aria-label="Registrar versículo leído en ${escapeHtml(p.label)}">
+                            ${part ? `Hasta v. ${part}` : '+ Versículo'}
                           </button>
                         ` : ''}
-                        <a ${buildJwLinkAttrs(p.bookId, p.chapter, targetV)} class="jw-circle-btn" aria-label="Abrir ${escapeHtml(p.label)} en JW Library">↗</a>
                       </div>
                     </div>
                   `;
@@ -4584,36 +4680,85 @@ function drawBlueSilverBibleToCanvas(size) {
               </button>
             </div>
 
-            <!-- Nota rápida de Aprendizaje -->
-            <div class="card">
-              <div class="flex-between" style="margin-bottom:10px;">
-                <div class="flex-row" style="gap:6px; color:var(--amethyst); font-family:'Roboto',sans-serif; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
-                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 22 8.5 9 12 3 15.5 9 12 22"/></svg>
-                  <span>Aprendizaje (${escapeHtml(BOOK_MAP[firstUnfinished.bookId] ? BOOK_MAP[firstUnfinished.bookId].name : firstUnfinished.label)})</span>
+            <!-- Nota rápida de Aprendizaje con referencia desplegable -->
+            ${(() => {
+              const dayBooks = [];
+              const seenBIds = new Set();
+              day.passages.forEach(p => {
+                if (!seenBIds.has(p.bookId) && BOOK_MAP[p.bookId]) {
+                  seenBIds.add(p.bookId);
+                  dayBooks.push(BOOK_MAP[p.bookId]);
+                }
+              });
+              const curDayKey = `${state.mode}_${state.months}_${day.dayNumber}`;
+              const defaultPassage = day.passages[0] || firstUnfinished;
+              if (quickNoteDayKey !== curDayKey || !seenBIds.has(Number(quickNoteBookId))) {
+                quickNoteDayKey = curDayKey;
+                quickNoteBookId = defaultPassage.bookId;
+                quickNoteChapter = defaultPassage.chapter;
+                quickNoteVerse = '';
+                quickNoteOpen = false;
+              }
+              const selBook = BOOK_MAP[Number(quickNoteBookId)] || BOOK_MAP[defaultPassage.bookId];
+              const selCh = Math.max(1, Math.min(selBook ? selBook.ch : 150, Number(quickNoteChapter) || defaultPassage.chapter));
+              const selVerseClean = String(quickNoteVerse || '').trim();
+              const refBadgeText = `${selBook ? selBook.name : ''} ${selCh}${selVerseClean ? ':' + selVerseClean : ''}`;
+
+              return `
+                <div class="card">
+                  <div class="flex-between" style="margin-bottom:10px; gap:8px;">
+                    <div class="flex-row" style="gap:7px; min-width:0; flex-wrap:wrap;">
+                      <span style="display:inline-flex; align-items:center; gap:7px; color:var(--amethyst); font-family:'Roboto',sans-serif; font-size:15px; font-weight:700; letter-spacing:-0.005em;">
+                        <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 22 8.5 9 12 3 15.5 9 12 22"/></svg>
+                        <span>Aprendizaje</span>
+                      </span>
+                      <button type="button" id="quick-ref-toggle-btn" data-action="toggle-quick-ref"
+                        class="quick-ref-pill ${quickNoteOpen ? 'open' : ''}"
+                        aria-expanded="${quickNoteOpen ? 'true' : 'false'}"
+                        title="Elegir libro, capítulo o versículo">
+                        <span id="quick-ref-pill-label" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(refBadgeText)}</span>
+                        <span id="quick-ref-pill-arrow" style="font-size:10px; line-height:1;">${quickNoteOpen ? '▴' : '▾'}</span>
+                      </button>
+                    </div>
+                    <button type="button" data-action="switch-tab" data-value="aprendizaje"
+                      style="border:none; background:transparent; color:var(--md-sys-color-primary); font-family:'Roboto',sans-serif; font-size:12.5px; font-weight:700; cursor:pointer; flex-shrink:0;">
+                      Ver cuaderno →
+                    </button>
+                  </div>
+
+                  <div id="quick-ref-drawer" class="quick-ref-drawer" style="display:${quickNoteOpen ? 'block' : 'none'};">
+                    <div style="display:grid; grid-template-columns:${dayBooks.length > 1 ? '1.35fr 0.75fr 1fr' : '88px 1fr'}; gap:8px;">
+                      ${dayBooks.length > 1 ? `
+                        <div>
+                          <label for="quick-note-book" style="display:block; font-size:11px; font-weight:700; color:var(--md-sys-color-on-surface-variant); margin-bottom:4px;">Libro</label>
+                          <select id="quick-note-book" data-action="quick-note-book-change"
+                            class="form-control" style="padding:8px 10px; font-size:13px; border-radius:12px;">
+                            ${dayBooks.map(b => `<option value="${b.id}" ${b.id === selBook.id ? 'selected' : ''}>${escapeHtml(b.name)}</option>`).join('')}
+                          </select>
+                        </div>
+                      ` : ''}
+                      <div>
+                        <label for="quick-note-ch" style="display:block; font-size:11px; font-weight:700; color:var(--md-sys-color-on-surface-variant); margin-bottom:4px;">Capítulo</label>
+                        <input id="quick-note-ch" type="number" min="1" max="${selBook ? selBook.ch : 150}"
+                          value="${selCh}" data-action="validate-quick-ch"
+                          class="form-control tabular-nums" style="padding:8px 10px; font-size:13px; border-radius:12px;" />
+                      </div>
+                      <div>
+                        <label for="quick-note-verse" style="display:block; font-size:11px; font-weight:700; color:var(--md-sys-color-on-surface-variant); margin-bottom:4px;">Versículo(s)</label>
+                        <input id="quick-note-verse" type="text" value="${escapeHtml(quickNoteVerse)}" placeholder="Ej. 14 o 1-3"
+                          data-action="quick-note-verse-input"
+                          class="form-control" style="padding:8px 10px; font-size:13px; border-radius:12px;" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <textarea id="quick-note-input" rows="2" placeholder="Anota una idea clave o lección práctica de tu lectura..." class="form-control" style="margin-bottom:10px;"></textarea>
+                  <button type="button" data-action="save-quick-note" class="btn-amethyst-tonal">
+                    Guardar
+                  </button>
                 </div>
-                <button type="button" data-action="switch-tab" data-value="aprendizaje"
-                  style="border:none; background:transparent; color:var(--md-sys-color-primary); font-family:'Roboto',sans-serif; font-size:12.5px; font-weight:700; cursor:pointer;">
-                  Ver cuaderno →
-                </button>
-              </div>
-              <div style="display:grid; grid-template-columns:92px 1fr; gap:8px; margin-bottom:10px;">
-                <div>
-                  <label for="quick-note-ch" style="display:block; font-size:11px; font-weight:700; color:var(--md-sys-color-on-surface-variant); margin-bottom:4px;">Capítulo</label>
-                  <input id="quick-note-ch" type="number" min="1" max="${BOOK_MAP[firstUnfinished.bookId] ? BOOK_MAP[firstUnfinished.bookId].ch : 99}"
-                    value="${firstUnfinished.chapter}" data-action="validate-quick-ch" data-book="${firstUnfinished.bookId}"
-                    class="form-control tabular-nums" style="padding:9px 11px; font-size:13.5px; border-radius:13px;" />
-                </div>
-                <div>
-                  <label for="quick-note-verse" style="display:block; font-size:11px; font-weight:700; color:var(--md-sys-color-on-surface-variant); margin-bottom:4px;">Versículo(s) (opcional)</label>
-                  <input id="quick-note-verse" type="text" placeholder="Ej. 14 o 1-3"
-                    class="form-control" style="padding:9px 11px; font-size:13.5px; border-radius:13px;" />
-                </div>
-              </div>
-              <textarea id="quick-note-input" rows="2" placeholder="Anota una idea clave o lección práctica de tu lectura..." class="form-control" style="margin-bottom:10px;"></textarea>
-              <button type="button" data-action="save-quick-note" data-book="${firstUnfinished.bookId}" data-ch="${firstUnfinished.chapter}" class="btn-amethyst-tonal">
-                Guardar en Aprendizaje
-              </button>
-            </div>
+              `;
+            })()}
           </main>
         `;
       }
@@ -5114,7 +5259,7 @@ function drawBlueSilverBibleToCanvas(size) {
           {
             id: 'hoy',
             label: 'Hoy',
-            icon: `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>`
+            icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.0 2.3 C10.1 2.8 12.2 3.9 13.5 6.1 C14.8 4.1 17.2 4.5 20.2 5.2 L23.2 8.0 L18.4 20.6 L11.7 18.5 L11.4 19.1 L8.0 18.3 L7.7 17.5 L0.8 15.4 L2.3 12.0 Z"/><path d="M2.3 12.0 C5.4 12.5 7.7 13.8 9.3 16.3 C10.8 13.8 13.2 14.5 16.3 15.6 L20.2 5.2"/><path d="M13.5 6.1 L9.3 16.3"/></svg>`
           },
           {
             id: 'plan',
@@ -5207,11 +5352,24 @@ function drawBlueSilverBibleToCanvas(size) {
             closeSettingsSheet();
             break;
           case 'modal-backdrop':
-            if (e.target === target) closeModal();
+            if (e.target === target) {
+              const wasOnbTut = !!document.querySelector('[data-action="close-onboarding-tutorial"]');
+              closeModal();
+              if (wasOnbTut) {
+                const userName = String(state.name || '').trim();
+                showToast(userName ? `Bienvenido, ${userName}` : '¡Tu plan está listo!');
+              }
+            }
             break;
-          case 'close-modal':
+          case 'close-modal': {
+            const wasOnbTut = !!document.querySelector('[data-action="close-onboarding-tutorial"]');
             closeModal();
+            if (wasOnbTut) {
+              const userName = String(state.name || '').trim();
+              showToast(userName ? `Bienvenido, ${userName}` : '¡Tu plan está listo!');
+            }
             break;
+          }
           case 'onb-profile':
             changeProfile(val, true);
             break;
@@ -5249,7 +5407,28 @@ function drawBlueSilverBibleToCanvas(size) {
             closeModal();
             setThematicNextSection(target.dataset.sec, false);
             break;
-          case 'finish-onboarding':
+          case 'finish-onboarding': {
+            const cleanName = String(state.name || '').trim();
+            if (!cleanName) {
+              const nameInput = document.getElementById('onb-name-input');
+              if (nameInput) {
+                try {
+                  nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } catch (err) {}
+                nameInput.classList.add('input-error-pulse');
+                try {
+                  nameInput.focus({ preventScroll: true });
+                } catch (err) {
+                  try { nameInput.focus(); } catch (e2) {}
+                }
+                setTimeout(() => {
+                  if (nameInput) nameInput.classList.remove('input-error-pulse');
+                }, 1800);
+              }
+              showToast('Por favor escribe tu nombre\nde usuario');
+              break;
+            }
+            state.name = cleanName;
             state.onboarded = true;
             state.activeTab = 'hoy';
             state.showTimer = false;
@@ -5258,6 +5437,7 @@ function drawBlueSilverBibleToCanvas(size) {
             try { window.scrollTo(0, 0); } catch (err) {}
             openTutorialModal('onboarding');
             break;
+          }
           case 'toggle-checkin-date': {
             const isoDate = target.dataset.date;
             if (isoDate) {
@@ -5276,6 +5456,8 @@ function drawBlueSilverBibleToCanvas(size) {
             break;
           }
           case 'switch-tab':
+            pinnedTodayIdx = null;
+            if ((val || 'hoy') === 'hoy') state.selectedDayOffset = 0;
             state.activeTab = val || 'hoy';
             saveState();
             render();
@@ -5296,6 +5478,7 @@ function drawBlueSilverBibleToCanvas(size) {
             render();
             break;
           case 'day-nav':
+            pinnedTodayIdx = null;
             state.selectedDayOffset = (state.selectedDayOffset || 0) + Number(val);
             render();
             break;
@@ -5316,25 +5499,43 @@ function drawBlueSilverBibleToCanvas(size) {
           case 'complete-day':
             completeDay(Number(val));
             break;
+          case 'toggle-quick-ref': {
+            quickNoteOpen = !quickNoteOpen;
+            const drawer = document.getElementById('quick-ref-drawer');
+            const btn = document.getElementById('quick-ref-toggle-btn');
+            const arrow = document.getElementById('quick-ref-pill-arrow');
+            if (drawer) drawer.style.display = quickNoteOpen ? 'block' : 'none';
+            if (btn) {
+              btn.classList.toggle('open', quickNoteOpen);
+              btn.setAttribute('aria-expanded', quickNoteOpen ? 'true' : 'false');
+            }
+            if (arrow) arrow.textContent = quickNoteOpen ? '▴' : '▾';
+            break;
+          }
           case 'save-quick-note': {
             const ta = document.getElementById('quick-note-input');
+            const bookSel = document.getElementById('quick-note-book');
             const chEl = document.getElementById('quick-note-ch');
             const vEl = document.getElementById('quick-note-verse');
-            const bId = Number(target.dataset.book);
+            const bId = bookSel ? Number(bookSel.value) : Number(quickNoteBookId);
             const b = BOOK_MAP[bId];
             const maxCh = b ? b.ch : 150;
-            const rawCh = chEl ? parseInt(chEl.value, 10) : Number(target.dataset.ch);
+            const rawCh = chEl ? parseInt(chEl.value, 10) : Number(quickNoteChapter);
             if (!ta || !ta.value.trim()) {
               showToast('Escribe tu aprendizaje primero');
               break;
             }
             if (!rawCh || rawCh < 1 || rawCh > maxCh) {
-              const clampedCh = Math.max(1, Math.min(maxCh, rawCh || Number(target.dataset.ch) || 1));
+              const clampedCh = Math.max(1, Math.min(maxCh, rawCh || Number(quickNoteChapter) || 1));
               if (chEl) chEl.value = clampedCh;
+              quickNoteChapter = clampedCh;
               showToast(`${b ? b.name : 'Este libro'} solo tiene ${maxCh} capítulo(s). Se ajustó a ${clampedCh}.`);
               break;
             }
-            upsertNote(bId, rawCh, vEl ? vEl.value : '', ta.value, null);
+            const vVal = vEl ? vEl.value : quickNoteVerse;
+            quickNoteVerse = '';
+            quickNoteOpen = false;
+            upsertNote(bId, rawCh, vVal, ta.value, null);
             break;
           }
           case 'plan-subview':
@@ -5375,6 +5576,7 @@ function drawBlueSilverBibleToCanvas(size) {
             break;
           }
           case 'jump-day': {
+            pinnedTodayIdx = null;
             const schedule = getSchedule();
             const baseIdx = getFirstPendingIndex(schedule);
             state.selectedDayOffset = Number(val) - baseIdx;
@@ -5478,10 +5680,12 @@ ${String(note.text || '')}`;
             closeSettingsSheet();
             openTutorialModal('both');
             break;
-          case 'close-onboarding-tutorial':
+          case 'close-onboarding-tutorial': {
             closeModal();
-            showToast(state.name ? `Bienvenido, ${state.name}` : '¡Tu plan está listo!');
+            const userName = String(state.name || '').trim();
+            showToast(userName ? `Bienvenido, ${userName}` : '¡Tu plan está listo!');
             break;
+          }
           case 'select-backup-fmt':
             selectBackupFormat(val);
             break;
@@ -5596,14 +5800,42 @@ ${String(note.text || '')}`;
           if (action === 'sync-verse-num' && rng) rng.value = v;
           if (hint) hint.textContent = `de ${maxV} versículos (retomarás en v. ${Math.min(maxV, v + 1)})`;
         } else if (action === 'validate-quick-ch') {
-          const bId = Number(target.dataset.book);
+          const bookSel = document.getElementById('quick-note-book');
+          const bId = bookSel ? Number(bookSel.value) : Number(quickNoteBookId);
           const b = BOOK_MAP[bId];
           const maxCh = b ? b.ch : 150;
-          const valNum = parseInt(target.value, 10);
+          let valNum = parseInt(target.value, 10);
           if (!isNaN(valNum) && valNum > maxCh) {
             target.value = maxCh;
+            valNum = maxCh;
             showToast(`${b ? b.name : 'Este libro'} tiene máximo ${maxCh} capítulo(s)`);
           }
+          if (!isNaN(valNum) && valNum >= 1) {
+            quickNoteChapter = valNum;
+          }
+          const lbl = document.getElementById('quick-ref-pill-label');
+          if (lbl && b) {
+            const vClean = String(quickNoteVerse || '').trim();
+            lbl.textContent = `${b.name} ${quickNoteChapter || 1}${vClean ? ':' + vClean : ''}`;
+          }
+        } else if (action === 'quick-note-verse-input') {
+          quickNoteVerse = target.value;
+          const bookSel = document.getElementById('quick-note-book');
+          const bId = bookSel ? Number(bookSel.value) : Number(quickNoteBookId);
+          const b = BOOK_MAP[bId];
+          const lbl = document.getElementById('quick-ref-pill-label');
+          if (lbl && b) {
+            const vClean = String(quickNoteVerse || '').trim();
+            lbl.textContent = `${b.name} ${quickNoteChapter || 1}${vClean ? ':' + vClean : ''}`;
+          }
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && e.target && e.target.id === 'onb-name-input') {
+          e.preventDefault();
+          const btn = document.querySelector('[data-action="finish-onboarding"]');
+          if (btn) btn.click();
         }
       });
 
@@ -5631,6 +5863,28 @@ ${String(note.text || '')}`;
           render();
         } else if (action === 'set-thematic-start') {
           setThematicNextSection(target.value, false);
+        } else if (action === 'quick-note-book-change') {
+          const newBId = Number(target.value);
+          quickNoteBookId = newBId;
+          const b = BOOK_MAP[newBId];
+          const schedule = getSchedule();
+          const curIdx = pinnedTodayIdx !== null
+            ? Math.max(0, Math.min(schedule.length - 1, pinnedTodayIdx))
+            : Math.max(0, Math.min(schedule.length - 1, getFirstPendingIndex(schedule) + (state.selectedDayOffset || 0)));
+          const day = schedule[curIdx];
+          const matchingPassage = day ? day.passages.find(p => p.bookId === newBId) : null;
+          const nextCh = matchingPassage ? matchingPassage.chapter : 1;
+          quickNoteChapter = nextCh;
+          const chIn = document.getElementById('quick-note-ch');
+          if (b && chIn) {
+            chIn.max = b.ch;
+            chIn.value = nextCh;
+          }
+          const lbl = document.getElementById('quick-ref-pill-label');
+          if (lbl && b) {
+            const vClean = String(quickNoteVerse || '').trim();
+            lbl.textContent = `${b.name} ${nextCh}${vClean ? ':' + vClean : ''}`;
+          }
         } else if (action === 'note-book-change') {
           const b = BOOK_MAP[Number(target.value)];
           const chIn = document.getElementById('note-ch-in');
