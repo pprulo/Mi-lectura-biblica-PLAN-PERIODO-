@@ -4906,10 +4906,7 @@ function drawBlueSilverBibleToCanvas(size) {
 
             <!-- Últimos 7 días -->
             <div class="card">
-              <div class="flex-between" style="margin-bottom:12px;">
-                <div class="section-eyebrow">Últimos 7 días</div>
-                <span style="font-size:11px; color:var(--md-sys-color-on-surface-variant);">Toca un día para marcar o quitar check-in</span>
-              </div>
+              <div class="section-eyebrow" style="margin-bottom:12px;">Últimos 7 días</div>
               <div class="week-grid">
                 ${last7.map(item => `
                   <button type="button" data-action="toggle-checkin-date" data-date="${item.iso}"
