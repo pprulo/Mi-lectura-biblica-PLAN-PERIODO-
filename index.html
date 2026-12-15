@@ -92,9 +92,9 @@
       --shape-xl: 28px;
       --shape-full: 9999px;
 
-      /* Curvas físicas tipo resorte */
-      --spring-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --standard-easing: cubic-bezier(0.2, 0, 0, 1);
+      /* Curvas de transición suaves, fluidas y delicadas */
+      --spring-easing: cubic-bezier(0.22, 1, 0.36, 1);
+      --standard-easing: cubic-bezier(0.25, 0.1, 0.25, 1);
     }
 
     html.dark {
@@ -321,12 +321,17 @@
     }
 
     .view-animate {
-      animation: m3ExpressiveEnter 0.26s var(--standard-easing);
+      animation: m3ExpressiveEnter 0.32s var(--spring-easing);
     }
 
     @keyframes m3ExpressiveEnter {
-      from { opacity: 0; transform: translateY(10px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes gentleFadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .card {
@@ -882,11 +887,14 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 9px;
-      transition: background-color 0.18s ease, border-color 0.18s ease;
+      transition: background-color 0.28s var(--spring-easing), border-color 0.28s var(--spring-easing), transform 0.22s var(--spring-easing);
+    }
+    .chapter-row:active {
+      transform: scale(0.99);
     }
     .chapter-row.done {
       background: var(--md-sys-color-success-container);
-      border-color: transparent;
+      border-color: color-mix(in srgb, var(--md-sys-color-success) 22%, transparent);
     }
     .chapter-check-btn {
       display: flex;
@@ -913,7 +921,8 @@
       flex-shrink: 0;
       font-size: 13px;
       font-weight: 700;
-      transition: all 0.2s var(--spring-easing);
+      color: transparent;
+      transition: background-color 0.26s var(--spring-easing), border-color 0.26s var(--spring-easing), color 0.22s ease, transform 0.24s var(--spring-easing);
     }
     .chapter-row.done .check-circle {
       background: var(--md-sys-color-success);
@@ -929,6 +938,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: opacity 0.26s ease, color 0.26s ease;
     }
     .chapter-row.done .chapter-label {
       text-decoration: line-through;
@@ -993,6 +1003,11 @@
       justify-content: space-between;
       gap: 10px;
       box-shadow: var(--elevation-1);
+      transition: background-color 0.28s var(--spring-easing), border-color 0.28s var(--spring-easing), opacity 0.26s ease;
+    }
+    .session-item.done-row {
+      background: color-mix(in srgb, var(--md-sys-color-success-container) 45%, var(--md-sys-color-surface-container-lowest));
+      border-color: color-mix(in srgb, var(--md-sys-color-success) 25%, transparent);
     }
     .session-main-btn {
       flex: 1;
@@ -1003,6 +1018,20 @@
       text-align: left;
       padding: 0;
       cursor: pointer;
+    }
+    .session-title-text {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.26s ease;
+    }
+    .session-item.done-row .session-title-text {
+      text-decoration: line-through;
+      opacity: 0.65;
     }
     .session-check-box {
       width: 34px;
@@ -1015,9 +1044,13 @@
       justify-content: center;
       font-weight: 700;
       font-size: 14px;
+      color: transparent;
       cursor: pointer;
       flex-shrink: 0;
-      transition: all 0.2s var(--spring-easing);
+      transition: background-color 0.26s var(--spring-easing), border-color 0.26s var(--spring-easing), color 0.22s ease, transform 0.22s var(--spring-easing);
+    }
+    .session-check-box:active {
+      transform: scale(0.93);
     }
     .session-check-box.done {
       background: var(--md-sys-color-success);
@@ -1248,7 +1281,8 @@
       border-radius: 32px 32px 0 0;
       padding: 10px 20px calc(26px + env(safe-area-inset-bottom, 0px));
       box-shadow: var(--elevation-3);
-      animation: m3SheetSlideUp 0.32s var(--spring-easing);
+      transform-origin: bottom center;
+      animation: sheetSpringBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .sheet-drag-handle {
@@ -1269,10 +1303,23 @@
       }
     }
 
-    @keyframes m3SheetSlideUp {
-      0% { transform: translateY(48px) scale(0.98); opacity: 0; }
-      70% { transform: translateY(-4px) scale(1.005); opacity: 1; }
-      100% { transform: translateY(0) scale(1); opacity: 1; }
+    @keyframes sheetSpringBounce {
+      0% {
+        transform: translateY(64px) scale(0.985);
+        opacity: 0;
+      }
+      62% {
+        transform: translateY(-7px) scale(1.004);
+        opacity: 1;
+      }
+      82% {
+        transform: translateY(2px) scale(0.999);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
     }
 
     .modal-header {
@@ -1562,7 +1609,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.16s var(--spring-easing);
+      transition: background-color 0.26s var(--spring-easing), color 0.22s ease, border-color 0.26s ease, transform 0.2s var(--spring-easing);
     }
     .chapter-cell:active { transform: scale(0.91); }
     .chapter-cell.done {
@@ -1573,34 +1620,6 @@
       background: var(--amber-container);
       color: var(--amber-text);
       border-color: var(--amber);
-    }
-
-    /* Alerta centrada en píldora azul al validar nombre en configuración inicial */
-    .name-alert-pill {
-      position: fixed;
-      top: 22%;
-      left: 50%;
-      transform: translate(-50%, -10px) scale(0.94);
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
-      border: 2px solid var(--md-sys-color-primary);
-      padding: 13px 22px;
-      border-radius: var(--shape-full);
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 14.5px;
-      font-weight: 700;
-      line-height: 1.3;
-      text-align: center;
-      max-width: min(86vw, 340px);
-      box-shadow: var(--elevation-3), 0 10px 26px rgba(43, 98, 163, 0.22);
-      z-index: 170;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.28s var(--spring-easing);
-    }
-    .name-alert-pill.show {
-      opacity: 1;
-      transform: translate(-50%, 0) scale(1);
     }
 
     /* Snackbar */
@@ -1632,7 +1651,35 @@
     .flex-row { display: flex; align-items: center; gap: 8px; }
     .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .flex-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .scroll-pills { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; }
+    .scroll-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 2px 6px;
+      margin-bottom: 12px;
+    }
+    .sticky-category-bar {
+      position: sticky;
+      top: 66px;
+      z-index: 20;
+      background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 94%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid color-mix(in srgb, var(--md-sys-color-primary) 28%, var(--md-sys-color-outline-variant));
+      border-radius: 20px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--elevation-2);
+    }
+    .results-fade {
+      /* Sin re-animación de opacidad para evitar parpadeos al marcar/desmarcar */
+    }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stack-10 { display: flex; flex-direction: column; gap: 10px; }
@@ -1650,7 +1697,8 @@
 
   <!-- Bottom Sheet persistente de Ajustes (se abre parcial con rebote y actualiza sin rebotar) -->
   <div class="modal-backdrop" id="modal-settings" data-action="close-settings-backdrop">
-    <div class="modal-sheet" id="settings-sheet" style="padding-top: 20px;">
+    <div class="modal-sheet" id="settings-sheet">
+      <div class="sheet-drag-handle"></div>
       <div class="modal-header">
         <div>
           <h3 class="modal-title">Ajustes</h3>
@@ -1666,9 +1714,6 @@
 
   <!-- Contenedor para modales secundarios (Versículo, Libro, Nota, Confirmar reinicio) -->
   <div id="modal-root"></div>
-
-  <!-- Alerta centrada en píldora azul -->
-  <div class="name-alert-pill" id="name-alert-pill" role="alert" aria-live="assertive">Por favor escribe tu nombre de usuario</div>
 
   <!-- Toast flotante -->
   <div class="toast" id="toast"></div>
@@ -2196,7 +2241,29 @@ function drawBlueSilverBibleToCanvas(size) {
         return map[months] || Math.round(months * 30.42);
       }
 
-      function generateSchedule(mode, months) {
+      const DEFAULT_THEMATIC_ORDER = CANONICAL_SECTIONS.map(s => s.id);
+
+      function getNormalizedThematicOrder(order) {
+        const validIds = new Set(DEFAULT_THEMATIC_ORDER);
+        const result = [];
+        if (Array.isArray(order)) {
+          order.forEach(id => {
+            if (validIds.has(id) && !result.includes(id)) result.push(id);
+          });
+        }
+        DEFAULT_THEMATIC_ORDER.forEach(id => {
+          if (!result.includes(id)) result.push(id);
+        });
+        return result;
+      }
+
+      function getOrderedSectionsForMode(mode, thematicOrder) {
+        if (mode !== 'tematico') return CANONICAL_SECTIONS.slice();
+        const order = getNormalizedThematicOrder(thematicOrder);
+        return order.map(id => CANONICAL_SECTIONS.find(s => s.id === id)).filter(Boolean);
+      }
+
+      function generateSchedule(mode, months, thematicOrder) {
         const totalDays = getDaysForMonths(months);
 
         if (mode === 'cronologico') {
@@ -2256,7 +2323,8 @@ function drawBlueSilverBibleToCanvas(size) {
           return schedule;
         }
 
-        const sectionChapters = CANONICAL_SECTIONS.map(sec => {
+        const orderedSections = getOrderedSectionsForMode(mode, thematicOrder);
+        const sectionChapters = orderedSections.map(sec => {
           const list = [];
           sec.books.forEach(bId => {
             const b = BOOK_MAP[bId];
@@ -2351,7 +2419,7 @@ function drawBlueSilverBibleToCanvas(size) {
         mode: 'canonico',
         startDate: new Date().toISOString().slice(0, 10),
         theme: 'system',
-        showTimer: true,
+        showTimer: false,
         activeTab: 'hoy',
         selectedDayOffset: 0,
         completedChapters: {},
@@ -2363,6 +2431,8 @@ function drawBlueSilverBibleToCanvas(size) {
         planSearch: '',
         booksSearch: '',
         thematicSelection: 'all',
+        thematicOrder: DEFAULT_THEMATIC_ORDER.slice(),
+        celebratedThematicSections: [],
         notesSearch: '',
         notesSort: 'biblico',
         notesBookFilter: 'all'
@@ -2398,9 +2468,11 @@ function drawBlueSilverBibleToCanvas(size) {
           if (!Array.isArray(merged.activityDates)) merged.activityDates = [];
           if (!Array.isArray(merged.learningNotes)) merged.learningNotes = [];
           if (!['system', 'light', 'dark'].includes(merged.theme)) merged.theme = 'system';
-          if (typeof parsed.showTimer !== 'boolean') merged.showTimer = (merged.profile === 'principiante');
+          if (typeof parsed.showTimer !== 'boolean') merged.showTimer = false;
           if (!['todas', 'pendientes', 'completadas'].includes(merged.planFilter)) merged.planFilter = 'todas';
           if (!['hoy', 'plan', 'progreso', 'aprendizaje'].includes(merged.activeTab)) merged.activeTab = 'hoy';
+          merged.thematicOrder = getNormalizedThematicOrder(merged.thematicOrder);
+          if (!Array.isArray(merged.celebratedThematicSections)) merged.celebratedThematicSections = [];
           return merged;
         } catch (e) {
           return Object.assign({}, DEFAULT_STATE);
@@ -2418,9 +2490,10 @@ function drawBlueSilverBibleToCanvas(size) {
       }
 
       function getSchedule() {
-        const key = `${state.mode}_${state.months}`;
+        const orderKey = state.mode === 'tematico' ? getNormalizedThematicOrder(state.thematicOrder).join(',') : 'fixed';
+        const key = `${state.mode}_${state.months}_${orderKey}`;
         if (cachedScheduleKey !== key || !cachedSchedule) {
-          cachedSchedule = generateSchedule(state.mode, state.months);
+          cachedSchedule = generateSchedule(state.mode, state.months, state.thematicOrder);
           cachedScheduleKey = key;
         }
         return cachedSchedule;
@@ -2591,6 +2664,232 @@ function drawBlueSilverBibleToCanvas(size) {
         }
       }
 
+      function getThematicSectionStatus(sectionId, schedule) {
+        const days = schedule.filter(d => d.sectionId === sectionId);
+        const totalDays = days.length;
+        const doneDays = days.filter(d => isDayCompleted(d)).length;
+        const secMeta = CANONICAL_SECTIONS.find(s => s.id === sectionId);
+        let totalCh = 0;
+        let doneCh = 0;
+        if (secMeta) {
+          secMeta.books.forEach(bId => {
+            const b = BOOK_MAP[bId];
+            if (!b) return;
+            totalCh += b.ch;
+            for (let c = 1; c <= b.ch; c++) {
+              if (state.completedChapters[chapKey(bId, c)]) doneCh++;
+            }
+          });
+        }
+        return {
+          sectionId,
+          title: secMeta ? secMeta.title : sectionId,
+          color: secMeta ? secMeta.color : '#2B62A3',
+          totalDays,
+          doneDays,
+          totalCh,
+          doneCh,
+          completed: totalDays > 0 && doneDays === totalDays
+        };
+      }
+
+      function setThematicNextSection(sectionId, resetStartFromHere) {
+        const currentOrder = getNormalizedThematicOrder(state.thematicOrder);
+        if (!currentOrder.includes(sectionId)) return;
+        const schedule = getSchedule();
+        const completedIds = currentOrder.filter(id => id !== sectionId && getThematicSectionStatus(id, schedule).completed);
+        const pendingOtherIds = currentOrder.filter(id => id !== sectionId && !completedIds.includes(id));
+        state.thematicOrder = [...completedIds, sectionId, ...pendingOtherIds];
+        cachedSchedule = null;
+        cachedScheduleKey = '';
+        state.selectedDayOffset = 0;
+
+        if (resetStartFromHere) {
+          const updatedSchedule = getSchedule();
+          const firstPending = getFirstPendingIndex(updatedSchedule);
+          const d = new Date();
+          d.setDate(d.getDate() - firstPending);
+          state.startDate = d.toISOString().slice(0, 10);
+        }
+
+        saveState();
+        const sec = CANONICAL_SECTIONS.find(s => s.id === sectionId);
+        showToast(sec ? `Tema activo: ${sec.title}` : 'Orden temático actualizado');
+        render();
+        if (isSettingsOpen()) renderSettingsBody();
+      }
+
+      function moveThematicOrder(sectionId, delta) {
+        const order = getNormalizedThematicOrder(state.thematicOrder);
+        const idx = order.indexOf(sectionId);
+        if (idx === -1) return;
+        const targetIdx = idx + delta;
+        if (targetIdx < 0 || targetIdx >= order.length) return;
+        const tmp = order[idx];
+        order[idx] = order[targetIdx];
+        order[targetIdx] = tmp;
+        state.thematicOrder = order;
+        cachedSchedule = null;
+        cachedScheduleKey = '';
+        state.selectedDayOffset = 0;
+        saveState();
+        if (document.getElementById('thematic-picker-rows')) {
+          openThematicPickerModal();
+        } else {
+          render();
+        }
+        if (isSettingsOpen()) renderSettingsBody();
+      }
+
+      function checkThematicCategoryCompletion(prevSectionId) {
+        if (state.mode !== 'tematico' || !prevSectionId) return;
+        const schedule = getSchedule();
+        const st = getThematicSectionStatus(prevSectionId, schedule);
+        if (!st.completed) return;
+        if (!Array.isArray(state.celebratedThematicSections)) state.celebratedThematicSections = [];
+        if (state.celebratedThematicSections.includes(prevSectionId)) return;
+        state.celebratedThematicSections.push(prevSectionId);
+        saveState();
+        openThematicNextModal(prevSectionId);
+      }
+
+      function openThematicPickerModal() {
+        const schedule = getSchedule();
+        const order = getNormalizedThematicOrder(state.thematicOrder);
+        const firstPendingIdx = getFirstPendingIndex(schedule);
+        const activeSecId = schedule[firstPendingIdx] ? schedule[firstPendingIdx].sectionId : order[0];
+
+        const rowsHtml = order.map((secId, idx) => {
+          const st = getThematicSectionStatus(secId, schedule);
+          const isCurrent = secId === activeSecId && !st.completed;
+          return `
+            <div style="background:${isCurrent ? 'color-mix(in srgb, var(--md-sys-color-primary-container) 52%, var(--md-sys-color-surface-container-lowest))' : 'var(--md-sys-color-surface-container-low)'}; border:1.5px solid ${isCurrent ? 'var(--md-sys-color-primary)' : 'var(--md-sys-color-outline-variant)'}; border-radius:18px; padding:11px 12px; margin-bottom:9px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div style="min-width:0; flex:1;">
+                <div style="display:flex; align-items:center; gap:6px; margin-bottom:3px;">
+                  <span style="display:inline-block; width:10px; height:10px; border-radius:999px; background:${st.color}; flex-shrink:0;"></span>
+                  <span style="font-weight:700; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${idx + 1}. ${escapeHtml(st.title)}</span>
+                </div>
+                <div class="tabular-nums" style="font-size:11.5px; color:var(--md-sys-color-on-surface-variant);">
+                  ${st.doneCh}/${st.totalCh} cap. · ${st.doneDays}/${st.totalDays} días ${st.completed ? '· ✓ Completado' : (isCurrent ? '· En curso' : '')}
+                </div>
+              </div>
+              <div class="flex-row" style="gap:5px; flex-shrink:0;">
+                <button type="button" data-action="move-thematic-order" data-sec="${secId}" data-delta="-1" ${idx === 0 ? 'disabled' : ''} class="icon-btn" style="width:32px; height:32px;" title="Subir orden" aria-label="Subir orden">↑</button>
+                <button type="button" data-action="move-thematic-order" data-sec="${secId}" data-delta="1" ${idx === order.length - 1 ? 'disabled' : ''} class="icon-btn" style="width:32px; height:32px;" title="Bajar orden" aria-label="Bajar orden">↓</button>
+                ${!st.completed && !isCurrent ? `
+                  <button type="button" data-action="choose-thematic-active" data-sec="${secId}" class="mini-pill-btn" style="background:var(--md-sys-color-primary); color:var(--md-sys-color-on-primary); border-color:var(--md-sys-color-primary);">
+                    Leer ahora
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const existingRowsEl = document.getElementById('thematic-picker-rows');
+        if (existingRowsEl) {
+          existingRowsEl.innerHTML = rowsHtml;
+          return;
+        }
+
+        const root = document.getElementById('modal-root');
+        if (!root) return;
+        root.innerHTML = `
+          <div class="modal-backdrop priority-modal open" data-action="modal-backdrop">
+            <div class="modal-sheet">
+              <div class="sheet-drag-handle"></div>
+              <div class="modal-header">
+                <div>
+                  <h3 class="modal-title">Orden de categorías temáticas</h3>
+                  <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant);">Elige qué tema leer hoy o reordena los restantes sin perder avance</div>
+                </div>
+                <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div id="thematic-picker-rows" style="max-height:56vh; overflow-y:auto; padding-right:2px;" class="no-scrollbar">
+                ${rowsHtml}
+              </div>
+              <button type="button" data-action="close-modal" class="btn-secondary" style="width:100%; margin-top:12px;">Listo</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function openThematicNextModal(completedSecId) {
+        const schedule = getSchedule();
+        const order = getNormalizedThematicOrder(state.thematicOrder);
+        const completedSec = CANONICAL_SECTIONS.find(s => s.id === completedSecId);
+        const remainingIds = order.filter(id => !getThematicSectionStatus(id, schedule).completed);
+
+        const root = document.getElementById('modal-root');
+        if (!root) return;
+
+        if (!remainingIds.length) {
+          root.innerHTML = `
+            <div class="modal-backdrop priority-modal open" data-action="modal-backdrop">
+              <div class="modal-sheet">
+                <div class="sheet-drag-handle"></div>
+                <div class="modal-header">
+                  <h3 class="modal-title">¡Completaste las 11 categorías!</h3>
+                  <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                </div>
+                <p style="font-size:14px; color:var(--md-sys-color-on-surface-variant); margin:0 0 18px; line-height:1.5;">
+                  Has terminado todas las categorías temáticas de la Biblia. ¡Felicidades por tu constancia!
+                </p>
+                <button type="button" data-action="close-modal" class="btn-primary">Continuar</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const choicesHtml = remainingIds.map(secId => {
+          const st = getThematicSectionStatus(secId, schedule);
+          return `
+            <button type="button" data-action="choose-thematic-next" data-sec="${secId}" class="choice-card" style="margin-bottom:9px;">
+              <div class="choice-card-head" style="margin-bottom:3px;">
+                <div class="flex-row" style="gap:8px; min-width:0;">
+                  <span style="display:inline-block; width:11px; height:11px; border-radius:999px; background:${st.color}; flex-shrink:0;"></span>
+                  <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(st.title)}</span>
+                </div>
+                <span class="badge-pill badge-primary tabular-nums">${st.totalCh - st.doneCh} cap.</span>
+              </div>
+              <div class="choice-card-desc tabular-nums">
+                Avance actual: ${st.doneCh}/${st.totalCh} capítulos · ${st.totalDays} días en tu plan de ${state.months} meses
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        root.innerHTML = `
+          <div class="modal-backdrop priority-modal open" data-action="modal-backdrop">
+            <div class="modal-sheet">
+              <div class="sheet-drag-handle"></div>
+              <div class="modal-header">
+                <div>
+                  <h3 class="modal-title">¡Categoría completada!</h3>
+                  <div style="font-size:12.5px; color:var(--md-sys-color-primary); font-weight:700;">
+                    Terminaste «${escapeHtml(completedSec ? completedSec.title : '')}» · Te quedan ${remainingIds.length} categoría(s)
+                  </div>
+                </div>
+                <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <p style="font-size:13px; color:var(--md-sys-color-on-surface-variant); margin:0 0 12px;">
+                Elige cuál categoría deseas continuar leyendo ahora:
+              </p>
+              <div style="max-height:50vh; overflow-y:auto;" class="no-scrollbar">
+                ${choicesHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       /* =========================================================================
          7B. ESTIMADOR DE PALABRAS POR CAPÍTULO / VERSÍCULO Y RITMO REAL (PPM)
          - Principiante: 146 ppm fijos
@@ -2674,16 +2973,6 @@ function drawBlueSilverBibleToCanvas(size) {
           totalWords += estimatePassageWords(p);
         });
         return totalWords;
-      }
-
-      let nameAlertTimer = null;
-      function showNameAlert(msg) {
-        const el = document.getElementById('name-alert-pill');
-        if (!el) return;
-        el.textContent = msg || 'Por favor escribe tu nombre de usuario';
-        el.classList.add('show');
-        clearTimeout(nameAlertTimer);
-        nameAlertTimer = setTimeout(() => el.classList.remove('show'), 2500);
       }
 
       let toastTimer = null;
@@ -2796,9 +3085,192 @@ function drawBlueSilverBibleToCanvas(size) {
       /* =========================================================================
          9. ACCIONES DE DATOS (CAPÍTULOS, VERSÍCULOS, NOTAS, RITMO)
          ========================================================================= */
+      function syncCheckStateInPlace() {
+        try {
+          // 1. Actualizar chips superiores sin destruir cabecera ni barra inferior
+          const stats = getGlobalStats();
+          const streak = calculateStreak();
+          const streakEl = document.getElementById('header-streak-val');
+          const pctEl = document.getElementById('header-pct-chip');
+          if (streakEl) streakEl.textContent = `${streak}d`;
+          if (pctEl) pctEl.textContent = `${stats.pct}%`;
+
+          const schedule = getSchedule();
+
+          // 2. Si estamos en Plan -> Programa, actualizar filas en su sitio sin parpadeo
+          if (state.activeTab === 'plan' && state.planSubView !== 'libros') {
+            const catBannerInfo = getSelectedCategoryHeaderInfo(schedule);
+            const subEl = document.getElementById('sticky-cat-subtitle');
+            if (subEl && catBannerInfo) subEl.textContent = catBannerInfo.subtitle;
+
+            // Si hay filtro activo de pendientes/completadas, re-renderizar solo #plan-results sin animar toda la página
+            if (state.planFilter !== 'todas') {
+              const resWrap = document.getElementById('plan-results');
+              if (resWrap) {
+                resWrap.innerHTML = buildPlanResultsHTML();
+                return true;
+              }
+            }
+
+            const rows = document.querySelectorAll('.session-item[data-session-idx]');
+            if (rows.length) {
+              rows.forEach(row => {
+                const idx = Number(row.dataset.sessionIdx);
+                const d = schedule[idx];
+                if (!d) return;
+                const done = isDayCompleted(d);
+                row.classList.toggle('done-row', done);
+                const box = row.querySelector('.session-check-box');
+                if (box) {
+                  box.classList.toggle('done', done);
+                  box.textContent = done ? '✓' : '';
+                }
+              });
+              return true;
+            }
+          }
+
+          // 3. Si estamos en Plan -> 66 Libros, actualizar tarjetas de libros en su sitio
+          if (state.activeTab === 'plan' && state.planSubView === 'libros') {
+            const cards = document.querySelectorAll('.book-card[data-book]');
+            if (cards.length) {
+              cards.forEach(card => {
+                const bId = Number(card.dataset.book);
+                const b = BOOK_MAP[bId];
+                if (!b) return;
+                let done = 0;
+                for (let c = 1; c <= b.ch; c++) {
+                  if (state.completedChapters[chapKey(b.id, c)]) done++;
+                }
+                const pct = Math.round((done / b.ch) * 100);
+                const numEl = card.querySelector('.tabular-nums');
+                const fillEl = card.querySelector('.progress-fill');
+                if (numEl) numEl.textContent = `${done}/${b.ch} · ${pct}%`;
+                if (fillEl) fillEl.style.width = `${pct}%`;
+              });
+              return true;
+            }
+          }
+
+          // 4. Si estamos en Hoy, actualizar filas de capítulos y botón de completar día en su sitio
+          if (state.activeTab === 'hoy') {
+            const firstPendingIdx = getFirstPendingIndex(schedule);
+            const currentIdx = Math.max(0, Math.min(schedule.length - 1, firstPendingIdx + (state.selectedDayOffset || 0)));
+            const day = schedule[currentIdx];
+            if (!day) return false;
+            const dayDone = isDayCompleted(day);
+
+            const chRows = document.querySelectorAll('.chapter-row');
+            if (chRows.length === day.passages.length) {
+              day.passages.forEach((p, idx) => {
+                const row = chRows[idx];
+                const k = chapKey(p.bookId, p.chapter);
+                const done = !!state.completedChapters[k];
+                const part = state.partialVerses[k];
+                row.classList.toggle('done', done);
+                const circle = row.querySelector('.check-circle');
+                if (circle) circle.textContent = done ? '✓' : '';
+
+                // Actualizar estado parcial / botón "Hasta v..."
+                const labelWrap = row.querySelector('.chapter-label')?.parentElement;
+                if (labelWrap) {
+                  let partDiv = labelWrap.querySelector('.partial-status-txt');
+                  if (part && !done) {
+                    if (!partDiv) {
+                      partDiv = document.createElement('div');
+                      partDiv.className = 'partial-status-txt';
+                      partDiv.style.cssText = 'font-size:11.5px; font-weight:700; color:var(--amber-text);';
+                      labelWrap.appendChild(partDiv);
+                    }
+                    partDiv.textContent = `En progreso · hasta v. ${part}`;
+                  } else if (partDiv) {
+                    partDiv.remove();
+                  }
+                }
+
+                const actionsWrap = row.querySelector('.flex-row');
+                if (actionsWrap && state.profile === 'principiante') {
+                  let vBtn = actionsWrap.querySelector('[data-action="open-verse-modal"]');
+                  if (done && vBtn) {
+                    vBtn.remove();
+                  } else if (!done) {
+                    if (!vBtn) {
+                      vBtn = document.createElement('button');
+                      vBtn.type = 'button';
+                      vBtn.className = 'mini-pill-btn';
+                      vBtn.dataset.action = 'open-verse-modal';
+                      vBtn.dataset.book = String(p.bookId);
+                      vBtn.dataset.ch = String(p.chapter);
+                      actionsWrap.insertBefore(vBtn, actionsWrap.firstChild);
+                    }
+                    vBtn.textContent = part ? `v. ${part}` : 'Hasta v...';
+                  }
+                }
+              });
+
+              const compBtn = document.querySelector('[data-action="complete-day"]');
+              if (compBtn) {
+                compBtn.className = dayDone ? 'btn-secondary' : 'btn-dark-solid';
+                compBtn.textContent = dayDone ? 'Desmarcar lectura de hoy' : 'Completar lectura de hoy';
+              }
+
+              // Actualizar enlace principal "Leer" al primer pasaje pendiente
+              const firstUnfinished = day.passages.find(p => !state.completedChapters[chapKey(p.bookId, p.chapter)]) || day.passages[0];
+              const partialV = state.partialVerses[chapKey(firstUnfinished.bookId, firstUnfinished.chapter)];
+              const resumeVerse = partialV
+                ? Math.min(BOOK_MAP[firstUnfinished.bookId].v[firstUnfinished.chapter - 1], partialV + 1)
+                : firstUnfinished.vStart;
+              const mainReadLink = document.querySelector('.card-hero > a.btn-primary');
+              if (mainReadLink) {
+                mainReadLink.setAttribute('href', getJwHref(firstUnfinished.bookId, firstUnfinished.chapter, resumeVerse));
+              }
+
+              // Actualizar indicador de categorías completadas en modo temático
+              if (state.mode === 'tematico') {
+                const thematicOrder = getNormalizedThematicOrder(state.thematicOrder);
+                const completedCatCount = thematicOrder.filter(id => getThematicSectionStatus(id, schedule).completed).length;
+                const catBtn = document.querySelector('main [data-action="open-thematic-picker"].pill-chip');
+                if (catBtn) catBtn.textContent = `Categorías (${completedCatCount}/11) ▾`;
+              }
+
+              return true;
+            }
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      function updateBookModalInPlace(bookId) {
+        const b = BOOK_MAP[bookId];
+        if (!b) return false;
+        const subEl = document.getElementById('book-modal-subtitle');
+        const cells = document.querySelectorAll('.chapter-cell[data-book="' + bookId + '"]');
+        if (!subEl || !cells.length) return false;
+
+        let done = 0;
+        for (let c = 1; c <= b.ch; c++) {
+          if (state.completedChapters[chapKey(b.id, c)]) done++;
+        }
+        const pct = Math.round((done / b.ch) * 100);
+        subEl.textContent = `${done}/${b.ch} capítulos (${pct}%)`;
+
+        cells.forEach(cell => {
+          const c = Number(cell.dataset.ch);
+          const k = chapKey(b.id, c);
+          const isDone = !!state.completedChapters[k];
+          const partial = state.partialVerses[k];
+          cell.classList.toggle('done', isDone);
+          cell.classList.toggle('partial', !isDone && !!partial);
+          cell.innerHTML = `<span>${c}</span>${partial && !isDone ? `<span style="font-size:9px;line-height:1;">v.${partial}</span>` : ''}`;
+        });
+        return true;
+      }
+
       function toggleChapterComplete(bookId, chapter) {
         const key = chapKey(bookId, chapter);
-        if (state.completedChapters[key]) {
+        const secObj = CANONICAL_SECTIONS.find(s => s.books.includes(Number(bookId)));
+        const wasDone = !!state.completedChapters[key];
+        if (wasDone) {
           delete state.completedChapters[key];
         } else {
           state.completedChapters[key] = true;
@@ -2806,7 +3278,8 @@ function drawBlueSilverBibleToCanvas(size) {
           recordActivityToday();
         }
         saveState();
-        render();
+        if (!syncCheckStateInPlace()) render();
+        if (!wasDone && secObj) checkThematicCategoryCompletion(secObj.id);
       }
 
       function savePartialVerse(bookId, chapter, verseNum) {
@@ -2827,7 +3300,11 @@ function drawBlueSilverBibleToCanvas(size) {
         recordActivityToday();
         saveState();
         closeModal();
-        render();
+        if (!syncCheckStateInPlace()) render();
+        if (v >= maxV) {
+          const secObj = CANONICAL_SECTIONS.find(s => s.books.includes(Number(bookId)));
+          if (secObj) checkThematicCategoryCompletion(secObj.id);
+        }
       }
 
       function completeDay(dayIdx) {
@@ -2849,7 +3326,10 @@ function drawBlueSilverBibleToCanvas(size) {
           showToast(`Día ${dayObj.dayNumber} completado`);
         }
         saveState();
-        render();
+        if (!syncCheckStateInPlace()) render();
+        if (!allDone && dayObj.sectionId) {
+          checkThematicCategoryCompletion(dayObj.sectionId);
+        }
       }
 
       function readjustPaceFromToday() {
@@ -2918,11 +3398,21 @@ function drawBlueSilverBibleToCanvas(size) {
         return !!(el && el.classList.contains('open'));
       }
 
+      function triggerSheetBounce(sheetEl) {
+        if (!sheetEl) return;
+        sheetEl.style.animation = 'none';
+        void sheetEl.offsetWidth;
+        sheetEl.style.animation = '';
+      }
+
       function openSettingsSheet() {
         renderSettingsBody();
         const modal = document.getElementById('modal-settings');
         const sheet = document.getElementById('settings-sheet');
-        if (sheet) sheet.scrollTop = 0;
+        if (sheet) {
+          sheet.scrollTop = 0;
+          triggerSheetBounce(sheet);
+        }
         if (modal) modal.classList.add('open');
       }
 
@@ -2957,7 +3447,7 @@ function drawBlueSilverBibleToCanvas(size) {
                 <span style="width:30px;height:30px;flex-shrink:0;">${SEEDLING_SVG}</span>
                 <div style="min-width:0;">
                   <div style="font-family:'Roboto',sans-serif;font-weight:700;font-size:13.5px;">Lector principiante (1 Pedro 2:2)</div>
-                  <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">12 a 48 meses · Ritmo de 146 ppm · Avance por versículos y capítulos</div>
+                  <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">Para empezar o retomar el hábito con calma; marca por versículos o capítulos completos.</div>
                 </div>
               </div>
             </button>
@@ -2968,7 +3458,7 @@ function drawBlueSilverBibleToCanvas(size) {
                 <span style="width:30px;height:30px;flex-shrink:0;">${TREE_SVG}</span>
                 <div style="min-width:0;">
                   <div style="font-family:'Roboto',sans-serif;font-weight:700;font-size:13.5px;">Lector con experiencia (Hebreos 6:1)</div>
-                  <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">3 a 12 meses · Ritmo fijo de 185 ppm (170–200 ppm) · Capítulos completos</div>
+                  <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">Para lectores con hábito constante que prefieren marcar capítulos completos.</div>
                 </div>
               </div>
             </button>
@@ -3000,6 +3490,13 @@ function drawBlueSilverBibleToCanvas(size) {
                 </button>
               `).join('')}
             </div>
+            ${state.mode === 'tematico' ? `
+              <div style="margin-top:10px;">
+                <button type="button" data-action="open-thematic-picker" class="btn-tonal-primary" style="width:100%;">
+                  Elegir o reordenar categorías temáticas
+                </button>
+              </div>
+            ` : ''}
           </div>
 
           <div class="form-group">
@@ -3192,7 +3689,7 @@ function drawBlueSilverBibleToCanvas(size) {
                   <span class="jw-book-tile" style="background:${getJwBookColorVar(b.id)};">${escapeHtml(b.abbr)}</span>
                   <div>
                     <h3 class="modal-title">${escapeHtml(b.name)}</h3>
-                    <div class="tabular-nums" style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">${done}/${b.ch} capítulos (${pct}%)</div>
+                    <div id="book-modal-subtitle" class="tabular-nums" style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">${done}/${b.ch} capítulos (${pct}%)</div>
                   </div>
                 </div>
                 <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
@@ -3795,11 +4292,11 @@ function drawBlueSilverBibleToCanvas(size) {
                 <div class="app-subtitle">${escapeHtml(subtitleText)}</div>
               </div>
               <div class="header-right">
-                <button type="button" class="header-chip streak tabular-nums" data-action="switch-tab" data-value="progreso" aria-label="Ver racha en Progreso">
+                <button type="button" id="header-streak-chip" class="header-chip streak tabular-nums" data-action="switch-tab" data-value="progreso" aria-label="Ver racha en Progreso">
                   ${FLAME_SVG}
-                  <span>${streak}d</span>
+                  <span id="header-streak-val">${streak}d</span>
                 </button>
-                <button type="button" class="header-chip pct tabular-nums" data-action="switch-tab" data-value="progreso" aria-label="Ver porcentaje en Progreso">
+                <button type="button" id="header-pct-chip" class="header-chip pct tabular-nums" data-action="switch-tab" data-value="progreso" aria-label="Ver porcentaje en Progreso">
                   ${stats.pct}%
                 </button>
                 <button type="button" class="icon-btn" title="Ajustes" aria-label="Ajustes" data-action="open-settings">
@@ -3852,7 +4349,7 @@ function drawBlueSilverBibleToCanvas(size) {
                     <span class="badge-pill badge-success">12 a 48 meses</span>
                   </div>
                   <div class="choice-card-desc">
-                    Ideal para formar el hábito sin presión. Permite marcar por capítulo completo o hasta un versículo específico e incluye temporizador por minutos. <strong style="color:var(--md-sys-color-on-surface);">(1 Pedro 2:2)</strong>
+                    Para empezar o retomar el hábito con calma; marca por versículos o capítulos completos. <strong style="color:var(--md-sys-color-on-surface);">(1 Pedro 2:2)</strong>
                   </div>
                 </button>
 
@@ -3866,7 +4363,7 @@ function drawBlueSilverBibleToCanvas(size) {
                     <span class="badge-pill badge-primary">3 a 12 meses</span>
                   </div>
                   <div class="choice-card-desc">
-                    Interfaz ágil centrada en capítulos completos para quienes ya tienen el hábito y desean leer la Biblia en un año o menos. <strong style="color:var(--md-sys-color-on-surface);">(Hebreos 6:1)</strong>
+                    Para lectores con hábito constante que prefieren marcar capítulos completos. <strong style="color:var(--md-sys-color-on-surface);">(Hebreos 6:1)</strong>
                   </div>
                 </button>
               </div>
@@ -3898,6 +4395,20 @@ function drawBlueSilverBibleToCanvas(size) {
                   </button>
                 `).join('')}
               </div>
+
+              ${state.mode === 'tematico' ? `
+                <div class="form-group" style="background:var(--md-sys-color-surface-container-low); border:1px solid var(--md-sys-color-outline-variant); border-radius:20px; padding:14px;">
+                  <label class="form-label" for="onb-thematic-start" style="color:var(--md-sys-color-primary);">¿Con qué categoría quieres empezar tu Día 1?</label>
+                  <select id="onb-thematic-start" data-action="set-thematic-start" class="form-control" style="margin-bottom:6px;">
+                    ${CANONICAL_SECTIONS.map(sec => `
+                      <option value="${sec.id}" ${getNormalizedThematicOrder(state.thematicOrder)[0] === sec.id ? 'selected' : ''}>${escapeHtml(sec.title)}</option>
+                    `).join('')}
+                  </select>
+                  <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant); line-height:1.4;">
+                    Tu Día 1 comenzará en este tema. Toda la Biblia (las 11 categorías) se cubrirá dentro de tus ${state.months} meses, y podrás cambiar o alternar temas cuando quieras.
+                  </div>
+                </div>
+              ` : ''}
 
               <div class="form-group">
                 <label class="form-label">5. Fecha de inicio</label>
@@ -3944,25 +4455,28 @@ function drawBlueSilverBibleToCanvas(size) {
           ? Math.max(0, timer.targetSeconds - timer.elapsedSeconds)
           : timer.elapsedSeconds;
 
+        const thematicOrder = getNormalizedThematicOrder(state.thematicOrder);
+        const completedCatCount = state.mode === 'tematico'
+          ? thematicOrder.filter(id => getThematicSectionStatus(id, schedule).completed).length
+          : 0;
+        const navContextLabel = state.selectedDayOffset === 0
+          ? 'Hoy'
+          : (state.selectedDayOffset < 0
+              ? 'Anterior'
+              : (state.mode === 'tematico' ? 'Otro tema' : 'Adelanto'));
+
         return `
           <main class="container view-animate">
-            <div class="flex-between" style="margin-bottom:12px; flex-wrap:wrap;">
+            <div class="flex-between" style="margin-bottom:12px; flex-wrap:wrap; gap:6px;">
               <span class="section-eyebrow">${escapeHtml(dateCap)}</span>
+              ${state.mode === 'tematico' ? `
+                <button type="button" data-action="open-thematic-picker" class="pill-chip" style="padding:5px 11px; font-size:11.5px; border-color:var(--md-sys-color-primary); color:var(--md-sys-color-primary);">
+                  Categorías (${completedCatCount}/11) ▾
+                </button>
+              ` : ''}
             </div>
 
-            <!-- Aviso de ritmo opcional -->
-            ${(isBehind || isAhead) ? `
-              <div class="pace-banner">
-                <span>
-                  ${isBehind
-                    ? `Tienes ${expectedIdx - firstPendingIdx} día(s) pendiente(s). Puedes reajustar tu calendario sin perder progreso.`
-                    : `¡Vas adelantado ${firstPendingIdx - expectedIdx} día(s) en tu plan!`}
-                </span>
-                <button type="button" data-action="readjust-pace" class="btn-tonal-primary" style="min-height:36px; padding:6px 14px; font-size:12px; flex-shrink:0;">
-                  Reajustar
-                </button>
-              </div>
-            ` : ''}
+
 
             <!-- Temporizador de sesión (SOLO visible si state.showTimer === true) -->
             ${state.showTimer ? `
@@ -4003,12 +4517,18 @@ function drawBlueSilverBibleToCanvas(size) {
                 </button>
                 <div class="day-nav-center">
                   <div class="tabular-nums" style="font-size:12.5px; font-weight:700; color:var(--md-sys-color-on-surface-variant);">
-                    Día ${day.dayNumber} de ${schedule.length} · ${state.selectedDayOffset === 0 ? 'Hoy' : (state.selectedDayOffset < 0 ? 'Anterior' : 'Adelanto')}
+                    Día ${day.dayNumber} de ${schedule.length} · ${navContextLabel}
                   </div>
                   <div style="margin-top:4px;">
-                    <span class="badge-pill" style="background:${day.color}; color:#FFFFFF; max-width:220px; overflow:hidden; text-overflow:ellipsis;">
-                      ${escapeHtml(day.sectionTitle)}
-                    </span>
+                    ${state.mode === 'tematico' ? `
+                      <button type="button" data-action="open-thematic-picker" class="badge-pill" style="border:none; cursor:pointer; background:${day.color}; color:#FFFFFF; max-width:230px; overflow:hidden; text-overflow:ellipsis;" title="Cambiar o reordenar tema">
+                        ${escapeHtml(day.sectionTitle)} ▾
+                      </button>
+                    ` : `
+                      <span class="badge-pill" style="background:${day.color}; color:#FFFFFF; max-width:220px; overflow:hidden; text-overflow:ellipsis;">
+                        ${escapeHtml(day.sectionTitle)}
+                      </span>
+                    `}
                   </div>
                 </div>
                 <button type="button" class="nav-arrow" data-action="day-nav" data-value="1" ${currentIdx >= schedule.length - 1 ? 'disabled' : ''} aria-label="Día siguiente">
@@ -4069,12 +4589,25 @@ function drawBlueSilverBibleToCanvas(size) {
               <div class="flex-between" style="margin-bottom:10px;">
                 <div class="flex-row" style="gap:6px; color:var(--amethyst); font-family:'Roboto',sans-serif; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
                   <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 22 8.5 9 12 3 15.5 9 12 22"/></svg>
-                  <span>Aprendizaje (${escapeHtml(firstUnfinished.label)})</span>
+                  <span>Aprendizaje (${escapeHtml(BOOK_MAP[firstUnfinished.bookId] ? BOOK_MAP[firstUnfinished.bookId].name : firstUnfinished.label)})</span>
                 </div>
                 <button type="button" data-action="switch-tab" data-value="aprendizaje"
                   style="border:none; background:transparent; color:var(--md-sys-color-primary); font-family:'Roboto',sans-serif; font-size:12.5px; font-weight:700; cursor:pointer;">
                   Ver cuaderno →
                 </button>
+              </div>
+              <div style="display:grid; grid-template-columns:92px 1fr; gap:8px; margin-bottom:10px;">
+                <div>
+                  <label for="quick-note-ch" style="display:block; font-size:11px; font-weight:700; color:var(--md-sys-color-on-surface-variant); margin-bottom:4px;">Capítulo</label>
+                  <input id="quick-note-ch" type="number" min="1" max="${BOOK_MAP[firstUnfinished.bookId] ? BOOK_MAP[firstUnfinished.bookId].ch : 99}"
+                    value="${firstUnfinished.chapter}" data-action="validate-quick-ch" data-book="${firstUnfinished.bookId}"
+                    class="form-control tabular-nums" style="padding:9px 11px; font-size:13.5px; border-radius:13px;" />
+                </div>
+                <div>
+                  <label for="quick-note-verse" style="display:block; font-size:11px; font-weight:700; color:var(--md-sys-color-on-surface-variant); margin-bottom:4px;">Versículo(s) (opcional)</label>
+                  <input id="quick-note-verse" type="text" placeholder="Ej. 14 o 1-3"
+                    class="form-control" style="padding:9px 11px; font-size:13.5px; border-radius:13px;" />
+                </div>
               </div>
               <textarea id="quick-note-input" rows="2" placeholder="Anota una idea clave o lección práctica de tu lectura..." class="form-control" style="margin-bottom:10px;"></textarea>
               <button type="button" data-action="save-quick-note" data-book="${firstUnfinished.bookId}" data-ch="${firstUnfinished.chapter}" class="btn-amethyst-tonal">
@@ -4088,12 +4621,32 @@ function drawBlueSilverBibleToCanvas(size) {
       /* =========================================================================
          14. PESTAÑA 2: PLAN (PROGRAMA + 66 LIBROS CON TONOS JW.ORG)
          ========================================================================= */
+      function getSelectedCategoryHeaderInfo(schedule) {
+        if (state.thematicSelection === 'all') return null;
+        if (state.thematicSelection === 'profetas_juntados') {
+          const days = schedule.filter(d => d.sectionId === 'profetas' || d.sectionId === 'otros_apostoles');
+          const doneDays = days.filter(d => isDayCompleted(d)).length;
+          return { title: 'Todos los Profetas', color: '#284168', subtitle: `${doneDays}/${days.length} días completados` };
+        }
+        if (state.thematicSelection === 'cartas_juntadas') {
+          const days = schedule.filter(d => d.sectionId === 'pablo' || d.sectionId === 'otros_apostoles');
+          const doneDays = days.filter(d => isDayCompleted(d)).length;
+          return { title: 'Todas las Cartas', color: '#3A5E98', subtitle: `${doneDays}/${days.length} días completados` };
+        }
+        const st = getThematicSectionStatus(state.thematicSelection, schedule);
+        return {
+          title: st.title,
+          color: st.color,
+          subtitle: `${st.doneCh}/${st.totalCh} capítulos · ${st.doneDays}/${st.totalDays} días`
+        };
+      }
+
       function buildPlanResultsHTML() {
         const schedule = getSchedule();
         const q = normStr(state.planSearch);
         let list = schedule.map((d, idx) => ({ d, idx }));
 
-        if (state.mode === 'tematico' && state.thematicSelection !== 'all') {
+        if (state.thematicSelection !== 'all') {
           if (state.thematicSelection === 'profetas_juntados') {
             list = list.filter(x => x.d.sectionId === 'profetas' || x.d.sectionId === 'otros_apostoles');
           } else if (state.thematicSelection === 'cartas_juntadas') {
@@ -4113,37 +4666,60 @@ function drawBlueSilverBibleToCanvas(size) {
           });
         }
 
+        const catBannerInfo = getSelectedCategoryHeaderInfo(schedule);
+        const stickyBannerHtml = catBannerInfo ? `
+          <div class="sticky-category-bar">
+            <div style="min-width:0; flex:1;">
+              <div style="display:flex; align-items:center; gap:7px;">
+                <span style="width:10px; height:10px; border-radius:999px; background:${catBannerInfo.color}; flex-shrink:0;"></span>
+                <span style="font-weight:700; font-size:13.5px; color:var(--md-sys-color-on-surface); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                  ${escapeHtml(catBannerInfo.title)}
+                </span>
+              </div>
+              <div id="sticky-cat-subtitle" class="tabular-nums" style="font-size:11.5px; color:var(--md-sys-color-on-surface-variant); margin-top:2px; padding-left:17px;">
+                ${escapeHtml(catBannerInfo.subtitle)}
+              </div>
+            </div>
+            <button type="button" data-action="set-thematic" data-value="all" class="mini-pill-btn" style="flex-shrink:0;">
+              Ver todas
+            </button>
+          </div>
+        ` : '';
+
         const shown = list.slice(0, 120);
         if (!shown.length) {
-          return `<div class="card empty-state">No se encontraron sesiones con ese filtro.</div>`;
+          return `${stickyBannerHtml}<div class="card empty-state results-fade">No se encontraron sesiones con ese filtro.</div>`;
         }
 
         return `
-          <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant); font-weight:500; margin-bottom:10px;">
-            Mostrando ${shown.length} de ${list.length} sesiones (${state.months} meses)
-          </div>
-          ${shown.map(({ d, idx }) => {
-            const done = isDayCompleted(d);
-            const firstP = d.passages[0];
-            return `
-              <div class="session-item">
-                <button type="button" class="session-main-btn" data-action="jump-day" data-value="${idx}">
-                  <div style="font-size:11.5px; font-weight:500; color:var(--md-sys-color-on-surface-variant); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                    Día ${d.dayNumber} · ${escapeHtml(d.sectionTitle)}
-                  </div>
-                  <div style="font-family:'Roboto',sans-serif; font-weight:700; font-size:14.5px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; ${done ? 'text-decoration:line-through; opacity:0.6;' : ''}">
-                    ${escapeHtml(formatPassagesSummary(d.passages))}
-                  </div>
-                </button>
-                <div class="flex-row" style="gap:7px; flex-shrink:0;">
-                  <a ${buildJwLinkAttrs(firstP.bookId, firstP.chapter, firstP.vStart)} class="badge-pill badge-primary" style="padding:7px 11px;">JW</a>
-                  <button type="button" class="session-check-box ${done ? 'done' : ''}" data-action="complete-day" data-value="${idx}" aria-label="Marcar día ${d.dayNumber}">
-                    ${done ? '✓' : ''}
+          ${stickyBannerHtml}
+          <div class="results-fade">
+            <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant); font-weight:500; margin-bottom:10px;">
+              Mostrando ${shown.length} de ${list.length} sesiones (${state.months} meses)
+            </div>
+            ${shown.map(({ d, idx }) => {
+              const done = isDayCompleted(d);
+              const firstP = d.passages[0];
+              return `
+                <div class="session-item ${done ? 'done-row' : ''}" data-session-idx="${idx}">
+                  <button type="button" class="session-main-btn" data-action="jump-day" data-value="${idx}">
+                    <div style="font-size:11.5px; font-weight:500; color:var(--md-sys-color-on-surface-variant); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                      Día ${d.dayNumber} · ${escapeHtml(d.sectionTitle)}
+                    </div>
+                    <div class="session-title-text">
+                      ${escapeHtml(formatPassagesSummary(d.passages))}
+                    </div>
                   </button>
+                  <div class="flex-row" style="gap:7px; flex-shrink:0;">
+                    <a ${buildJwLinkAttrs(firstP.bookId, firstP.chapter, firstP.vStart)} class="badge-pill badge-primary" style="padding:7px 11px;">JW</a>
+                    <button type="button" class="session-check-box ${done ? 'done' : ''}" data-action="complete-day" data-value="${idx}" aria-label="Marcar día ${d.dayNumber}">
+                      ${done ? '✓' : ''}
+                    </button>
+                  </div>
                 </div>
-              </div>
-            `;
-          }).join('')}
+              `;
+            }).join('')}
+          </div>
         `;
       }
 
@@ -4196,11 +4772,20 @@ function drawBlueSilverBibleToCanvas(size) {
 
       function renderPlanTab() {
         const isBooks = state.planSubView === 'libros';
-        const thematicPills = state.mode === 'tematico' && !isBooks ? `
-          <div class="scroll-pills no-scrollbar">
+        const orderedSections = state.mode === 'tematico'
+          ? getOrderedSectionsForMode('tematico', state.thematicOrder)
+          : CANONICAL_SECTIONS;
+
+        const categoryPills = !isBooks ? `
+          <div class="scroll-pills no-scrollbar" id="plan-category-pills">
+            ${state.mode === 'tematico' ? `
+              <button type="button" data-action="open-thematic-picker" class="pill-chip" style="border-color:var(--md-sys-color-primary); color:var(--md-sys-color-primary);">
+                Ordenar temas ⇅
+              </button>
+            ` : ''}
             ${[
               { id: 'all', title: 'Todos los temas' },
-              ...CANONICAL_SECTIONS.map(s => ({ id: s.id, title: s.title })),
+              ...orderedSections.map(s => ({ id: s.id, title: s.title })),
               { id: 'profetas_juntados', title: 'Todos los Profetas' },
               { id: 'cartas_juntadas', title: 'Todas las Cartas' }
             ].map(t => `
@@ -4231,8 +4816,8 @@ function drawBlueSilverBibleToCanvas(size) {
               <input type="search" data-action="plan-search" value="${escapeHtml(state.planSearch)}"
                 placeholder="Buscar libro, capítulo o día (ej. Mateo, Salmos, Día 15)..."
                 class="form-control" style="margin-bottom:12px;" />
-              ${thematicPills}
-              <div class="flex-wrap" style="margin-bottom:14px;">
+              ${categoryPills}
+              <div class="flex-wrap" id="plan-status-pills" style="margin-bottom:14px;">
                 ${[
                   { id: 'todas', label: 'Todas' },
                   { id: 'pendientes', label: 'Pendientes' },
@@ -4268,12 +4853,18 @@ function drawBlueSilverBibleToCanvas(size) {
 
         const actSet = new Set(state.activityDates);
         const dayLetters = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+        const dayNames = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
         const last7 = [];
         for (let i = 6; i >= 0; i--) {
           const d = new Date();
           d.setDate(d.getDate() - i);
           const iso = d.toISOString().slice(0, 10);
-          last7.push({ letter: dayLetters[d.getDay()], active: actSet.has(iso) });
+          last7.push({
+            iso,
+            letter: dayLetters[d.getDay()],
+            dayName: dayNames[d.getDay()],
+            active: actSet.has(iso)
+          });
         }
 
         const hbPct = ((stats.hb / 929) * 100).toFixed(1);
@@ -4315,13 +4906,19 @@ function drawBlueSilverBibleToCanvas(size) {
 
             <!-- Últimos 7 días -->
             <div class="card">
-              <div class="section-eyebrow" style="margin-bottom:12px;">Últimos 7 días</div>
+              <div class="flex-between" style="margin-bottom:12px;">
+                <div class="section-eyebrow">Últimos 7 días</div>
+                <span style="font-size:11px; color:var(--md-sys-color-on-surface-variant);">Toca un día para marcar o quitar check-in</span>
+              </div>
               <div class="week-grid">
                 ${last7.map(item => `
-                  <div>
-                    <div class="week-circle ${item.active ? 'active' : ''}">${item.active ? '✓' : '·'}</div>
+                  <button type="button" data-action="toggle-checkin-date" data-date="${item.iso}"
+                    aria-pressed="${item.active ? 'true' : 'false'}"
+                    aria-label="${item.active ? 'Quitar check-in del ' : 'Marcar check-in del '}${item.dayName} ${item.iso}"
+                    style="background:transparent; border:none; padding:2px 0; cursor:pointer; color:inherit; border-radius:14px;">
+                    <div class="week-circle ${item.active ? 'active' : ''}" style="transition: transform 0.2s var(--spring-easing), background-color 0.22s ease, color 0.22s ease;">${item.active ? '✓' : '·'}</div>
                     <div style="font-family:'Roboto',sans-serif; font-size:11.5px; font-weight:700; color:var(--md-sys-color-on-surface-variant);">${item.letter}</div>
-                  </div>
+                  </button>
                 `).join('')}
               </div>
             </div>
@@ -4425,7 +5022,7 @@ function drawBlueSilverBibleToCanvas(size) {
               </div>
               <div style="font-size:14.5px; line-height:1.52; white-space:pre-wrap; margin-bottom:12px;">${escapeHtml(n.text)}</div>
               <div class="flex-row" style="justify-content:flex-end; padding-top:10px; border-top:1px solid var(--md-sys-color-outline-variant);">
-                <a ${buildJwLinkAttrs(n.bookId, n.chapter, parseInt(n.verse, 10) || 1)} class="badge-pill badge-primary" style="padding:6px 12px;">JW</a>
+                <button type="button" data-action="copy-single-note" data-id="${escapeHtml(n.id)}" class="badge-pill badge-primary" style="border:none; padding:6px 12px; cursor:pointer;">Copiar texto</button>
                 <button type="button" data-action="edit-note" data-id="${escapeHtml(n.id)}" class="badge-pill" style="border:none; background:var(--md-sys-color-surface-container-high); color:var(--md-sys-color-on-surface); padding:6px 12px; cursor:pointer;">Editar</button>
                 <button type="button" data-action="delete-note" data-id="${escapeHtml(n.id)}" class="badge-pill" style="border:none; background:var(--md-sys-color-error-container); color:var(--md-sys-color-on-error-container); padding:6px 12px; cursor:pointer;">Eliminar</button>
               </div>
@@ -4538,6 +5135,7 @@ function drawBlueSilverBibleToCanvas(size) {
       /* =========================================================================
          18. RENDER PRINCIPAL PROTEGIDO CON TRY/CATCH
          ========================================================================= */
+      let lastRenderedTab = '';
       function render() {
         try {
           const app = document.getElementById('app');
@@ -4545,14 +5143,22 @@ function drawBlueSilverBibleToCanvas(size) {
 
           if (!state.onboarded) {
             app.innerHTML = renderOnboarding();
+            lastRenderedTab = 'onboarding';
             return;
           }
+
+          const tabChanged = (lastRenderedTab !== state.activeTab);
+          lastRenderedTab = state.activeTab;
 
           let content = '';
           if (state.activeTab === 'hoy') content = renderTodayTab();
           else if (state.activeTab === 'plan') content = renderPlanTab();
           else if (state.activeTab === 'progreso') content = renderProgressTab();
           else content = renderLearningTab();
+
+          if (!tabChanged) {
+            content = content.replace('class="container view-animate"', 'class="container"');
+          }
 
           app.innerHTML = renderTopHeader() + content + renderBottomNav();
         } catch (err) {
@@ -4603,31 +5209,53 @@ function drawBlueSilverBibleToCanvas(size) {
             break;
           case 'set-mode':
             state.mode = val;
+            cachedSchedule = null;
+            cachedScheduleKey = '';
+            state.selectedDayOffset = 0;
             saveState();
             render();
             if (isSettingsOpen()) renderSettingsBody();
             break;
-          case 'finish-onboarding': {
-            const nameInputEl = document.querySelector('.onboarding-wrap input[data-action="set-name"]');
-            const currentName = (nameInputEl ? nameInputEl.value : state.name || '').trim();
-            if (!currentName) {
-              showNameAlert('Por favor escribe tu nombre de usuario');
-              if (nameInputEl) {
-                try {
-                  nameInputEl.focus({ preventScroll: true });
-                  nameInputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                } catch (err) {}
-              }
-              break;
-            }
-            state.name = currentName;
+          case 'open-thematic-picker':
+            closeSettingsSheet();
+            openThematicPickerModal();
+            break;
+          case 'move-thematic-order':
+            moveThematicOrder(target.dataset.sec, Number(target.dataset.delta));
+            openThematicPickerModal();
+            break;
+          case 'choose-thematic-active':
+            closeModal();
+            setThematicNextSection(target.dataset.sec, true);
+            break;
+          case 'choose-thematic-next':
+            closeModal();
+            setThematicNextSection(target.dataset.sec, false);
+            break;
+          case 'finish-onboarding':
             state.onboarded = true;
             state.activeTab = 'hoy';
-            state.showTimer = (state.profile === 'principiante');
+            state.showTimer = false;
             saveState();
             render();
             try { window.scrollTo(0, 0); } catch (err) {}
             openTutorialModal('onboarding');
+            break;
+          case 'toggle-checkin-date': {
+            const isoDate = target.dataset.date;
+            if (isoDate) {
+              const idx = state.activityDates.indexOf(isoDate);
+              if (idx !== -1) {
+                state.activityDates.splice(idx, 1);
+                showToast(`Check-in quitado (${isoDate})`);
+              } else {
+                state.activityDates.push(isoDate);
+                state.activityDates.sort();
+                showToast(`Check-in marcado (${isoDate})`);
+              }
+              saveState();
+              render();
+            }
             break;
           }
           case 'switch-tab':
@@ -4673,11 +5301,23 @@ function drawBlueSilverBibleToCanvas(size) {
             break;
           case 'save-quick-note': {
             const ta = document.getElementById('quick-note-input');
+            const chEl = document.getElementById('quick-note-ch');
+            const vEl = document.getElementById('quick-note-verse');
+            const bId = Number(target.dataset.book);
+            const b = BOOK_MAP[bId];
+            const maxCh = b ? b.ch : 150;
+            const rawCh = chEl ? parseInt(chEl.value, 10) : Number(target.dataset.ch);
             if (!ta || !ta.value.trim()) {
               showToast('Escribe tu aprendizaje primero');
-            } else {
-              upsertNote(Number(target.dataset.book), Number(target.dataset.ch), '', ta.value, null);
+              break;
             }
+            if (!rawCh || rawCh < 1 || rawCh > maxCh) {
+              const clampedCh = Math.max(1, Math.min(maxCh, rawCh || Number(target.dataset.ch) || 1));
+              if (chEl) chEl.value = clampedCh;
+              showToast(`${b ? b.name : 'Este libro'} solo tiene ${maxCh} capítulo(s). Se ajustó a ${clampedCh}.`);
+              break;
+            }
+            upsertNote(bId, rawCh, vEl ? vEl.value : '', ta.value, null);
             break;
           }
           case 'plan-subview':
@@ -4685,14 +5325,38 @@ function drawBlueSilverBibleToCanvas(size) {
             saveState();
             render();
             break;
-          case 'set-thematic':
+          case 'set-thematic': {
             state.thematicSelection = val;
-            render();
+            const pillsWrap = document.getElementById('plan-category-pills');
+            const resWrap = document.getElementById('plan-results');
+            if (pillsWrap && resWrap) {
+              pillsWrap.querySelectorAll('[data-action="set-thematic"]').forEach(btn => {
+                const isAct = btn.dataset.value === val;
+                btn.classList.toggle('active', isAct);
+                if (isAct && typeof btn.scrollIntoView === 'function') {
+                  try { btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (err) {}
+                }
+              });
+              resWrap.innerHTML = buildPlanResultsHTML();
+            } else {
+              render();
+            }
             break;
-          case 'set-plan-filter':
+          }
+          case 'set-plan-filter': {
             state.planFilter = val;
-            render();
+            const statusWrap = document.getElementById('plan-status-pills');
+            const resWrap = document.getElementById('plan-results');
+            if (statusWrap && resWrap) {
+              statusWrap.querySelectorAll('[data-action="set-plan-filter"]').forEach(btn => {
+                btn.classList.toggle('active-dark', btn.dataset.value === val);
+              });
+              resWrap.innerHTML = buildPlanResultsHTML();
+            } else {
+              render();
+            }
             break;
+          }
           case 'jump-day': {
             const schedule = getSchedule();
             const baseIdx = getFirstPendingIndex(schedule);
@@ -4706,10 +5370,12 @@ function drawBlueSilverBibleToCanvas(size) {
           case 'open-book-modal':
             openBookModal(Number(target.dataset.book));
             break;
-          case 'toggle-book-chapter':
-            toggleChapterComplete(Number(target.dataset.book), Number(target.dataset.ch));
-            openBookModal(Number(target.dataset.book));
+          case 'toggle-book-chapter': {
+            const bId = Number(target.dataset.book);
+            toggleChapterComplete(bId, Number(target.dataset.ch));
+            if (!updateBookModalInPlace(bId)) openBookModal(bId);
             break;
+          }
           case 'open-note-modal':
             closeModal();
             openNoteModal(null, Number(target.dataset.book) || 40, Number(target.dataset.ch) || 1);
@@ -4746,6 +5412,19 @@ function drawBlueSilverBibleToCanvas(size) {
             state.notesBookFilter = val;
             render();
             break;
+          case 'copy-single-note': {
+            const note = state.learningNotes.find(n => n.id === target.dataset.id);
+            if (!note) {
+              showToast('No se encontró la nota');
+            } else {
+              const b = BOOK_MAP[note.bookId];
+              const ref = `${b ? b.name : 'Libro'} ${note.chapter}${note.verse ? ':' + note.verse : ''}`;
+              const payloadText = `${ref}
+${String(note.text || '')}`;
+              copyTextToClipboard(payloadText, 'Nota copiada con referencia');
+            }
+            break;
+          }
           case 'copy-notes': {
             if (!state.learningNotes.length) {
               showToast('Aún no tienes notas guardadas');
@@ -4784,7 +5463,7 @@ function drawBlueSilverBibleToCanvas(size) {
             break;
           case 'close-onboarding-tutorial':
             closeModal();
-            showNameAlert(state.name ? `Bienvenido, ${state.name}` : '¡Tu plan está listo!');
+            showToast(state.name ? `Bienvenido, ${state.name}` : '¡Tu plan está listo!');
             break;
           case 'select-backup-fmt':
             selectBackupFormat(val);
@@ -4899,6 +5578,15 @@ function drawBlueSilverBibleToCanvas(size) {
           if (action === 'sync-verse-range' && num) num.value = v;
           if (action === 'sync-verse-num' && rng) rng.value = v;
           if (hint) hint.textContent = `de ${maxV} versículos (retomarás en v. ${Math.min(maxV, v + 1)})`;
+        } else if (action === 'validate-quick-ch') {
+          const bId = Number(target.dataset.book);
+          const b = BOOK_MAP[bId];
+          const maxCh = b ? b.ch : 150;
+          const valNum = parseInt(target.value, 10);
+          if (!isNaN(valNum) && valNum > maxCh) {
+            target.value = maxCh;
+            showToast(`${b ? b.name : 'Este libro'} tiene máximo ${maxCh} capítulo(s)`);
+          }
         }
       });
 
@@ -4924,6 +5612,8 @@ function drawBlueSilverBibleToCanvas(size) {
           state.startDate = target.value;
           saveState();
           render();
+        } else if (action === 'set-thematic-start') {
+          setThematicNextSection(target.value, false);
         } else if (action === 'note-book-change') {
           const b = BOOK_MAP[Number(target.value)];
           const chIn = document.getElementById('note-ch-in');
