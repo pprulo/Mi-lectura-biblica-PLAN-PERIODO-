@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Mi lectura bíblica</title>
+  <title>Mi Lectura Bíblica</title>
   <meta name="theme-color" id="meta-theme-color" content="#F5F8FC" />
   <meta name="color-scheme" id="meta-color-scheme" content="light dark" />
   <script>
@@ -210,7 +210,7 @@
       background-color: #0C131D;
     }
 
-    h1, h2, h3, .app-greeting, .day-nav-center, .modal-title, .hero-passage, .stat-big, .timer-digits, .card-title {
+    h1, h2, h3, .app-greeting, .day-nav-center, .modal-title, .hero-passage, .stat-big, .timer-digits {
       font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
@@ -382,24 +382,6 @@
       padding: 20px;
       margin-bottom: 16px;
       box-shadow: var(--elevation-2), var(--card-highlight);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      gap: 10px;
-    }
-
-    .card-title {
-      font-size: 16.5px;
-      font-weight: 500;
-      letter-spacing: 0;
-      margin: 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .section-eyebrow {
@@ -856,34 +838,6 @@
     /* =====================================================================
        7. PESTAÑA HOY (NAVEGADOR EN PÍLDORA, CAPÍTULOS, TEMPORIZADOR)
     ===================================================================== */
-    .active-plan-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: var(--shape-full);
-      background: var(--md-sys-color-surface-container-lowest);
-      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 65%, transparent);
-      box-shadow: var(--elevation-1);
-      font-size: 12.5px;
-      font-weight: 500;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .pace-banner {
-      background: var(--md-sys-color-surface-container);
-      border-radius: var(--shape-lg);
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--md-sys-color-on-surface-variant);
-    }
-
     .day-nav {
       display: flex;
       align-items: center;
@@ -4619,8 +4573,6 @@ function drawBlueSilverBibleToCanvas(size) {
               ` : ''}
             </div>
 
-
-
             <!-- Temporizador de sesión (SOLO visible si state.showTimer === true) -->
             ${state.showTimer ? `
               <div class="card">
@@ -4698,7 +4650,6 @@ function drawBlueSilverBibleToCanvas(size) {
                   const k = chapKey(p.bookId, p.chapter);
                   const done = !!state.completedChapters[k];
                   const part = state.partialVerses[k];
-                  const targetV = part ? Math.min(BOOK_MAP[p.bookId].v[p.chapter - 1], part + 1) : p.vStart;
                   return `
                     <div class="chapter-row ${done ? 'done' : ''}">
                       <button type="button" class="chapter-check-btn" data-action="toggle-chapter" data-book="${p.bookId}" data-ch="${p.chapter}">
