@@ -760,11 +760,33 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 700;
       font-size: 15px;
-      margin-bottom: 5px;
+      line-height: 1.28;
+      margin-bottom: 6px;
+    }
+    .profile-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 5px;
+      row-gap: 2px;
+      min-width: 0;
+    }
+    .profile-scripture-ref {
+      white-space: nowrap;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--md-sys-color-primary);
+    }
+    .choice-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-top: 10px;
+      padding-left: 38px;
     }
     .choice-card-desc {
       font-size: 12.5px;
@@ -975,27 +997,6 @@
       color: var(--amber-text);
     }
 
-    .jw-circle-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: var(--shape-full);
-      background: var(--md-sys-color-surface-container-lowest);
-      border: 1px solid var(--md-sys-color-outline-variant);
-      color: var(--md-sys-color-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 700;
-      flex-shrink: 0;
-      transition: transform 0.16s var(--spring-easing), background-color 0.15s ease;
-    }
-    .jw-circle-btn:hover {
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
-    }
-    .jw-circle-btn:active { transform: scale(0.91); }
-
     /* Temporizador */
     .timer-digits {
       font-size: 30px;
@@ -1199,7 +1200,7 @@
       padding: 5px 6px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      gap: 2px;
       z-index: 30;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -1211,23 +1212,25 @@
       background: transparent;
       color: var(--md-sys-color-on-surface-variant);
       border-radius: var(--shape-full);
-      min-height: 54px;
-      padding: 8px 6px;
+      min-height: 58px;
+      padding: 7px 4px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11.5px;
-      font-weight: 500;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
       cursor: pointer;
       transition: color 0.18s ease, background-color 0.22s ease, box-shadow 0.22s ease, transform 0.24s var(--spring-easing);
     }
 
     .nav-icon-pill {
       width: auto;
-      height: 22px;
+      height: 24px;
       border-radius: var(--shape-full);
       display: flex;
       align-items: center;
@@ -1238,7 +1241,7 @@
     .nav-item.active {
       background: linear-gradient(180deg, #E3F0FE 0%, #D4E7FC 100%);
       color: #16498A;
-      font-weight: 700;
+      font-weight: 600;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 6px rgba(43, 98, 163, 0.12);
     }
 
@@ -1709,9 +1712,6 @@
       gap: 10px;
       box-shadow: var(--elevation-2);
     }
-    .results-fade {
-      /* Sin re-animación de opacidad para evitar parpadeos al marcar/desmarcar */
-    }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stack-10 { display: flex; flex-direction: column; gap: 10px; }
@@ -1768,7 +1768,7 @@
           <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant);">Personaliza tu plan sin perder tu avance</div>
         </div>
         <button type="button" class="icon-btn" aria-label="Cerrar ajustes" data-action="close-settings">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div id="settings-sheet-body"></div>
@@ -1847,96 +1847,16 @@
       `;
 
 const BIBLE_APP_ICON_SVG = `
-        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;" aria-hidden="true">
-          <defs>
-            <linearGradient id="onbOuterSilver" x1="14" y1="22" x2="86" y2="76" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="48%" stop-color="#E2EAF5"/>
-              <stop offset="100%" stop-color="#B8C9DF"/>
-            </linearGradient>
-            <linearGradient id="onbMainWhite" x1="18" y1="24" x2="80" y2="72" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="65%" stop-color="#F1F6FC"/>
-              <stop offset="100%" stop-color="#CBD8E9"/>
-            </linearGradient>
-            <linearGradient id="onbSilverAccent" x1="34" y1="40" x2="82" y2="74" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#DCE6F2" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="#9CB3CE" stop-opacity="0.78"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Fondo azul Material Expressive 3 (squircle) -->
-          <rect width="100" height="100" rx="24" fill="#3B69B5"/>
-
-          <!-- Contorno exterior plateado/blanco (efecto doble línea minimalista) -->
-          <path
-            d="M34 24.5 C43.5 25.5 50.5 27.5 54 33 C57.5 27.5 65.5 29.2 77 34 L83.5 40.5 L68.5 73.5 L46 68.4 L43.6 70.6 L33.2 68.2 L31.8 65.2 L14.5 61.2 L17.5 52.5 Z"
-            stroke="url(#onbOuterSilver)"
-            stroke-width="6.2"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          />
-
-          <!-- Separación interior azul para lograr el doble contorno limpio -->
-          <path
-            d="M34 24.5 C43.5 25.5 50.5 27.5 54 33 C57.5 27.5 65.5 29.2 77 34 L83.5 40.5 L68.5 73.5 L46 68.4 L43.6 70.6 L33.2 68.2 L31.8 65.2 L14.5 61.2 L17.5 52.5 Z"
-            fill="#3B69B5"
-            stroke="#3B69B5"
-            stroke-width="2.9"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          />
-
-          <!-- Silueta estructural del libro abierto (contorno limpio estilo jw.org) -->
-          <path
-            d="M34 24.5 C43.5 25.5 50.5 27.5 54 33 C57.5 27.5 65.5 29.2 77 34 L83.5 40.5 L68.5 73.5 L46 68.4 L43.6 70.6 L33.2 68.2 L31.8 65.2 L14.5 61.2 L17.5 52.5 Z"
-            stroke="url(#onbMainWhite)"
-            stroke-width="2.15"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          />
-
-          <!-- Páginas abiertas (sin marcos internos, diseño minimalista) -->
-          <path
-            d="M17.5 52.5 C26.8 53.5 35.5 55.8 39 62.2 C42.8 56.2 51.8 58 62.5 63 L77 34"
-            stroke="url(#onbMainWhite)"
-            stroke-width="2.15"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          />
-
-          <!-- Pliegue central del lomo -->
-          <path
-            d="M54 33 L39 62.2"
-            stroke="url(#onbMainWhite)"
-            stroke-width="2.1"
-            stroke-linecap="round"
-          />
-
-          <!-- Detalles plateados sutiles en el lomo inferior y canto de hojas -->
-          <path
-            d="M35.2 65.6 Q39.5 63.4 43.2 66.8"
-            stroke="url(#onbSilverAccent)"
-            stroke-width="1.35"
-            stroke-linecap="round"
-          />
-          <path
-            d="M62.5 63 L67.6 71.2"
-            stroke="url(#onbSilverAccent)"
-            stroke-width="1.25"
-            stroke-linecap="round"
-          />
-          <path
-            d="M79.2 42.5 L67.8 66.4"
-            stroke="url(#onbSilverAccent)"
-            stroke-width="1.25"
-            stroke-linecap="round"
-          />
-        </svg>
+        <div style="width:100%;height:100%;background:#3B69B5;display:flex;align-items:center;justify-content:center;padding:14px;" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;display:block;">
+            <path d="M3.2 5.4 Q7.9 4.3 12 7.2 Q16.1 4.3 20.8 5.4 L22 17.4 Q16.9 16.0 12 19.3 Q7.1 16.0 2 17.4 Z"/>
+            <line x1="12" y1="7.2" x2="12" y2="19.3"/>
+          </svg>
+        </div>
       `;
 
       const SHIELD_SVG = `
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
           <polyline points="9 12 11 14 15 10"></polyline>
         </svg>
@@ -1950,113 +1870,40 @@ function drawBlueSilverBibleToCanvas(size) {
           const ctx = canvas.getContext('2d');
           if (!ctx) return '';
 
-          // Zona segura interior para que, al recortar el ícono en círculo o máscara de pantalla de inicio,
-          // el libro quede bien centrado y nunca se salga del contorno circular.
           const padRatio = 0.08;
           const drawSize = size * (1 - padRatio * 2);
           const ox = size * padRatio;
           const oy = size * padRatio;
-          const s = drawSize / 100;
 
-          // Fondo azul sólido (#3B69B5) en todo el lienzo base
           const bgColor = '#3B69B5';
           ctx.fillStyle = bgColor;
           ctx.fillRect(0, 0, size, size);
 
-          // Escalado ligeramente compacto (~0.84) dentro del área segura para mayor margen circular
           const bookScale = 0.84;
           const bx = ox + drawSize * ((1 - bookScale) / 2);
           const by = oy + drawSize * ((1 - bookScale) / 2);
-          const bs = (drawSize * bookScale) / 100;
+          const bs = (drawSize * bookScale) / 24;
 
-          const outerSilver = ctx.createLinearGradient(bx + 14 * bs, by + 22 * bs, bx + 86 * bs, by + 76 * bs);
-          outerSilver.addColorStop(0, '#FFFFFF');
-          outerSilver.addColorStop(0.5, '#E4ECF7');
-          outerSilver.addColorStop(1, '#BCCCE2');
-
-          const mainWhite = ctx.createLinearGradient(bx + 18 * bs, by + 24 * bs, bx + 80 * bs, by + 72 * bs);
-          mainWhite.addColorStop(0, '#FFFFFF');
-          mainWhite.addColorStop(0.65, '#F3F7FC');
-          mainWhite.addColorStop(1, '#CFDCEB');
-
-          const silverAccent = ctx.createLinearGradient(bx + 34 * bs, by + 40 * bs, bx + 82 * bs, by + 74 * bs);
-          silverAccent.addColorStop(0, 'rgba(226, 236, 248, 0.92)');
-          silverAccent.addColorStop(1, 'rgba(164, 185, 212, 0.82)');
-
-          const traceSilhouette = () => {
-            ctx.beginPath();
-            ctx.moveTo(bx + 34 * bs, by + 24.5 * bs);
-            ctx.bezierCurveTo(bx + 43.5 * bs, by + 25.5 * bs, bx + 50.5 * bs, by + 27.5 * bs, bx + 54 * bs, by + 33 * bs);
-            ctx.bezierCurveTo(bx + 57.5 * bs, by + 27.5 * bs, bx + 65.5 * bs, by + 29.2 * bs, bx + 77 * bs, by + 34 * bs);
-            ctx.lineTo(bx + 83.5 * bs, by + 40.5 * bs);
-            ctx.lineTo(bx + 68.5 * bs, by + 73.5 * bs);
-            ctx.lineTo(bx + 46 * bs, by + 68.4 * bs);
-            ctx.lineTo(bx + 43.6 * bs, by + 70.6 * bs);
-            ctx.lineTo(bx + 33.2 * bs, by + 68.2 * bs);
-            ctx.lineTo(bx + 31.8 * bs, by + 65.2 * bs);
-            ctx.lineTo(bx + 14.5 * bs, by + 61.2 * bs);
-            ctx.lineTo(bx + 17.5 * bs, by + 52.5 * bs);
-            ctx.closePath();
-          };
-
+          ctx.translate(bx, by);
+          ctx.scale(bs, bs);
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 1.65;
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
 
-          // 1. Contorno exterior blanco/plata más fino
-          traceSilhouette();
-          ctx.strokeStyle = outerSilver;
-          ctx.lineWidth = Math.max(1.2, 4.2 * bs);
-          ctx.stroke();
-
-          // 2. Separación interior azul para doble línea limpia y delicada
-          traceSilhouette();
-          ctx.fillStyle = bgColor;
-          ctx.fill();
-          ctx.strokeStyle = bgColor;
-          ctx.lineWidth = Math.max(0.8, 2.15 * bs);
-          ctx.stroke();
-
-          // 3. Silueta principal del libro abierto con trazo refinado
-          traceSilhouette();
-          ctx.strokeStyle = mainWhite;
-          ctx.lineWidth = Math.max(0.9, 1.55 * bs);
-          ctx.stroke();
-
-          // 4. Borde inferior de las páginas abiertas y borde derecho
           ctx.beginPath();
-          ctx.moveTo(bx + 17.5 * bs, by + 52.5 * bs);
-          ctx.bezierCurveTo(bx + 26.8 * bs, by + 53.5 * bs, bx + 35.5 * bs, by + 55.8 * bs, bx + 39 * bs, by + 62.2 * bs);
-          ctx.bezierCurveTo(bx + 42.8 * bs, by + 56.2 * bs, bx + 51.8 * bs, by + 58 * bs, bx + 62.5 * bs, by + 63 * bs);
-          ctx.lineTo(bx + 77 * bs, by + 34 * bs);
-          ctx.strokeStyle = mainWhite;
-          ctx.lineWidth = Math.max(0.9, 1.55 * bs);
-          ctx.stroke();
-
-          // 5. Pliegue central del lomo
-          ctx.beginPath();
-          ctx.moveTo(bx + 54 * bs, by + 33 * bs);
-          ctx.lineTo(bx + 39 * bs, by + 62.2 * bs);
-          ctx.strokeStyle = mainWhite;
-          ctx.lineWidth = Math.max(0.85, 1.5 * bs);
-          ctx.stroke();
-
-          // 6. Detalles plateados sutiles en lomo inferior y canto de hojas
-          ctx.strokeStyle = silverAccent;
-          ctx.lineWidth = Math.max(0.65, 1.0 * bs);
-          ctx.beginPath();
-          ctx.moveTo(bx + 35.2 * bs, by + 65.6 * bs);
-          ctx.quadraticCurveTo(bx + 39.5 * bs, by + 63.4 * bs, bx + 43.2 * bs, by + 66.8 * bs);
-          ctx.stroke();
-
-          ctx.lineWidth = Math.max(0.6, 0.95 * bs);
-          ctx.beginPath();
-          ctx.moveTo(bx + 62.5 * bs, by + 63 * bs);
-          ctx.lineTo(bx + 67.6 * bs, by + 71.2 * bs);
+          ctx.moveTo(3.2, 5.4);
+          ctx.quadraticCurveTo(7.9, 4.3, 12, 7.2);
+          ctx.quadraticCurveTo(16.1, 4.3, 20.8, 5.4);
+          ctx.lineTo(22, 17.4);
+          ctx.quadraticCurveTo(16.9, 16.0, 12, 19.3);
+          ctx.quadraticCurveTo(7.1, 16.0, 2, 17.4);
+          ctx.closePath();
           ctx.stroke();
 
           ctx.beginPath();
-          ctx.moveTo(bx + 79.2 * bs, by + 42.5 * bs);
-          ctx.lineTo(bx + 67.8 * bs, by + 66.4 * bs);
+          ctx.moveTo(12, 7.2);
+          ctx.lineTo(12, 19.3);
           ctx.stroke();
 
           return canvas.toDataURL('image/png');
@@ -2191,14 +2038,13 @@ function drawBlueSilverBibleToCanvas(size) {
       }
 
       /* =========================================================================
-         3. LAS 11 SECCIONES OFICIALES sbr-S (SIN ROMBOS NI PUNTOS)
+         3. LAS 10 CATEGORÍAS TEMÁTICAS / SECCIONES (SIN ROMBOS NI PUNTOS)
          ========================================================================= */
       const CANONICAL_SECTIONS = [
-        { id: 'moises', title: 'Escritos de Moisés', color: '#284168', books: [1, 2, 3, 4, 5] },
+        { id: 'moises', title: 'Escritos de Moisés', color: '#284168', books: [1, 2, 3, 4, 5, 18] },
         { id: 'tierra_prometida', title: 'Entrada de Israel en la Tierra Prometida', color: '#5577AD', books: [6, 7, 8] },
         { id: 'reyes', title: 'Época de los Reyes Israelitas', color: '#476A9F', books: [9, 10, 11, 12, 13, 14] },
         { id: 'destierro', title: 'Regreso del Destierro', color: '#5577AD', books: [15, 16, 17] },
-        { id: 'job', title: 'Escritos de Moisés · Job', color: '#3A5E98', books: [18] },
         { id: 'canciones', title: 'Libros de Canciones y Consejos', color: '#2F6B8E', books: [19, 20, 21, 22] },
         { id: 'profetas', title: 'Los Profetas', color: '#284168', books: [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39] },
         { id: 'jesus', title: 'Relatos de la Vida y Ministerio de Jesús', color: '#2B5F9E', books: [40, 41, 42, 43] },
@@ -2208,8 +2054,15 @@ function drawBlueSilverBibleToCanvas(size) {
       ];
 
       function auditAllBooks() {
+        if (!Array.isArray(BOOKS) || BOOKS.length !== 66) return false;
         let total = 0;
-        for (let i = 0; i < BOOKS.length; i++) total += BOOKS[i].ch;
+        for (let i = 0; i < BOOKS.length; i++) {
+          const b = BOOKS[i];
+          if (!b || typeof b.ch !== 'number' || !Array.isArray(b.v) || b.v.length !== b.ch) {
+            return false;
+          }
+          total += b.ch;
+        }
         return total === TOTAL_CHAPTERS;
       }
 
@@ -2480,9 +2333,10 @@ function drawBlueSilverBibleToCanvas(size) {
         profile: 'principiante',
         months: 24,
         mode: 'canonico',
-        startDate: new Date().toISOString().slice(0, 10),
+        startDate: toLocalISODate(new Date()),
         theme: 'system',
         showTimer: false,
+        soundAndHaptics: true,
         activeTab: 'hoy',
         selectedDayOffset: 0,
         completedChapters: {},
@@ -2518,11 +2372,7 @@ function drawBlueSilverBibleToCanvas(size) {
         try {
           const raw =
             safeGetStorage(STORAGE_KEY) ||
-            safeGetStorage('mi_lectura_biblica_v2') ||
-            safeGetStorage('mi_lectura_biblica_v1') ||
-            safeGetStorage('mi_lectura_biblica_state') ||
-            safeGetStorage('mlb_state_v2') ||
-            safeGetStorage('mlb_state_v1');
+            safeGetStorage('mi_lectura_biblica_v2');
           if (!raw) return Object.assign({}, DEFAULT_STATE);
           const parsed = JSON.parse(raw);
           const merged = Object.assign({}, DEFAULT_STATE, parsed);
@@ -2532,9 +2382,12 @@ function drawBlueSilverBibleToCanvas(size) {
           if (!Array.isArray(merged.learningNotes)) merged.learningNotes = [];
           if (!['system', 'light', 'dark'].includes(merged.theme)) merged.theme = 'system';
           if (typeof parsed.showTimer !== 'boolean') merged.showTimer = false;
+          if (typeof parsed.soundAndHaptics !== 'boolean') merged.soundAndHaptics = true;
           if (!['todas', 'pendientes', 'completadas'].includes(merged.planFilter)) merged.planFilter = 'todas';
           if (!['hoy', 'plan', 'progreso', 'aprendizaje'].includes(merged.activeTab)) merged.activeTab = 'hoy';
           merged.thematicOrder = getNormalizedThematicOrder(merged.thematicOrder);
+          if (merged.thematicSelection === 'job') merged.thematicSelection = 'moises';
+          if (!['all', ...DEFAULT_THEMATIC_ORDER].includes(merged.thematicSelection)) merged.thematicSelection = 'all';
           if (!Array.isArray(merged.celebratedThematicSections)) merged.celebratedThematicSections = [];
           return merged;
         } catch (e) {
@@ -2661,8 +2514,13 @@ function drawBlueSilverBibleToCanvas(size) {
         return `href="${url}" target="_blank" rel="noopener noreferrer"`;
       }
 
+      function toLocalISODate(dateObj) {
+        const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1, 2)}-${pad(d.getDate(), 2)}`;
+      }
+
       function getTodayISO() {
-        return new Date().toISOString().slice(0, 10);
+        return toLocalISODate(new Date());
       }
 
       function getAllowedMonths(profile) {
@@ -2688,8 +2546,8 @@ function drawBlueSilverBibleToCanvas(size) {
         const set = new Set(state.activityDates);
         let streak = 0;
         const d = new Date();
-        if (!set.has(d.toISOString().slice(0, 10))) d.setDate(d.getDate() - 1);
-        while (set.has(d.toISOString().slice(0, 10))) {
+        if (!set.has(toLocalISODate(d))) d.setDate(d.getDate() - 1);
+        while (set.has(toLocalISODate(d))) {
           streak++;
           d.setDate(d.getDate() - 1);
         }
@@ -2778,7 +2636,7 @@ function drawBlueSilverBibleToCanvas(size) {
           const firstPending = getFirstPendingIndex(updatedSchedule);
           const d = new Date();
           d.setDate(d.getDate() - firstPending);
-          state.startDate = d.toISOString().slice(0, 10);
+          state.startDate = toLocalISODate(d);
         }
 
         saveState();
@@ -2873,7 +2731,7 @@ function drawBlueSilverBibleToCanvas(size) {
                   <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant);">Elige qué tema leer hoy o reordena los restantes sin perder avance</div>
                 </div>
                 <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
               </div>
               <div id="thematic-picker-rows" style="max-height:56vh; overflow-y:auto; padding-right:2px;" class="no-scrollbar">
@@ -2900,9 +2758,9 @@ function drawBlueSilverBibleToCanvas(size) {
               <div class="modal-sheet">
                 <div class="sheet-drag-handle"></div>
                 <div class="modal-header">
-                  <h3 class="modal-title">¡Completaste las 11 categorías!</h3>
+                  <h3 class="modal-title">¡Completaste las 10 categorías!</h3>
                   <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                   </button>
                 </div>
                 <p style="font-size:14px; color:var(--md-sys-color-on-surface-variant); margin:0 0 18px; line-height:1.5;">
@@ -2945,7 +2803,7 @@ function drawBlueSilverBibleToCanvas(size) {
                   </div>
                 </div>
                 <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
               </div>
               <p style="font-size:13px; color:var(--md-sys-color-on-surface-variant); margin:0 0 12px;">
@@ -3036,14 +2894,6 @@ function drawBlueSilverBibleToCanvas(size) {
         return Math.max(1, Math.round(totalWords / wpm));
       }
 
-      function estimateTotalWords(passages) {
-        let totalWords = 0;
-        passages.forEach(p => {
-          totalWords += estimatePassageWords(p);
-        });
-        return totalWords;
-      }
-
       let toastTimer = null;
       function showToast(msg) {
         const el = document.getElementById('toast');
@@ -3081,6 +2931,85 @@ function drawBlueSilverBibleToCanvas(size) {
           showToast(successMsg || 'Copiado al portapapeles');
         } catch (e) {
           showToast('No se pudo copiar');
+        }
+      }
+
+
+      /* =========================================================================
+         7C. FEEDBACK TÁCTIL (VIBRACIÓN) Y SONORO (WEB AUDIO API SIN ARCHIVOS)
+         ========================================================================= */
+      let feedbackAudioCtx = null;
+
+      function getFeedbackAudioCtx() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!feedbackAudioCtx) feedbackAudioCtx = new AudioCtx();
+          if (feedbackAudioCtx.state === 'suspended') {
+            feedbackAudioCtx.resume().catch(() => {});
+          }
+          return feedbackAudioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTone(ctx, freq, startOffset, duration, peakGain, oscType) {
+        try {
+          const now = ctx.currentTime + startOffset;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = oscType || 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(peakGain, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {}
+      }
+
+      function triggerCheckFeedback(type) {
+        if (state.soundAndHaptics === false) return;
+
+        // 1. Vibración táctil (compatible en Android Chrome/Edge)
+        try {
+          if (navigator && typeof navigator.vibrate === 'function') {
+            if (type === 'check-day') {
+              // Doble pulso suave y agradable de logro
+              navigator.vibrate([16, 42, 26]);
+            } else if (type === 'check-chapter') {
+              // Toque leve y limpio
+              navigator.vibrate(18);
+            } else if (type === 'uncheck') {
+              // Vibración más pesada/áspera al quitar check-in
+              navigator.vibrate([40, 35, 62]);
+            }
+          }
+        } catch (e) {}
+
+        // 2. Sonido sintetizado suave (Web Audio API)
+        const ctx = getFeedbackAudioCtx();
+        if (!ctx) return;
+
+        if (type === 'check-day') {
+          // Acorde ascendente alegre de logro (Do5 - Mi5 - Sol5 - Do6)
+          playTone(ctx, 523.25, 0.00, 0.22, 0.11, 'sine');
+          playTone(ctx, 659.25, 0.065, 0.24, 0.11, 'sine');
+          playTone(ctx, 783.99, 0.13, 0.28, 0.12, 'sine');
+          playTone(ctx, 1046.50, 0.19, 0.38, 0.09, 'triangle');
+        } else if (type === 'check-chapter') {
+          // Campanilla corta ascendente y serena (Re5 - La5)
+          playTone(ctx, 587.33, 0.00, 0.17, 0.10, 'sine');
+          playTone(ctx, 880.00, 0.06, 0.25, 0.11, 'sine');
+        } else if (type === 'uncheck') {
+          // Tono breve descendente apagado al desmarcar
+          playTone(ctx, 311.13, 0.00, 0.11, 0.075, 'triangle');
+          playTone(ctx, 220.00, 0.07, 0.15, 0.08, 'triangle');
         }
       }
 
@@ -3302,7 +3231,7 @@ function drawBlueSilverBibleToCanvas(size) {
                 const thematicOrder = getNormalizedThematicOrder(state.thematicOrder);
                 const completedCatCount = thematicOrder.filter(id => getThematicSectionStatus(id, schedule).completed).length;
                 const catBtn = document.querySelector('main [data-action="open-thematic-picker"].pill-chip');
-                if (catBtn) catBtn.textContent = `Categorías (${completedCatCount}/11) ▾`;
+                if (catBtn) catBtn.textContent = `Categorías (${completedCatCount}/10) ▾`;
               }
 
               return true;
@@ -3356,10 +3285,14 @@ function drawBlueSilverBibleToCanvas(size) {
         const wasDone = !!state.completedChapters[key];
         if (wasDone) {
           delete state.completedChapters[key];
+          triggerCheckFeedback('uncheck');
         } else {
           state.completedChapters[key] = true;
           delete state.partialVerses[key];
           recordActivityToday();
+          const activeDayObj = (pinnedTodayIdx !== null && schedule[pinnedTodayIdx]) ? schedule[pinnedTodayIdx] : null;
+          const completedWholeDay = activeDayObj && activeDayObj.passages.some(p => p.bookId === bookId && p.chapter === chapter) && isDayCompleted(activeDayObj);
+          triggerCheckFeedback(completedWholeDay ? 'check-day' : 'check-chapter');
         }
         keepCurrentTodayPinned(schedule);
         saveState();
@@ -3376,10 +3309,12 @@ function drawBlueSilverBibleToCanvas(size) {
         if (v >= maxV) {
           state.completedChapters[key] = true;
           delete state.partialVerses[key];
+          triggerCheckFeedback('check-chapter');
           showToast(`${b.name} ${chapter} completado`);
         } else {
           delete state.completedChapters[key];
           state.partialVerses[key] = v;
+          triggerCheckFeedback('check-chapter');
           showToast(`Guardado hasta ${b.name} ${chapter}:${v}`);
         }
         const schedule = getSchedule();
@@ -3417,7 +3352,10 @@ function drawBlueSilverBibleToCanvas(size) {
         });
         if (!allDone) {
           recordActivityToday();
+          triggerCheckFeedback('check-day');
           showToast(`Día ${dayObj.dayNumber} completado`);
+        } else {
+          triggerCheckFeedback('uncheck');
         }
         keepCurrentTodayPinned(schedule);
         saveState();
@@ -3432,7 +3370,7 @@ function drawBlueSilverBibleToCanvas(size) {
         const firstPending = getFirstPendingIndex(schedule);
         const d = new Date();
         d.setDate(d.getDate() - firstPending);
-        state.startDate = d.toISOString().slice(0, 10);
+        state.startDate = toLocalISODate(d);
         pinnedTodayIdx = null;
         state.selectedDayOffset = 0;
         saveState();
@@ -3457,13 +3395,16 @@ function drawBlueSilverBibleToCanvas(size) {
           showToast('Escribe tu nota antes de guardar');
           return;
         }
+        const validBookId = BOOK_MAP[Number(bookId)] ? Number(bookId) : 40;
+        const maxCh = BOOK_MAP[validBookId].ch;
+        const validChapter = Math.max(1, Math.min(maxCh, parseInt(chapter, 10) || 1));
         const now = new Date().toISOString();
         if (editId) {
           const idx = state.learningNotes.findIndex(n => n.id === editId);
           if (idx !== -1) {
             state.learningNotes[idx] = Object.assign({}, state.learningNotes[idx], {
-              bookId: Number(bookId),
-              chapter: Number(chapter),
+              bookId: validBookId,
+              chapter: validChapter,
               verse: verse ? String(verse).trim() : '',
               text: cleanText,
               updatedAt: now
@@ -3472,8 +3413,8 @@ function drawBlueSilverBibleToCanvas(size) {
         } else {
           state.learningNotes.unshift({
             id: 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            bookId: Number(bookId),
-            chapter: Number(chapter),
+            bookId: validBookId,
+            chapter: validChapter,
             verse: verse ? String(verse).trim() : '',
             text: cleanText,
             createdAt: now,
@@ -3634,7 +3575,22 @@ function drawBlueSilverBibleToCanvas(size) {
               <button type="button" role="switch" aria-checked="${state.showTimer ? 'true' : 'false'}"
                 data-action="toggle-timer-setting" class="m3-switch">
                 <span class="m3-switch-thumb">
-                  ${state.showTimer ? `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
+                  ${state.showTimer ? `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
+                </span>
+              </button>
+            </div>
+
+            <div class="flex-between" style="padding-top:12px; margin-top:12px; border-top:1px solid var(--md-sys-color-outline-variant);">
+              <div style="padding-right:8px;">
+                <div style="font-family:'Roboto',sans-serif;font-weight:700;font-size:13.5px;">Sonido y vibración al marcar</div>
+                <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);margin-top:2px;">
+                  Respuesta táctil y sonido suave al marcar o desmarcar capítulos y días.
+                </div>
+              </div>
+              <button type="button" role="switch" aria-checked="${state.soundAndHaptics !== false ? 'true' : 'false'}"
+                data-action="toggle-feedback-setting" class="m3-switch">
+                <span class="m3-switch-thumb">
+                  ${state.soundAndHaptics !== false ? `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
                 </span>
               </button>
             </div>
@@ -3651,7 +3607,7 @@ function drawBlueSilverBibleToCanvas(size) {
             </p>
             <div class="backup-actions-col">
               <button type="button" data-action="open-backup-export" class="btn-primary">
-                <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>
                   <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -3659,7 +3615,7 @@ function drawBlueSilverBibleToCanvas(size) {
                 Guardar copia de seguridad (Backup)
               </button>
               <button type="button" data-action="open-restore-hub" class="btn-secondary" style="width:100%;">
-                <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="17 8 12 3 7 8"></polyline>
                   <line x1="12" y1="3" x2="12" y2="15"></line>
@@ -3667,7 +3623,7 @@ function drawBlueSilverBibleToCanvas(size) {
                 Recuperar copia de seguridad
               </button>
               <button type="button" data-action="copy-summary" class="btn-secondary" style="width:100%;">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                   <polyline points="14 2 14 8 20 8"></polyline>
                   <line x1="16" y1="13" x2="8" y2="13"></line>
@@ -3677,7 +3633,7 @@ function drawBlueSilverBibleToCanvas(size) {
               </button>
             </div>
             <button type="button" class="guide-link-btn" data-action="open-backup-guide">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
                 <line x1="12" y1="17" x2="12.01" y2="17"></line>
@@ -3688,7 +3644,7 @@ function drawBlueSilverBibleToCanvas(size) {
 
           <div style="margin-top:12px;">
             <button type="button" data-action="open-reset-modal" class="btn-danger-tonal">
-              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
               Reiniciar progreso
             </button>
           </div>
@@ -3721,7 +3677,7 @@ function drawBlueSilverBibleToCanvas(size) {
                   <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">Este capítulo tiene ${maxV} versículos</div>
                 </div>
                 <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
               </div>
 
@@ -3789,7 +3745,7 @@ function drawBlueSilverBibleToCanvas(size) {
                   </div>
                 </div>
                 <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
               </div>
 
@@ -3825,7 +3781,7 @@ function drawBlueSilverBibleToCanvas(size) {
               <div class="modal-header">
                 <h3 class="modal-title">${existing ? 'Editar aprendizaje' : 'Nueva nota de aprendizaje'}</h3>
                 <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
               </div>
 
@@ -3869,7 +3825,7 @@ function drawBlueSilverBibleToCanvas(size) {
               <div class="modal-header">
                 <h3 class="modal-title">¿Reiniciar todo el progreso?</h3>
                 <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
               </div>
               <p style="font-size:13.5px; color:var(--md-sys-color-on-surface-variant); margin:0 0 18px; line-height:1.5;">
@@ -4015,7 +3971,7 @@ function drawBlueSilverBibleToCanvas(size) {
                   <span>${titleText}</span>
                 </h3>
                 <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
               </div>
               ${bodyHtml}
@@ -4053,14 +4009,14 @@ function drawBlueSilverBibleToCanvas(size) {
               <div class="modal-header">
                 <h3 class="modal-title">Guardar Copia de Seguridad</h3>
                 <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
               </div>
 
               ${previewWarn ? `
                 <div class="tutorial-banner amber">
                   <div class="tutorial-icon-circle amber">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
                       <circle cx="12" cy="12" r="10"></circle>
                       <line x1="12" y1="8" x2="12" y2="12"></line>
                       <line x1="12" y1="16" x2="12.01" y2="16"></line>
@@ -4091,7 +4047,7 @@ function drawBlueSilverBibleToCanvas(size) {
 
               <div class="modal-stack-footer" style="margin-top:0; margin-bottom:16px;">
                 <button type="button" class="btn-primary" data-action="execute-backup-download">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                     <polyline points="7 10 12 15 17 10"></polyline>
                     <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -4100,7 +4056,7 @@ function drawBlueSilverBibleToCanvas(size) {
                 </button>
 
                 <button type="button" class="btn-secondary" style="width:100%;" data-action="execute-backup-share">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
                     <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
                   </svg>
@@ -4108,7 +4064,7 @@ function drawBlueSilverBibleToCanvas(size) {
                 </button>
 
                 <button type="button" class="btn-secondary" style="width:100%;" data-action="copy-backup-json">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                   </svg>
@@ -4204,13 +4160,13 @@ function drawBlueSilverBibleToCanvas(size) {
               <div class="modal-header">
                 <h3 class="modal-title">Recuperar Copia de Seguridad</h3>
                 <button type="button" class="icon-btn" data-action="close-modal" aria-label="Cerrar">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
               </div>
 
               <div class="tutorial-banner">
                 <div class="tutorial-icon-circle">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                     <polyline points="17 8 12 3 7 8"></polyline>
                     <line x1="12" y1="3" x2="12" y2="15"></line>
@@ -4222,7 +4178,7 @@ function drawBlueSilverBibleToCanvas(size) {
               </div>
 
               <button type="button" class="btn-primary" data-action="trigger-restore-file">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
                 </svg>
                 Seleccionar archivo de respaldo
@@ -4277,6 +4233,11 @@ function drawBlueSilverBibleToCanvas(size) {
           if (!Array.isArray(normalized.learningNotes)) normalized.learningNotes = [];
           if (!['system', 'light', 'dark'].includes(normalized.theme)) normalized.theme = 'system';
           if (!['hoy', 'plan', 'progreso', 'aprendizaje'].includes(normalized.activeTab)) normalized.activeTab = 'hoy';
+          normalized.thematicOrder = getNormalizedThematicOrder(normalized.thematicOrder);
+          if (normalized.thematicSelection === 'job') normalized.thematicSelection = 'moises';
+          if (!['all', ...DEFAULT_THEMATIC_ORDER].includes(normalized.thematicSelection)) normalized.thematicSelection = 'all';
+          if (!Array.isArray(normalized.celebratedThematicSections)) normalized.celebratedThematicSections = [];
+          normalized.celebratedThematicSections = normalized.celebratedThematicSections.filter(id => id !== 'job');
 
           pendingRestorePayload = normalized;
 
@@ -4298,13 +4259,13 @@ function drawBlueSilverBibleToCanvas(size) {
                 <div class="modal-header">
                   <h3 class="modal-title">Confirmar Recuperación</h3>
                   <button type="button" class="icon-btn" data-action="cancel-restore" aria-label="Cerrar">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                   </button>
                 </div>
 
                 <div class="tutorial-banner amber">
                   <div class="tutorial-icon-circle amber">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                       <polyline points="17 8 12 3 7 8"></polyline>
                       <line x1="12" y1="3" x2="12" y2="15"></line>
@@ -4396,7 +4357,7 @@ function drawBlueSilverBibleToCanvas(size) {
                   ${stats.pct}%
                 </button>
                 <button type="button" class="icon-btn" title="Ajustes" aria-label="Ajustes" data-action="open-settings">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="3"></circle>
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                   </svg>
@@ -4438,28 +4399,38 @@ function drawBlueSilverBibleToCanvas(size) {
                 <button type="button" data-action="onb-profile" data-value="principiante"
                   class="choice-card ${state.profile === 'principiante' ? 'selected' : ''}">
                   <div class="choice-card-head">
-                    <div class="flex-row">
+                    <div class="flex-row" style="align-items:center; gap:10px; min-width:0;">
                       <span style="width:28px;height:28px;flex-shrink:0;">${SEEDLING_SVG}</span>
-                      <span>Lector principiante</span>
+                      <div class="profile-title-wrap">
+                        <span>Lector principiante</span>
+                        <span class="profile-scripture-ref">(1 Pedro 2:2)</span>
+                      </div>
                     </div>
-                    <span class="badge-pill badge-success">12 a 48 meses</span>
                   </div>
-                  <div class="choice-card-desc">
-                    Para empezar o retomar el hábito con calma; marca por versículos o capítulos completos. <strong style="color:var(--md-sys-color-on-surface);">(1 Pedro 2:2)</strong>
+                  <div class="choice-card-desc" style="padding-left:38px;">
+                    Para empezar o retomar el hábito con calma; marca por versículos o capítulos completos.
+                  </div>
+                  <div class="choice-card-footer">
+                    <span class="badge-pill badge-success">12 a 48 meses</span>
                   </div>
                 </button>
 
                 <button type="button" data-action="onb-profile" data-value="experiencia"
                   class="choice-card ${state.profile === 'experiencia' ? 'selected' : ''}">
                   <div class="choice-card-head">
-                    <div class="flex-row">
+                    <div class="flex-row" style="align-items:center; gap:10px; min-width:0;">
                       <span style="width:28px;height:28px;flex-shrink:0;">${TREE_SVG}</span>
-                      <span>Lector con experiencia</span>
+                      <div class="profile-title-wrap">
+                        <span>Lector con experiencia</span>
+                        <span class="profile-scripture-ref">(Hebreos 6:1)</span>
+                      </div>
                     </div>
-                    <span class="badge-pill badge-primary">3 a 12 meses</span>
                   </div>
-                  <div class="choice-card-desc">
-                    Para lectores con hábito constante que prefieren marcar capítulos completos. <strong style="color:var(--md-sys-color-on-surface);">(Hebreos 6:1)</strong>
+                  <div class="choice-card-desc" style="padding-left:38px;">
+                    Para lectores con hábito constante que prefieren marcar capítulos completos.
+                  </div>
+                  <div class="choice-card-footer">
+                    <span class="badge-pill badge-primary">3 a 12 meses</span>
                   </div>
                 </button>
               </div>
@@ -4482,7 +4453,7 @@ function drawBlueSilverBibleToCanvas(size) {
                 ${[
                   { id: 'canonico', title: 'Canónico (Oficial, sbr-S)', desc: 'Orden de Génesis a Apocalipsis.' },
                   { id: 'cronologico', title: 'Cronológico', desc: 'Sigue el orden histórico en que ocurrieron los hechos.' },
-                  { id: 'tematico', title: 'Temático (Categorías)', desc: 'Agrupado en 11 categorías para disfrutar leyendo por temas.' }
+                  { id: 'tematico', title: 'Temático (Categorías)', desc: 'Agrupado en 10 categorías para disfrutar leyendo por temas.' }
                 ].map(m => `
                   <button type="button" data-action="set-mode" data-value="${m.id}"
                     class="choice-card ${state.mode === m.id ? 'selected' : ''}">
@@ -4501,7 +4472,7 @@ function drawBlueSilverBibleToCanvas(size) {
                     `).join('')}
                   </select>
                   <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant); line-height:1.4;">
-                    Tu Día 1 comenzará en este tema. Toda la Biblia (las 11 categorías) se cubrirá dentro de tus ${state.months} meses, y podrás cambiar o alternar temas cuando quieras.
+                    Tu Día 1 comenzará en este tema. Toda la Biblia (las 10 categorías) se cubrirá dentro de tus ${state.months} meses, y podrás cambiar o alternar temas cuando quieras.
                   </div>
                 </div>
               ` : ''}
@@ -4525,9 +4496,9 @@ function drawBlueSilverBibleToCanvas(size) {
       function renderTodayTab() {
         const schedule = getSchedule();
         const firstPendingIdx = getFirstPendingIndex(schedule);
-        const expectedIdx = getExpectedDayIndex(schedule);
-        const currentIdx = Math.max(0, Math.min(schedule.length - 1, firstPendingIdx + (state.selectedDayOffset || 0)));
-        pinnedTodayIdx = currentIdx;
+        const currentIdx = pinnedTodayIdx !== null
+          ? Math.max(0, Math.min(schedule.length - 1, pinnedTodayIdx))
+          : Math.max(0, Math.min(schedule.length - 1, firstPendingIdx + (state.selectedDayOffset || 0)));
         const day = schedule[currentIdx];
         const dayDone = isDayCompleted(day);
 
@@ -4542,11 +4513,6 @@ function drawBlueSilverBibleToCanvas(size) {
 
         const passageTitle = formatPassagesSummary(day.passages);
         const minsEst = estimateMinutes(day.passages);
-        const isBehind = expectedIdx > firstPendingIdx;
-        const isAhead = firstPendingIdx > expectedIdx;
-
-        const profileIcon = state.profile === 'principiante' ? SEEDLING_SVG : TREE_SVG;
-        const profileText = state.profile === 'principiante' ? 'Principiante' : 'Con experiencia';
 
         const timerDisplayVal = timer.mode === 'countdown'
           ? Math.max(0, timer.targetSeconds - timer.elapsedSeconds)
@@ -4568,7 +4534,7 @@ function drawBlueSilverBibleToCanvas(size) {
               <span class="section-eyebrow">${escapeHtml(dateCap)}</span>
               ${state.mode === 'tematico' ? `
                 <button type="button" data-action="open-thematic-picker" class="pill-chip" style="padding:5px 11px; font-size:11.5px; border-color:var(--md-sys-color-primary); color:var(--md-sys-color-primary);">
-                  Categorías (${completedCatCount}/11) ▾
+                  Categorías (${completedCatCount}/10) ▾
                 </button>
               ` : ''}
             </div>
@@ -4610,7 +4576,7 @@ function drawBlueSilverBibleToCanvas(size) {
             <div class="card-hero">
               <div class="day-nav">
                 <button type="button" class="nav-arrow" data-action="day-nav" data-value="-1" ${currentIdx <= 0 ? 'disabled' : ''} aria-label="Día anterior">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
                 </button>
                 <div class="day-nav-center">
                   <div class="tabular-nums" style="font-size:12.5px; font-weight:700; color:var(--md-sys-color-on-surface-variant);">
@@ -4629,7 +4595,7 @@ function drawBlueSilverBibleToCanvas(size) {
                   </div>
                 </div>
                 <button type="button" class="nav-arrow" data-action="day-nav" data-value="1" ${currentIdx >= schedule.length - 1 ? 'disabled' : ''} aria-label="Día siguiente">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
               </div>
 
@@ -4640,10 +4606,10 @@ function drawBlueSilverBibleToCanvas(size) {
                 </div>
               </div>
 
-              <!-- Botón principal "Leer" -->
-              <a ${buildJwLinkAttrs(firstUnfinished.bookId, firstUnfinished.chapter, resumeVerse)} class="btn-primary" style="margin-bottom:16px;">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
-                Leer
+              <!-- Botón principal "Leer ahora" -->
+              <a ${buildJwLinkAttrs(firstUnfinished.bookId, firstUnfinished.chapter, resumeVerse)} class="btn-primary" style="margin-bottom:16px; min-height:50px; font-size:15.5px; gap:10px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; transform:translateY(-0.5px);"><path d="M3.2 5.4 Q7.9 4.3 12 7.2 Q16.1 4.3 20.8 5.4 L22 17.4 Q16.9 16.0 12 19.3 Q7.1 16.0 2 17.4 Z"/><line x1="12" y1="7.2" x2="12" y2="19.3"/></svg>
+                <span>Leer ahora</span>
               </a>
 
               <!-- Capítulos de la sesión -->
@@ -4692,16 +4658,14 @@ function drawBlueSilverBibleToCanvas(size) {
               });
               const curDayKey = `${state.mode}_${state.months}_${day.dayNumber}`;
               const defaultPassage = day.passages[0] || firstUnfinished;
-              if (quickNoteDayKey !== curDayKey || !seenBIds.has(Number(quickNoteBookId))) {
-                quickNoteDayKey = curDayKey;
-                quickNoteBookId = defaultPassage.bookId;
-                quickNoteChapter = defaultPassage.chapter;
-                quickNoteVerse = '';
-                quickNoteOpen = false;
-              }
-              const selBook = BOOK_MAP[Number(quickNoteBookId)] || BOOK_MAP[defaultPassage.bookId];
-              const selCh = Math.max(1, Math.min(selBook ? selBook.ch : 150, Number(quickNoteChapter) || defaultPassage.chapter));
-              const selVerseClean = String(quickNoteVerse || '').trim();
+              const isSameDayContext = (quickNoteDayKey === curDayKey && seenBIds.has(Number(quickNoteBookId)));
+              const activeQuickBookId = isSameDayContext ? Number(quickNoteBookId) : defaultPassage.bookId;
+              const selBook = BOOK_MAP[activeQuickBookId] || BOOK_MAP[defaultPassage.bookId];
+              const rawQuickCh = isSameDayContext ? Number(quickNoteChapter) : defaultPassage.chapter;
+              const selCh = Math.max(1, Math.min(selBook ? selBook.ch : 150, rawQuickCh || defaultPassage.chapter));
+              const activeQuickVerse = isSameDayContext ? String(quickNoteVerse || '') : '';
+              const activeQuickOpen = isSameDayContext ? Boolean(quickNoteOpen) : false;
+              const selVerseClean = activeQuickVerse.trim();
               const refBadgeText = `${selBook ? selBook.name : ''} ${selCh}${selVerseClean ? ':' + selVerseClean : ''}`;
 
               return `
@@ -4709,15 +4673,15 @@ function drawBlueSilverBibleToCanvas(size) {
                   <div class="flex-between" style="margin-bottom:10px; gap:8px;">
                     <div class="flex-row" style="gap:7px; min-width:0; flex-wrap:wrap;">
                       <span style="display:inline-flex; align-items:center; gap:7px; color:var(--amethyst); font-family:'Roboto',sans-serif; font-size:15px; font-weight:700; letter-spacing:-0.005em;">
-                        <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 22 8.5 9 12 3 15.5 9 12 22"/></svg>
+                        <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 22 8.5 9 12 3 15.5 9 12 22"/></svg>
                         <span>Aprendizaje</span>
                       </span>
                       <button type="button" id="quick-ref-toggle-btn" data-action="toggle-quick-ref"
-                        class="quick-ref-pill ${quickNoteOpen ? 'open' : ''}"
-                        aria-expanded="${quickNoteOpen ? 'true' : 'false'}"
+                        class="quick-ref-pill ${activeQuickOpen ? 'open' : ''}"
+                        aria-expanded="${activeQuickOpen ? 'true' : 'false'}"
                         title="Elegir libro, capítulo o versículo">
                         <span id="quick-ref-pill-label" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(refBadgeText)}</span>
-                        <span id="quick-ref-pill-arrow" style="font-size:10px; line-height:1;">${quickNoteOpen ? '▴' : '▾'}</span>
+                        <span id="quick-ref-pill-arrow" style="font-size:10px; line-height:1;">${activeQuickOpen ? '▴' : '▾'}</span>
                       </button>
                     </div>
                     <button type="button" data-action="switch-tab" data-value="aprendizaje"
@@ -4726,7 +4690,7 @@ function drawBlueSilverBibleToCanvas(size) {
                     </button>
                   </div>
 
-                  <div id="quick-ref-drawer" class="quick-ref-drawer" style="display:${quickNoteOpen ? 'block' : 'none'};">
+                  <div id="quick-ref-drawer" class="quick-ref-drawer" style="display:${activeQuickOpen ? 'block' : 'none'};">
                     <div style="display:grid; grid-template-columns:${dayBooks.length > 1 ? '1.35fr 0.75fr 1fr' : '88px 1fr'}; gap:8px;">
                       ${dayBooks.length > 1 ? `
                         <div>
@@ -4745,7 +4709,7 @@ function drawBlueSilverBibleToCanvas(size) {
                       </div>
                       <div>
                         <label for="quick-note-verse" style="display:block; font-size:11px; font-weight:700; color:var(--md-sys-color-on-surface-variant); margin-bottom:4px;">Versículo(s)</label>
-                        <input id="quick-note-verse" type="text" value="${escapeHtml(quickNoteVerse)}" placeholder="Ej. 14 o 1-3"
+                        <input id="quick-note-verse" type="text" value="${escapeHtml(activeQuickVerse)}" placeholder="Ej. 14 o 1-3"
                           data-action="quick-note-verse-input"
                           class="form-control" style="padding:8px 10px; font-size:13px; border-radius:12px;" />
                       </div>
@@ -4768,16 +4732,6 @@ function drawBlueSilverBibleToCanvas(size) {
          ========================================================================= */
       function getSelectedCategoryHeaderInfo(schedule) {
         if (state.thematicSelection === 'all') return null;
-        if (state.thematicSelection === 'profetas_juntados') {
-          const days = schedule.filter(d => d.sectionId === 'profetas' || d.sectionId === 'otros_apostoles');
-          const doneDays = days.filter(d => isDayCompleted(d)).length;
-          return { title: 'Todos los Profetas', color: '#284168', subtitle: `${doneDays}/${days.length} días completados` };
-        }
-        if (state.thematicSelection === 'cartas_juntadas') {
-          const days = schedule.filter(d => d.sectionId === 'pablo' || d.sectionId === 'otros_apostoles');
-          const doneDays = days.filter(d => isDayCompleted(d)).length;
-          return { title: 'Todas las Cartas', color: '#3A5E98', subtitle: `${doneDays}/${days.length} días completados` };
-        }
         const st = getThematicSectionStatus(state.thematicSelection, schedule);
         return {
           title: st.title,
@@ -4792,13 +4746,7 @@ function drawBlueSilverBibleToCanvas(size) {
         let list = schedule.map((d, idx) => ({ d, idx }));
 
         if (state.thematicSelection !== 'all') {
-          if (state.thematicSelection === 'profetas_juntados') {
-            list = list.filter(x => x.d.sectionId === 'profetas' || x.d.sectionId === 'otros_apostoles');
-          } else if (state.thematicSelection === 'cartas_juntadas') {
-            list = list.filter(x => x.d.sectionId === 'pablo' || x.d.sectionId === 'otros_apostoles');
-          } else {
-            list = list.filter(x => x.d.sectionId === state.thematicSelection);
-          }
+          list = list.filter(x => x.d.sectionId === state.thematicSelection);
         }
 
         if (state.planFilter === 'pendientes') list = list.filter(x => !isDayCompleted(x.d));
@@ -4833,18 +4781,17 @@ function drawBlueSilverBibleToCanvas(size) {
 
         const shown = list.slice(0, 120);
         if (!shown.length) {
-          return `${stickyBannerHtml}<div class="card empty-state results-fade">No se encontraron sesiones con ese filtro.</div>`;
+          return `${stickyBannerHtml}<div class="card empty-state">No se encontraron sesiones con ese filtro.</div>`;
         }
 
         return `
           ${stickyBannerHtml}
-          <div class="results-fade">
+          <div>
             <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant); font-weight:500; margin-bottom:10px;">
               Mostrando ${shown.length} de ${list.length} sesiones (${state.months} meses)
             </div>
             ${shown.map(({ d, idx }) => {
               const done = isDayCompleted(d);
-              const firstP = d.passages[0];
               return `
                 <div class="session-item ${done ? 'done-row' : ''}" data-session-idx="${idx}">
                   <button type="button" class="session-main-btn" data-action="jump-day" data-value="${idx}">
@@ -4855,12 +4802,9 @@ function drawBlueSilverBibleToCanvas(size) {
                       ${escapeHtml(formatPassagesSummary(d.passages))}
                     </div>
                   </button>
-                  <div class="flex-row" style="gap:7px; flex-shrink:0;">
-                    <a ${buildJwLinkAttrs(firstP.bookId, firstP.chapter, firstP.vStart)} class="badge-pill badge-primary" style="padding:7px 11px;">JW</a>
-                    <button type="button" class="session-check-box ${done ? 'done' : ''}" data-action="complete-day" data-value="${idx}" aria-label="Marcar día ${d.dayNumber}">
-                      ${done ? '✓' : ''}
-                    </button>
-                  </div>
+                  <button type="button" class="session-check-box ${done ? 'done' : ''}" data-action="complete-day" data-value="${idx}" aria-label="Marcar día ${d.dayNumber}">
+                    ${done ? '✓' : ''}
+                  </button>
                 </div>
               `;
             }).join('')}
@@ -4930,9 +4874,7 @@ function drawBlueSilverBibleToCanvas(size) {
             ` : ''}
             ${[
               { id: 'all', title: 'Todos los temas' },
-              ...orderedSections.map(s => ({ id: s.id, title: s.title })),
-              { id: 'profetas_juntados', title: 'Todos los Profetas' },
-              { id: 'cartas_juntadas', title: 'Todas las Cartas' }
+              ...orderedSections.map(s => ({ id: s.id, title: s.title }))
             ].map(t => `
               <button type="button" data-action="set-thematic" data-value="${t.id}"
                 class="pill-chip ${state.thematicSelection === t.id ? 'active' : ''}">
@@ -5003,7 +4945,7 @@ function drawBlueSilverBibleToCanvas(size) {
         for (let i = 6; i >= 0; i--) {
           const d = new Date();
           d.setDate(d.getDate() - i);
-          const iso = d.toISOString().slice(0, 10);
+          const iso = toLocalISODate(d);
           last7.push({
             iso,
             letter: dayLetters[d.getDay()],
@@ -5087,9 +5029,9 @@ function drawBlueSilverBibleToCanvas(size) {
               </div>
             </div>
 
-            <!-- 11 Secciones Oficiales (sbr-S) -->
+            <!-- 10 Categorías Temáticas / Secciones -->
             <div class="card">
-              <div class="section-eyebrow" style="margin-bottom:14px;">Secciones oficiales (sbr-S)</div>
+              <div class="section-eyebrow" style="margin-bottom:14px;">Categorías temáticas (10)</div>
               <div class="stack-10" style="gap:13px;">
                 ${CANONICAL_SECTIONS.map(sec => {
                   let totalSec = 0, doneSec = 0;
@@ -5166,21 +5108,21 @@ function drawBlueSilverBibleToCanvas(size) {
               <div class="flex-row" style="justify-content:flex-end; gap:8px; padding-top:10px; border-top:1px solid var(--md-sys-color-outline-variant);">
                 <button type="button" data-action="copy-single-note" data-id="${escapeHtml(n.id)}" title="Copiar texto" aria-label="Copiar texto"
                   style="width:36px; height:36px; border-radius:9999px; border:none; background:var(--md-sys-color-primary-container); color:var(--md-sys-color-on-primary-container); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0;">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                   </svg>
                 </button>
                 <button type="button" data-action="edit-note" data-id="${escapeHtml(n.id)}" title="Editar" aria-label="Editar"
                   style="width:36px; height:36px; border-radius:9999px; border:none; background:var(--md-sys-color-surface-container-high); color:var(--md-sys-color-on-surface); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0;">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 20h9"></path>
                     <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
                   </svg>
                 </button>
                 <button type="button" data-action="delete-note" data-id="${escapeHtml(n.id)}" title="Eliminar" aria-label="Eliminar"
                   style="width:36px; height:36px; border-radius:9999px; border:none; background:var(--md-sys-color-error-container); color:var(--md-sys-color-on-error-container); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0;">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="3 6 5 6 21 6"></polyline>
                     <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"></path>
                     <path d="M10 11v6M14 11v6"></path>
@@ -5205,7 +5147,7 @@ function drawBlueSilverBibleToCanvas(size) {
             <div class="flex-between" style="margin-bottom:14px;">
               <div class="flex-row" style="gap:10px;">
                 <div style="width:42px; height:42px; border-radius:16px; background:var(--amethyst-container); color:var(--amethyst); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 22 8.5 9 12 3 15.5 9 12 22"/></svg>
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 22 8.5 9 12 3 15.5 9 12 22"/></svg>
                 </div>
                 <div>
                   <h2 style="margin:0; font-size:22px; font-weight:700; letter-spacing:-0.02em;">Aprendizaje</h2>
@@ -5259,22 +5201,22 @@ function drawBlueSilverBibleToCanvas(size) {
           {
             id: 'hoy',
             label: 'Hoy',
-            icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.0 2.3 C10.1 2.8 12.2 3.9 13.5 6.1 C14.8 4.1 17.2 4.5 20.2 5.2 L23.2 8.0 L18.4 20.6 L11.7 18.5 L11.4 19.1 L8.0 18.3 L7.7 17.5 L0.8 15.4 L2.3 12.0 Z"/><path d="M2.3 12.0 C5.4 12.5 7.7 13.8 9.3 16.3 C10.8 13.8 13.2 14.5 16.3 15.6 L20.2 5.2"/><path d="M13.5 6.1 L9.3 16.3"/></svg>`
+            icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 5.4 Q7.9 4.3 12 7.2 Q16.1 4.3 20.8 5.4 L22 17.4 Q16.9 16.0 12 19.3 Q7.1 16.0 2 17.4 Z"/><line x1="12" y1="7.2" x2="12" y2="19.3"/></svg>`
           },
           {
             id: 'plan',
             label: 'Plan',
-            icon: `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`
+            icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><line x1="16" y1="2.5" x2="16" y2="6.2"/><line x1="8" y1="2.5" x2="8" y2="6.2"/><line x1="3.5" y1="9.8" x2="20.5" y2="9.8"/></svg>`
           },
           {
             id: 'progreso',
             label: 'Progreso',
-            icon: `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`
+            icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="19.5" x2="6" y2="13"/><line x1="12" y1="19.5" x2="12" y2="4.5"/><line x1="18" y1="19.5" x2="18" y2="9.5"/></svg>`
           },
           {
             id: 'aprendizaje',
             label: 'Aprendizaje',
-            icon: `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 22 8.5 9 12 3 15.5 9 12 22"/></svg>`
+            icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6.2 4 17.8 4 21.5 9.5 12 20.5 2.5 9.5 6.2 4"/><line x1="2.5" y1="9.5" x2="21.5" y2="9.5"/><polyline points="12 20.5 8.6 9.5 12 4 15.4 9.5 12 20.5"/></svg>`
           }
         ];
 
@@ -5397,7 +5339,6 @@ function drawBlueSilverBibleToCanvas(size) {
             break;
           case 'move-thematic-order':
             moveThematicOrder(target.dataset.sec, Number(target.dataset.delta));
-            openThematicPickerModal();
             break;
           case 'choose-thematic-active':
             closeModal();
@@ -5444,10 +5385,12 @@ function drawBlueSilverBibleToCanvas(size) {
               const idx = state.activityDates.indexOf(isoDate);
               if (idx !== -1) {
                 state.activityDates.splice(idx, 1);
+                triggerCheckFeedback('uncheck');
                 showToast(`Check-in quitado (${isoDate})`);
               } else {
                 state.activityDates.push(isoDate);
                 state.activityDates.sort();
+                triggerCheckFeedback('check-chapter');
                 showToast(`Check-in marcado (${isoDate})`);
               }
               saveState();
@@ -5500,6 +5443,22 @@ function drawBlueSilverBibleToCanvas(size) {
             completeDay(Number(val));
             break;
           case 'toggle-quick-ref': {
+            const schedule = getSchedule();
+            const curIdx = pinnedTodayIdx !== null
+              ? Math.max(0, Math.min(schedule.length - 1, pinnedTodayIdx))
+              : Math.max(0, Math.min(schedule.length - 1, getFirstPendingIndex(schedule) + (state.selectedDayOffset || 0)));
+            const day = schedule[curIdx];
+            if (day) {
+              const curDayKey = `${state.mode}_${state.months}_${day.dayNumber}`;
+              const seenBIds = new Set(day.passages.map(p => p.bookId));
+              if (quickNoteDayKey !== curDayKey || !seenBIds.has(Number(quickNoteBookId))) {
+                quickNoteDayKey = curDayKey;
+                quickNoteBookId = day.passages[0].bookId;
+                quickNoteChapter = day.passages[0].chapter;
+                quickNoteVerse = '';
+                quickNoteOpen = false;
+              }
+            }
             quickNoteOpen = !quickNoteOpen;
             const drawer = document.getElementById('quick-ref-drawer');
             const btn = document.getElementById('quick-ref-toggle-btn');
@@ -5513,11 +5472,17 @@ function drawBlueSilverBibleToCanvas(size) {
             break;
           }
           case 'save-quick-note': {
+            const schedule = getSchedule();
+            const curIdx = pinnedTodayIdx !== null
+              ? Math.max(0, Math.min(schedule.length - 1, pinnedTodayIdx))
+              : Math.max(0, Math.min(schedule.length - 1, getFirstPendingIndex(schedule) + (state.selectedDayOffset || 0)));
+            const day = schedule[curIdx];
+            const fallbackPassage = day && day.passages[0] ? day.passages[0] : { bookId: 40, chapter: 1 };
             const ta = document.getElementById('quick-note-input');
             const bookSel = document.getElementById('quick-note-book');
             const chEl = document.getElementById('quick-note-ch');
             const vEl = document.getElementById('quick-note-verse');
-            const bId = bookSel ? Number(bookSel.value) : Number(quickNoteBookId);
+            const bId = bookSel ? Number(bookSel.value) : (Number(quickNoteBookId) || fallbackPassage.bookId);
             const b = BOOK_MAP[bId];
             const maxCh = b ? b.ch : 150;
             const rawCh = chEl ? parseInt(chEl.value, 10) : Number(quickNoteChapter);
@@ -5670,6 +5635,12 @@ ${String(note.text || '')}`;
             render();
             if (isSettingsOpen()) renderSettingsBody();
             break;
+          case 'toggle-feedback-setting':
+            state.soundAndHaptics = !(state.soundAndHaptics !== false);
+            saveState();
+            if (state.soundAndHaptics) triggerCheckFeedback('check-chapter');
+            if (isSettingsOpen()) renderSettingsBody();
+            break;
           case 'open-backup-export':
             openBackupExportModal();
             break;
@@ -5800,8 +5771,15 @@ ${String(note.text || '')}`;
           if (action === 'sync-verse-num' && rng) rng.value = v;
           if (hint) hint.textContent = `de ${maxV} versículos (retomarás en v. ${Math.min(maxV, v + 1)})`;
         } else if (action === 'validate-quick-ch') {
+          const schedule = getSchedule();
+          const curIdx = pinnedTodayIdx !== null
+            ? Math.max(0, Math.min(schedule.length - 1, pinnedTodayIdx))
+            : Math.max(0, Math.min(schedule.length - 1, getFirstPendingIndex(schedule) + (state.selectedDayOffset || 0)));
+          const day = schedule[curIdx];
+          if (day) quickNoteDayKey = `${state.mode}_${state.months}_${day.dayNumber}`;
           const bookSel = document.getElementById('quick-note-book');
-          const bId = bookSel ? Number(bookSel.value) : Number(quickNoteBookId);
+          const bId = bookSel ? Number(bookSel.value) : (Number(quickNoteBookId) || (day && day.passages[0] ? day.passages[0].bookId : 40));
+          quickNoteBookId = bId;
           const b = BOOK_MAP[bId];
           const maxCh = b ? b.ch : 150;
           let valNum = parseInt(target.value, 10);
@@ -5819,9 +5797,16 @@ ${String(note.text || '')}`;
             lbl.textContent = `${b.name} ${quickNoteChapter || 1}${vClean ? ':' + vClean : ''}`;
           }
         } else if (action === 'quick-note-verse-input') {
+          const schedule = getSchedule();
+          const curIdx = pinnedTodayIdx !== null
+            ? Math.max(0, Math.min(schedule.length - 1, pinnedTodayIdx))
+            : Math.max(0, Math.min(schedule.length - 1, getFirstPendingIndex(schedule) + (state.selectedDayOffset || 0)));
+          const day = schedule[curIdx];
+          if (day) quickNoteDayKey = `${state.mode}_${state.months}_${day.dayNumber}`;
           quickNoteVerse = target.value;
           const bookSel = document.getElementById('quick-note-book');
-          const bId = bookSel ? Number(bookSel.value) : Number(quickNoteBookId);
+          const bId = bookSel ? Number(bookSel.value) : (Number(quickNoteBookId) || (day && day.passages[0] ? day.passages[0].bookId : 40));
+          quickNoteBookId = bId;
           const b = BOOK_MAP[bId];
           const lbl = document.getElementById('quick-ref-pill-label');
           if (lbl && b) {
@@ -5872,6 +5857,7 @@ ${String(note.text || '')}`;
             ? Math.max(0, Math.min(schedule.length - 1, pinnedTodayIdx))
             : Math.max(0, Math.min(schedule.length - 1, getFirstPendingIndex(schedule) + (state.selectedDayOffset || 0)));
           const day = schedule[curIdx];
+          if (day) quickNoteDayKey = `${state.mode}_${state.months}_${day.dayNumber}`;
           const matchingPassage = day ? day.passages.find(p => p.bookId === newBId) : null;
           const nextCh = matchingPassage ? matchingPassage.chapter : 1;
           quickNoteChapter = nextCh;
