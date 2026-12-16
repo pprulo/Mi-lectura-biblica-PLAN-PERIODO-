@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Mi Lectura Bíblica</title>
+  <title>Mi lectura bíblica</title>
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F8FC" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C131D" />
   <meta name="theme-color" id="meta-theme-color" content="#F5F8FC" />
   <meta name="color-scheme" content="light dark" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -161,14 +163,22 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
       margin: 0;
       padding: 0;
       min-height: 100%;
+      background-color: #F5F8FC;
+    }
+
+    html.dark {
+      background-color: #0C131D;
     }
 
     body {
-      background-color: var(--md-sys-color-background);
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #F5F8FC;
       color: var(--md-sys-color-on-surface);
       font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 15px;
@@ -176,6 +186,10 @@
       overflow-x: hidden;
       padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px));
       transition: background-color 0.25s var(--standard-easing), color 0.25s var(--standard-easing);
+    }
+
+    html.dark body {
+      background-color: #0C131D;
     }
 
     h1, h2, h3, .app-greeting, .day-nav-center, .modal-title, .hero-passage, .stat-big, .timer-digits, .card-title {
@@ -1179,12 +1193,19 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: 0;
-      height: calc(78px + env(safe-area-inset-bottom, 0px));
-      background: var(--md-sys-color-background);
+      bottom: -2px;
+      height: calc(82px + env(safe-area-inset-bottom, 0px));
+      background-color: #F5F8FC;
+      border: none;
+      margin: 0;
+      padding: 0;
       z-index: 25;
       pointer-events: none;
       transition: background-color 0.25s var(--standard-easing);
+    }
+
+    html.dark .bottom-nav-backdrop {
+      background-color: #0C131D;
     }
 
     .bottom-nav {
@@ -1912,6 +1933,7 @@ function drawBlueSilverBibleToCanvas(size) {
         }
       }
 
+      let currentManifestBlobUrl = '';
       function initPwaIconsAndManifest() {
         try {
           const png180 = drawBlueSilverBibleToCanvas(180);
@@ -1925,14 +1947,15 @@ function drawBlueSilverBibleToCanvas(size) {
           if (fav) fav.href = png192;
           if (apple) apple.href = png180 || png512;
 
+          const themeHex = getEffectiveTheme() === 'dark' ? '#0C131D' : '#F5F8FC';
           const manifest = {
             name: 'Mi Lectura Bíblica',
             short_name: 'Lectura Bíblica',
             description: 'Plan de lectura bíblica Canónico, Cronológico y Temático con seguimiento por capítulos y versículos.',
             start_url: './',
             display: 'standalone',
-            background_color: getEffectiveTheme() === 'dark' ? '#0C131D' : '#F5F8FC',
-            theme_color: getEffectiveTheme() === 'dark' ? '#0C131D' : '#F5F8FC',
+            background_color: themeHex,
+            theme_color: themeHex,
             icons: [
               { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
               { src: png512 || png192, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
@@ -1940,8 +1963,12 @@ function drawBlueSilverBibleToCanvas(size) {
           };
 
           if (man && typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+            if (currentManifestBlobUrl) {
+              try { URL.revokeObjectURL(currentManifestBlobUrl); } catch (e) {}
+            }
             const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-            man.href = URL.createObjectURL(blob);
+            currentManifestBlobUrl = URL.createObjectURL(blob);
+            man.href = currentManifestBlobUrl;
           }
         } catch (e) {}
       }
@@ -2434,6 +2461,11 @@ function drawBlueSilverBibleToCanvas(size) {
           document.documentElement.classList.toggle('dark', eff === 'dark');
           document.documentElement.style.backgroundColor = bg;
           if (document.body) document.body.style.backgroundColor = bg;
+          const backdrop = document.querySelector('.bottom-nav-backdrop');
+          if (backdrop) backdrop.style.backgroundColor = bg;
+          document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
+            m.setAttribute('content', bg);
+          });
           const meta = document.getElementById('meta-theme-color');
           if (meta) meta.setAttribute('content', bg);
           const appleStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
@@ -2579,16 +2611,37 @@ function drawBlueSilverBibleToCanvas(size) {
         return idx === -1 ? schedule.length - 1 : idx;
       }
 
-      function getExpectedDayIndex(schedule) {
+      function getCalendarDayIndex(schedule) {
         try {
-          const start = new Date(state.startDate + 'T00:00:00');
+          if (!state.startDate) return 0;
+          const parts = String(state.startDate).split('-').map(Number);
+          if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) return 0;
+          const start = new Date(parts[0], parts[1] - 1, parts[2]);
           const now = new Date();
           const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-          const diffDays = Math.floor((today - start) / 86400000);
+          const diffDays = Math.round((today - start) / 86400000);
           return Math.max(0, Math.min(schedule.length - 1, diffDays));
         } catch (e) {
           return 0;
         }
+      }
+
+      function getTodayAnchorIndex(schedule) {
+        const calIdx = getCalendarDayIndex(schedule);
+        if (schedule[calIdx] && !isDayCompleted(schedule[calIdx])) {
+          return calIdx;
+        }
+        const nextFromCal = schedule.findIndex((d, i) => i >= calIdx && !isDayCompleted(d));
+        if (nextFromCal !== -1) return nextFromCal;
+        return getFirstPendingIndex(schedule);
+      }
+
+      function getActiveTodayIndex(schedule) {
+        if (pinnedTodayIdx !== null) {
+          return Math.max(0, Math.min(schedule.length - 1, pinnedTodayIdx));
+        }
+        const anchor = getTodayAnchorIndex(schedule);
+        return Math.max(0, Math.min(schedule.length - 1, anchor + (state.selectedDayOffset || 0)));
       }
 
       function getThematicSectionStatus(sectionId, schedule) {
@@ -2633,9 +2686,10 @@ function drawBlueSilverBibleToCanvas(size) {
 
         if (resetStartFromHere) {
           const updatedSchedule = getSchedule();
-          const firstPending = getFirstPendingIndex(updatedSchedule);
+          const secIdx = updatedSchedule.findIndex(d => d.sectionId === sectionId && !isDayCompleted(d));
+          const targetIdx = secIdx !== -1 ? secIdx : getFirstPendingIndex(updatedSchedule);
           const d = new Date();
-          d.setDate(d.getDate() - firstPending);
+          d.setDate(d.getDate() - targetIdx);
           state.startDate = toLocalISODate(d);
         }
 
@@ -2683,8 +2737,8 @@ function drawBlueSilverBibleToCanvas(size) {
       function openThematicPickerModal() {
         const schedule = getSchedule();
         const order = getNormalizedThematicOrder(state.thematicOrder);
-        const firstPendingIdx = getFirstPendingIndex(schedule);
-        const activeSecId = schedule[firstPendingIdx] ? schedule[firstPendingIdx].sectionId : order[0];
+        const currentTodayIdx = getActiveTodayIndex(schedule);
+        const activeSecId = schedule[currentTodayIdx] ? schedule[currentTodayIdx].sectionId : order[0];
 
         const rowsHtml = order.map((secId, idx) => {
           const st = getThematicSectionStatus(secId, schedule);
@@ -3152,10 +3206,7 @@ function drawBlueSilverBibleToCanvas(size) {
 
           // 4. Si estamos en Hoy, actualizar filas de capítulos y botón de completar día en su sitio
           if (state.activeTab === 'hoy') {
-            const firstPendingIdx = getFirstPendingIndex(schedule);
-            const currentIdx = pinnedTodayIdx !== null
-              ? Math.max(0, Math.min(schedule.length - 1, pinnedTodayIdx))
-              : Math.max(0, Math.min(schedule.length - 1, firstPendingIdx + (state.selectedDayOffset || 0)));
+            const currentIdx = getActiveTodayIndex(schedule);
             const day = schedule[currentIdx];
             if (!day) return false;
             const dayDone = isDayCompleted(day);
@@ -3269,16 +3320,15 @@ function drawBlueSilverBibleToCanvas(size) {
 
       function keepCurrentTodayPinned(schedule) {
         if (state.activeTab === 'hoy' && pinnedTodayIdx !== null) {
-          const newFirstPending = getFirstPendingIndex(schedule);
-          state.selectedDayOffset = pinnedTodayIdx - newFirstPending;
+          const newAnchor = getTodayAnchorIndex(schedule);
+          state.selectedDayOffset = pinnedTodayIdx - newAnchor;
         }
       }
 
       function toggleChapterComplete(bookId, chapter) {
         const schedule = getSchedule();
         if (state.activeTab === 'hoy' && pinnedTodayIdx === null) {
-          const fp = getFirstPendingIndex(schedule);
-          pinnedTodayIdx = Math.max(0, Math.min(schedule.length - 1, fp + (state.selectedDayOffset || 0)));
+          pinnedTodayIdx = getActiveTodayIndex(schedule);
         }
         const key = chapKey(bookId, chapter);
         const secObj = CANONICAL_SECTIONS.find(s => s.books.includes(Number(bookId)));
@@ -3319,8 +3369,7 @@ function drawBlueSilverBibleToCanvas(size) {
         }
         const schedule = getSchedule();
         if (state.activeTab === 'hoy' && pinnedTodayIdx === null) {
-          const fp = getFirstPendingIndex(schedule);
-          pinnedTodayIdx = Math.max(0, Math.min(schedule.length - 1, fp + (state.selectedDayOffset || 0)));
+          pinnedTodayIdx = getActiveTodayIndex(schedule);
         }
         recordActivityToday();
         keepCurrentTodayPinned(schedule);
@@ -3367,9 +3416,9 @@ function drawBlueSilverBibleToCanvas(size) {
 
       function readjustPaceFromToday() {
         const schedule = getSchedule();
-        const firstPending = getFirstPendingIndex(schedule);
+        const targetIdx = getFirstPendingIndex(schedule);
         const d = new Date();
-        d.setDate(d.getDate() - firstPending);
+        d.setDate(d.getDate() - targetIdx);
         state.startDate = toLocalISODate(d);
         pinnedTodayIdx = null;
         state.selectedDayOffset = 0;
@@ -4320,6 +4369,10 @@ function drawBlueSilverBibleToCanvas(size) {
         if (!pendingRestorePayload) return;
         state = pendingRestorePayload;
         pendingRestorePayload = null;
+        cachedSchedule = null;
+        cachedScheduleKey = '';
+        pinnedTodayIdx = null;
+        state.selectedDayOffset = 0;
         saveState();
         applyTheme();
         closeModal();
@@ -4495,10 +4548,7 @@ function drawBlueSilverBibleToCanvas(size) {
          ========================================================================= */
       function renderTodayTab() {
         const schedule = getSchedule();
-        const firstPendingIdx = getFirstPendingIndex(schedule);
-        const currentIdx = pinnedTodayIdx !== null
-          ? Math.max(0, Math.min(schedule.length - 1, pinnedTodayIdx))
-          : Math.max(0, Math.min(schedule.length - 1, firstPendingIdx + (state.selectedDayOffset || 0)));
+        const currentIdx = getActiveTodayIndex(schedule);
         const day = schedule[currentIdx];
         const dayDone = isDayCompleted(day);
 
@@ -4522,11 +4572,7 @@ function drawBlueSilverBibleToCanvas(size) {
         const completedCatCount = state.mode === 'tematico'
           ? thematicOrder.filter(id => getThematicSectionStatus(id, schedule).completed).length
           : 0;
-        const navContextLabel = state.selectedDayOffset === 0
-          ? 'Hoy'
-          : (state.selectedDayOffset < 0
-              ? 'Anterior'
-              : (state.mode === 'tematico' ? 'Otro tema' : 'Adelanto'));
+
 
         return `
           <main class="container view-animate">
@@ -4580,9 +4626,9 @@ function drawBlueSilverBibleToCanvas(size) {
                 </button>
                 <div class="day-nav-center">
                   <div class="tabular-nums" style="font-size:12.5px; font-weight:700; color:var(--md-sys-color-on-surface-variant);">
-                    Día ${day.dayNumber} de ${schedule.length} · ${navContextLabel}
+                    Sesión ${day.dayNumber} / ${schedule.length}
                   </div>
-                  <div style="margin-top:4px;">
+                  <div style="margin-top:5px;">
                     ${state.mode === 'tematico' ? `
                       <button type="button" data-action="open-thematic-picker" class="badge-pill" style="border:none; cursor:pointer; background:${day.color}; color:#FFFFFF; max-width:230px; overflow:hidden; text-overflow:ellipsis;" title="Cambiar o reordenar tema">
                         ${escapeHtml(day.sectionTitle)} ▾
@@ -5265,6 +5311,10 @@ function drawBlueSilverBibleToCanvas(size) {
           }
 
           app.innerHTML = renderTopHeader() + content + renderBottomNav();
+          const backdrop = document.querySelector('.bottom-nav-backdrop');
+          if (backdrop) {
+            backdrop.style.backgroundColor = getEffectiveTheme() === 'dark' ? '#0C131D' : '#F5F8FC';
+          }
         } catch (err) {
           const app = document.getElementById('app');
           if (app) {
@@ -5320,6 +5370,10 @@ function drawBlueSilverBibleToCanvas(size) {
             break;
           case 'set-months':
             state.months = Number(val);
+            cachedSchedule = null;
+            cachedScheduleKey = '';
+            pinnedTodayIdx = null;
+            state.selectedDayOffset = 0;
             saveState();
             render();
             if (isSettingsOpen()) renderSettingsBody();
@@ -5444,9 +5498,7 @@ function drawBlueSilverBibleToCanvas(size) {
             break;
           case 'toggle-quick-ref': {
             const schedule = getSchedule();
-            const curIdx = pinnedTodayIdx !== null
-              ? Math.max(0, Math.min(schedule.length - 1, pinnedTodayIdx))
-              : Math.max(0, Math.min(schedule.length - 1, getFirstPendingIndex(schedule) + (state.selectedDayOffset || 0)));
+            const curIdx = getActiveTodayIndex(schedule);
             const day = schedule[curIdx];
             if (day) {
               const curDayKey = `${state.mode}_${state.months}_${day.dayNumber}`;
@@ -5473,9 +5525,7 @@ function drawBlueSilverBibleToCanvas(size) {
           }
           case 'save-quick-note': {
             const schedule = getSchedule();
-            const curIdx = pinnedTodayIdx !== null
-              ? Math.max(0, Math.min(schedule.length - 1, pinnedTodayIdx))
-              : Math.max(0, Math.min(schedule.length - 1, getFirstPendingIndex(schedule) + (state.selectedDayOffset || 0)));
+            const curIdx = getActiveTodayIndex(schedule);
             const day = schedule[curIdx];
             const fallbackPassage = day && day.passages[0] ? day.passages[0] : { bookId: 40, chapter: 1 };
             const ta = document.getElementById('quick-note-input');
@@ -5543,7 +5593,7 @@ function drawBlueSilverBibleToCanvas(size) {
           case 'jump-day': {
             pinnedTodayIdx = null;
             const schedule = getSchedule();
-            const baseIdx = getFirstPendingIndex(schedule);
+            const baseIdx = getTodayAnchorIndex(schedule);
             state.selectedDayOffset = Number(val) - baseIdx;
             state.activeTab = 'hoy';
             saveState();
@@ -5772,9 +5822,7 @@ ${String(note.text || '')}`;
           if (hint) hint.textContent = `de ${maxV} versículos (retomarás en v. ${Math.min(maxV, v + 1)})`;
         } else if (action === 'validate-quick-ch') {
           const schedule = getSchedule();
-          const curIdx = pinnedTodayIdx !== null
-            ? Math.max(0, Math.min(schedule.length - 1, pinnedTodayIdx))
-            : Math.max(0, Math.min(schedule.length - 1, getFirstPendingIndex(schedule) + (state.selectedDayOffset || 0)));
+          const curIdx = getActiveTodayIndex(schedule);
           const day = schedule[curIdx];
           if (day) quickNoteDayKey = `${state.mode}_${state.months}_${day.dayNumber}`;
           const bookSel = document.getElementById('quick-note-book');
@@ -5798,9 +5846,7 @@ ${String(note.text || '')}`;
           }
         } else if (action === 'quick-note-verse-input') {
           const schedule = getSchedule();
-          const curIdx = pinnedTodayIdx !== null
-            ? Math.max(0, Math.min(schedule.length - 1, pinnedTodayIdx))
-            : Math.max(0, Math.min(schedule.length - 1, getFirstPendingIndex(schedule) + (state.selectedDayOffset || 0)));
+          const curIdx = getActiveTodayIndex(schedule);
           const day = schedule[curIdx];
           if (day) quickNoteDayKey = `${state.mode}_${state.months}_${day.dayNumber}`;
           quickNoteVerse = target.value;
@@ -5844,6 +5890,8 @@ ${String(note.text || '')}`;
         const action = target.dataset ? target.dataset.action : null;
         if (action === 'set-start-date') {
           state.startDate = target.value;
+          pinnedTodayIdx = null;
+          state.selectedDayOffset = 0;
           saveState();
           render();
         } else if (action === 'set-thematic-start') {
@@ -5853,9 +5901,7 @@ ${String(note.text || '')}`;
           quickNoteBookId = newBId;
           const b = BOOK_MAP[newBId];
           const schedule = getSchedule();
-          const curIdx = pinnedTodayIdx !== null
-            ? Math.max(0, Math.min(schedule.length - 1, pinnedTodayIdx))
-            : Math.max(0, Math.min(schedule.length - 1, getFirstPendingIndex(schedule) + (state.selectedDayOffset || 0)));
+          const curIdx = getActiveTodayIndex(schedule);
           const day = schedule[curIdx];
           if (day) quickNoteDayKey = `${state.mode}_${state.months}_${day.dayNumber}`;
           const matchingPassage = day ? day.passages.find(p => p.bookId === newBId) : null;
