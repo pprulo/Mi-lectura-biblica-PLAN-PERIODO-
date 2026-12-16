@@ -6,6 +6,24 @@
   <title>Mi lectura bíblica</title>
   <meta name="theme-color" id="meta-theme-color" content="#F5F8FC" />
   <meta name="color-scheme" id="meta-color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('mi_lectura_biblica_v3') || localStorage.getItem('mi_lectura_biblica_v2');
+        var saved = raw ? JSON.parse(raw).theme : 'system';
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = saved === 'dark' || (saved !== 'light' && sysDark);
+        var bg = isDark ? '#0C131D' : '#F5F8FC';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        document.documentElement.style.backgroundColor = bg;
+        var mt = document.getElementById('meta-theme-color');
+        if (mt) mt.setAttribute('content', bg);
+        var mc = document.getElementById('meta-color-scheme');
+        if (mc) mc.setAttribute('content', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -165,6 +183,7 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
+      min-height: 100dvh;
       background-color: #F5F8FC;
     }
 
@@ -176,6 +195,7 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
+      min-height: 100dvh;
       background-color: #F5F8FC;
       color: var(--md-sys-color-on-surface);
       font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -1192,14 +1212,18 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: calc(78px + env(safe-area-inset-bottom, 0px));
-      background-color: var(--md-sys-color-background);
+      height: calc(82px + env(safe-area-inset-bottom, 0px));
+      background-color: #F5F8FC;
       border: none;
       margin: 0;
       padding: 0;
       z-index: 25;
       pointer-events: none;
       transition: background-color 0.25s var(--standard-easing);
+    }
+
+    html.dark .bottom-nav-backdrop {
+      background-color: #0C131D;
     }
 
     .bottom-nav {
@@ -2448,6 +2472,25 @@ function drawBlueSilverBibleToCanvas(size) {
         return (systemDarkQuery && systemDarkQuery.matches) ? 'dark' : 'light';
       }
 
+      function syncThemeMetaTag(bg, eff) {
+        try {
+          const head = document.head || document.getElementsByTagName('head')[0];
+          if (head) {
+            const oldMeta = document.getElementById('meta-theme-color');
+            if (oldMeta && oldMeta.parentNode) {
+              oldMeta.parentNode.removeChild(oldMeta);
+            }
+            const freshMeta = document.createElement('meta');
+            freshMeta.name = 'theme-color';
+            freshMeta.id = 'meta-theme-color';
+            freshMeta.content = bg;
+            head.appendChild(freshMeta);
+          }
+          const metaScheme = document.getElementById('meta-color-scheme');
+          if (metaScheme) metaScheme.setAttribute('content', eff);
+        } catch (e) {}
+      }
+
       function applyTheme() {
         try {
           const eff = getEffectiveTheme();
@@ -2456,10 +2499,9 @@ function drawBlueSilverBibleToCanvas(size) {
           document.documentElement.style.colorScheme = eff;
           document.documentElement.style.backgroundColor = bg;
           if (document.body) document.body.style.backgroundColor = bg;
-          const meta = document.getElementById('meta-theme-color');
-          if (meta) meta.setAttribute('content', bg);
-          const metaScheme = document.getElementById('meta-color-scheme');
-          if (metaScheme) metaScheme.setAttribute('content', eff);
+          const backdrop = document.querySelector('.bottom-nav-backdrop');
+          if (backdrop) backdrop.style.backgroundColor = bg;
+          syncThemeMetaTag(bg, eff);
           const appleStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
           if (appleStatus) appleStatus.setAttribute('content', eff === 'dark' ? 'black-translucent' : 'default');
           if (typeof initPwaIconsAndManifest === 'function') initPwaIconsAndManifest();
@@ -5303,6 +5345,10 @@ function drawBlueSilverBibleToCanvas(size) {
           }
 
           app.innerHTML = renderTopHeader() + content + renderBottomNav();
+          const backdrop = document.querySelector('.bottom-nav-backdrop');
+          if (backdrop) {
+            backdrop.style.backgroundColor = getEffectiveTheme() === 'dark' ? '#0C131D' : '#F5F8FC';
+          }
         } catch (err) {
           const app = document.getElementById('app');
           if (app) {
