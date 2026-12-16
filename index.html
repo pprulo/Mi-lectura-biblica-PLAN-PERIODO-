@@ -30,7 +30,7 @@
   <meta name="apple-mobile-web-app-title" content="Mi Lectura Bíblica" />
   <link id="favicon-link" rel="icon" type="image/png" />
   <link id="apple-icon-link" rel="apple-touch-icon" />
-  <link id="manifest-link" rel="manifest" />
+  <link id="manifest-link" rel="manifest" href="./manifest.json" />
 
   <!-- Tipografía estilo JW Library: Roboto -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1905,7 +1905,6 @@ function drawBlueSilverBibleToCanvas(size) {
         }
       }
 
-      let currentManifestBlobUrl = '';
       function initPwaIconsAndManifest() {
         try {
           const png180 = drawBlueSilverBibleToCanvas(180);
@@ -1915,33 +1914,8 @@ function drawBlueSilverBibleToCanvas(size) {
 
           const fav = document.getElementById('favicon-link');
           const apple = document.getElementById('apple-icon-link');
-          const man = document.getElementById('manifest-link');
           if (fav) fav.href = png192;
           if (apple) apple.href = png180 || png512;
-
-          const themeHex = getEffectiveTheme() === 'dark' ? '#0C131D' : '#F5F8FC';
-          const manifest = {
-            name: 'Mi Lectura Bíblica',
-            short_name: 'Lectura Bíblica',
-            description: 'Plan de lectura bíblica Canónico, Cronológico y Temático con seguimiento por capítulos y versículos.',
-            start_url: './',
-            display: 'standalone',
-            background_color: themeHex,
-            theme_color: themeHex,
-            icons: [
-              { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-              { src: png512 || png192, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-            ]
-          };
-
-          if (man && typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
-            if (currentManifestBlobUrl) {
-              try { URL.revokeObjectURL(currentManifestBlobUrl); } catch (e) {}
-            }
-            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-            currentManifestBlobUrl = URL.createObjectURL(blob);
-            man.href = currentManifestBlobUrl;
-          }
         } catch (e) {}
       }
 
@@ -5920,6 +5894,11 @@ ${String(note.text || '')}`;
           auditAllBooks();
           applyTheme();
           initPwaIconsAndManifest();
+          if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+              navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+          }
           render();
         } catch (err) {
           const app = document.getElementById('app');
