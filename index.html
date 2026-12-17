@@ -185,10 +185,12 @@
       min-height: 100%;
       min-height: 100dvh;
       background-color: #F5F8FC;
+      background-image: none;
     }
 
     html.dark {
-      background-color: #0C131D;
+      background-color: #0C131D !important;
+      background-image: none !important;
     }
 
     body {
@@ -197,17 +199,19 @@
       min-height: 100%;
       min-height: 100dvh;
       background-color: #F5F8FC;
+      background-image: none;
       color: var(--md-sys-color-on-surface);
       font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 15px;
       line-height: 1.48;
       overflow-x: hidden;
       padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px));
-      transition: background-color 0.25s var(--standard-easing), color 0.25s var(--standard-easing);
+      transition: color 0.25s var(--standard-easing);
     }
 
     html.dark body {
-      background-color: #0C131D;
+      background-color: #0C131D !important;
+      background-image: none !important;
     }
 
     h1, h2, h3, .app-greeting, .day-nav-center, .modal-title, .hero-passage, .stat-big, .timer-digits {
@@ -1166,8 +1170,10 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: calc(96px + env(safe-area-inset-bottom, 0px));
+      height: calc(108px + env(safe-area-inset-bottom, 0px));
       background-color: #F5F8FC;
+      background-image: none;
+      box-shadow: none;
       border: none;
       margin: 0;
       padding: 0;
@@ -1177,6 +1183,7 @@
 
     html.dark .bottom-nav-backdrop {
       background-color: #0C131D !important;
+      background-image: none !important;
     }
 
     .bottom-nav {
