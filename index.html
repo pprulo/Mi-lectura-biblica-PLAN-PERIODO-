@@ -2212,6 +2212,63 @@
           return schedule;
         }
 
+        if (mode === 'canonico') {
+          const canonList = [];
+          BOOKS.forEach(b => {
+            for (let c = 1; c <= b.ch; c++) {
+              if (b.id === 19 && c === 119 && months === 12) {
+                canonList.push({ bookId: 19, chapter: 119, vStart: 1, vEnd: 63, label: 'Salmos 119:1-63' });
+                canonList.push({ bookId: 19, chapter: 119, vStart: 64, vEnd: 176, label: 'Salmos 119:64-176' });
+              } else {
+                canonList.push({
+                  bookId: b.id,
+                  chapter: c,
+                  vStart: 1,
+                  vEnd: b.v[c - 1],
+                  label: `${b.name} ${c}`
+                });
+              }
+            }
+          });
+          let units = canonList.slice();
+          if (totalDays > units.length) {
+            let extra = totalDays - units.length;
+            const expanded = [];
+            for (let i = 0; i < units.length; i++) {
+              const p = units[i];
+              const totalV = p.vEnd - p.vStart + 1;
+              if (extra > 0 && totalV >= 20) {
+                const mid = p.vStart + Math.floor(totalV / 2) - 1;
+                const b = BOOK_MAP[p.bookId];
+                expanded.push({ bookId: p.bookId, chapter: p.chapter, vStart: p.vStart, vEnd: mid, label: `${b.name} ${p.chapter}:${p.vStart}-${mid}` });
+                expanded.push({ bookId: p.bookId, chapter: p.chapter, vStart: mid + 1, vEnd: p.vEnd, label: `${b.name} ${p.chapter}:${mid + 1}-${p.vEnd}` });
+                extra--;
+              } else {
+                expanded.push(p);
+              }
+            }
+            units = expanded;
+          }
+          const effectiveDays = Math.min(totalDays, units.length);
+          const canonSchedule = [];
+          for (let d = 0; d < effectiveDays; d++) {
+            const start = Math.floor((d * units.length) / effectiveDays);
+            const end = Math.floor(((d + 1) * units.length) / effectiveDays);
+            const slice = units.slice(start, end);
+            if (!slice.length) continue;
+            const firstBookId = slice[0].bookId;
+            const sec = CANONICAL_SECTIONS.find(s => s.books.includes(firstBookId)) || CANONICAL_SECTIONS[0];
+            canonSchedule.push({
+              dayNumber: d + 1,
+              sectionId: sec.id,
+              sectionTitle: sec.title,
+              color: sec.color,
+              passages: slice
+            });
+          }
+          return canonSchedule;
+        }
+
         const orderedSections = getOrderedSectionsForMode(mode, thematicOrder);
         const sectionChapters = orderedSections.map(sec => {
           const list = [];
@@ -4736,7 +4793,7 @@
          14. PESTAÑA 2: PLAN (PROGRAMA + 66 LIBROS CON TONOS JW.ORG)
          ========================================================================= */
       function getSelectedCategoryHeaderInfo(schedule) {
-        if (state.thematicSelection === 'all') return null;
+        if (state.mode !== 'tematico' || state.thematicSelection === 'all') return null;
         const st = getThematicSectionStatus(state.thematicSelection, schedule);
         return {
           title: st.title,
@@ -4750,7 +4807,7 @@
         const q = normStr(state.planSearch);
         let list = schedule.map((d, idx) => ({ d, idx }));
 
-        if (state.thematicSelection !== 'all') {
+        if (state.mode === 'tematico' && state.thematicSelection !== 'all') {
           list = list.filter(x => x.d.sectionId === state.thematicSelection);
         }
 
@@ -4784,7 +4841,7 @@
           </div>
         ` : '';
 
-        const shown = list.slice(0, 120);
+        const shown = list;
         if (!shown.length) {
           return `${stickyBannerHtml}<div class="card empty-state">No se encontraron sesiones con ese filtro.</div>`;
         }
@@ -4793,7 +4850,7 @@
           ${stickyBannerHtml}
           <div>
             <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant); font-weight:500; margin-bottom:10px;">
-              Mostrando ${shown.length} de ${list.length} sesiones (${state.months} meses)
+              Mostrando todas las ${list.length} sesiones (${state.months} meses)
             </div>
             ${shown.map(({ d, idx }) => {
               const done = isDayCompleted(d);
@@ -4870,13 +4927,11 @@
           ? getOrderedSectionsForMode('tematico', state.thematicOrder)
           : CANONICAL_SECTIONS;
 
-        const categoryPills = !isBooks ? `
+        const categoryPills = (!isBooks && state.mode === 'tematico') ? `
           <div class="scroll-pills no-scrollbar" id="plan-category-pills">
-            ${state.mode === 'tematico' ? `
-              <button type="button" data-action="open-thematic-picker" class="pill-chip" style="border-color:var(--md-sys-color-primary); color:var(--md-sys-color-primary);">
-                Ordenar temas ⇅
-              </button>
-            ` : ''}
+            <button type="button" data-action="open-thematic-picker" class="pill-chip" style="border-color:var(--md-sys-color-primary); color:var(--md-sys-color-primary);">
+              Ordenar temas ⇅
+            </button>
             ${[
               { id: 'all', title: 'Todos los temas' },
               ...orderedSections.map(s => ({ id: s.id, title: s.title }))
@@ -5339,8 +5394,13 @@
             break;
           case 'set-mode':
             state.mode = val;
+            if (val !== 'tematico') {
+              state.thematicSelection = 'all';
+              if (document.getElementById('thematic-picker-rows')) closeModal();
+            }
             cachedSchedule = null;
             cachedScheduleKey = '';
+            pinnedTodayIdx = null;
             state.selectedDayOffset = 0;
             saveState();
             render();
