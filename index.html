@@ -1166,18 +1166,17 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: calc(82px + env(safe-area-inset-bottom, 0px));
+      height: calc(96px + env(safe-area-inset-bottom, 0px));
       background-color: #F5F8FC;
       border: none;
       margin: 0;
       padding: 0;
       z-index: 25;
       pointer-events: none;
-      transition: background-color 0.25s var(--standard-easing);
     }
 
     html.dark .bottom-nav-backdrop {
-      background-color: #0C131D;
+      background-color: #0C131D !important;
     }
 
     .bottom-nav {
@@ -2485,7 +2484,7 @@
           document.documentElement.style.backgroundColor = bg;
           if (document.body) document.body.style.backgroundColor = bg;
           const backdrop = document.querySelector('.bottom-nav-backdrop');
-          if (backdrop) backdrop.style.backgroundColor = bg;
+          if (backdrop) backdrop.style.setProperty('background-color', bg, 'important');
           syncThemeMetaTag(bg, eff);
           const appleStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
           if (appleStatus) appleStatus.setAttribute('content', eff === 'dark' ? 'black-translucent' : 'default');
@@ -5327,7 +5326,7 @@
           app.innerHTML = renderTopHeader() + content + renderBottomNav();
           const backdrop = document.querySelector('.bottom-nav-backdrop');
           if (backdrop) {
-            backdrop.style.backgroundColor = getEffectiveTheme() === 'dark' ? '#0C131D' : '#F5F8FC';
+            backdrop.style.setProperty('background-color', getEffectiveTheme() === 'dark' ? '#0C131D' : '#F5F8FC', 'important');
           }
         } catch (err) {
           const app = document.getElementById('app');
