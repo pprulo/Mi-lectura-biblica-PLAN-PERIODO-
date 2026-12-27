@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mi-lectura-biblica-v1';
+const CACHE_NAME = 'mi-lectura-biblica-v2';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -25,9 +25,8 @@ self.addEventListener('activate', (event) => {
           .filter((name) => name !== CACHE_NAME)
           .map((name) => caches.delete(name))
       );
-    })
+    }).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
@@ -36,17 +35,26 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (event.request.mode === 'navigate') {
+  const isManifest = url.pathname.endsWith('/manifest.json') || url.pathname === '/manifest.json';
+  const isHtmlDoc = event.request.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/');
+
+  if (isHtmlDoc || isManifest) {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: 'no-cache' })
         .then((networkResponse) => {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put('./index.html', responseClone);
-          });
+          if (networkResponse && networkResponse.status === 200) {
+            const responseClone = networkResponse.clone();
+            const cacheKey = isManifest ? './manifest.json' : './index.html';
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(cacheKey, responseClone);
+            });
+          }
           return networkResponse;
         })
         .catch(() => {
+          if (isManifest) {
+            return caches.match('./manifest.json');
+          }
           return caches.match('./index.html').then((cachedIndex) => {
             return cachedIndex || caches.match('./');
           });

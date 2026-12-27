@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Mi Lectura Bíblica</title>
-  <meta name="theme-color" id="meta-theme-color-dark" media="(prefers-color-scheme: dark)" content="#0C131D" />
-  <meta name="theme-color" id="meta-theme-color-light" media="(prefers-color-scheme: light)" content="#F5F8FC" />
   <meta name="theme-color" id="meta-theme-color" content="#F5F8FC" />
   <meta name="msapplication-navbutton-color" id="meta-ms-nav-color" content="#F5F8FC" />
   <meta name="color-scheme" id="meta-color-scheme" content="light dark" />
@@ -25,13 +23,9 @@
         root.setAttribute('data-theme', eff);
         root.style.colorScheme = eff;
         root.style.backgroundColor = bg;
-        var mtDark = document.getElementById('meta-theme-color-dark');
-        var mtLight = document.getElementById('meta-theme-color-light');
         var mtBase = document.getElementById('meta-theme-color');
         var mtMs = document.getElementById('meta-ms-nav-color');
         var mc = document.getElementById('meta-color-scheme');
-        if (mtDark) mtDark.setAttribute('content', saved === 'system' ? '#0C131D' : bg);
-        if (mtLight) mtLight.setAttribute('content', saved === 'system' ? '#F5F8FC' : bg);
         if (mtBase) mtBase.setAttribute('content', bg);
         if (mtMs) mtMs.setAttribute('content', bg);
         if (mc) mc.setAttribute('content', eff);
@@ -2547,15 +2541,10 @@
 
       function syncThemeMetaTag(bg, eff) {
         try {
-          const isSystem = state.theme === 'system';
-          const metaDark = document.getElementById('meta-theme-color-dark');
-          const metaLight = document.getElementById('meta-theme-color-light');
           const metaBase = document.getElementById('meta-theme-color');
           const metaMs = document.getElementById('meta-ms-nav-color');
           const metaScheme = document.getElementById('meta-color-scheme');
 
-          if (metaDark) metaDark.setAttribute('content', isSystem ? '#0C131D' : bg);
-          if (metaLight) metaLight.setAttribute('content', isSystem ? '#F5F8FC' : bg);
           if (metaBase) metaBase.setAttribute('content', bg);
           if (metaMs) metaMs.setAttribute('content', bg);
           if (metaScheme) metaScheme.setAttribute('content', eff);
