@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Mi Lectura Bíblica</title>
   <meta name="theme-color" id="meta-theme-color" content="#F5F8FC" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" id="meta-theme-light" content="#F5F8FC" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" id="meta-theme-dark" content="#0C131D" />
   <meta name="color-scheme" id="meta-color-scheme" content="light dark" />
+  <meta name="msapplication-navbutton-color" id="meta-navbutton-color" content="#F5F8FC" />
   <script>
     (function () {
       try {
@@ -19,6 +22,12 @@
         document.documentElement.style.backgroundColor = bg;
         var mt = document.getElementById('meta-theme-color');
         if (mt) mt.setAttribute('content', bg);
+        var mtl = document.getElementById('meta-theme-light');
+        if (mtl) mtl.setAttribute('content', bg);
+        var mtd = document.getElementById('meta-theme-dark');
+        if (mtd) mtd.setAttribute('content', bg);
+        var mn = document.getElementById('meta-navbutton-color');
+        if (mn) mn.setAttribute('content', bg);
         var mc = document.getElementById('meta-color-scheme');
         if (mc) mc.setAttribute('content', isDark ? 'dark' : 'light');
       } catch (e) {}
@@ -234,12 +243,27 @@
     /* =====================================================================
        2. CABECERA PRINCIPAL (TOP APP BAR STICKY CON BLUR COMO MI INFORME)
     ===================================================================== */
+    .top-status-bar-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: env(safe-area-inset-top, 0px);
+      background-color: var(--md-sys-color-background);
+      z-index: 45;
+      pointer-events: none;
+    }
+
+    html.dark .top-status-bar-backdrop {
+      background-color: #0C131D !important;
+    }
+
     .app-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: color-mix(in srgb, var(--md-sys-color-surface) 86%, transparent);
-      padding: 14px 16px;
+      background: var(--md-sys-color-background);
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1171,8 +1195,8 @@
       right: 0;
       bottom: 0;
       height: calc(108px + env(safe-area-inset-bottom, 0px));
-      background-color: #F5F8FC;
-      background-image: none;
+      background-color: var(--md-sys-color-background) !important;
+      background-image: none !important;
       box-shadow: none;
       border: none;
       margin: 0;
@@ -2465,18 +2489,11 @@
 
       function syncThemeMetaTag(bg, eff) {
         try {
-          const head = document.head || document.getElementsByTagName('head')[0];
-          if (head) {
-            const oldMeta = document.getElementById('meta-theme-color');
-            if (oldMeta && oldMeta.parentNode) {
-              oldMeta.parentNode.removeChild(oldMeta);
-            }
-            const freshMeta = document.createElement('meta');
-            freshMeta.name = 'theme-color';
-            freshMeta.id = 'meta-theme-color';
-            freshMeta.content = bg;
-            head.appendChild(freshMeta);
-          }
+          const ids = ['meta-theme-color', 'meta-theme-light', 'meta-theme-dark', 'meta-navbutton-color'];
+          ids.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.setAttribute('content', bg);
+          });
           const metaScheme = document.getElementById('meta-color-scheme');
           if (metaScheme) metaScheme.setAttribute('content', eff);
         } catch (e) {}
@@ -2489,7 +2506,12 @@
           document.documentElement.classList.toggle('dark', eff === 'dark');
           document.documentElement.style.colorScheme = eff;
           document.documentElement.style.backgroundColor = bg;
-          if (document.body) document.body.style.backgroundColor = bg;
+          if (document.body) {
+            document.body.style.backgroundColor = bg;
+            document.body.style.colorScheme = eff;
+          }
+          const topBackdrop = document.querySelector('.top-status-bar-backdrop');
+          if (topBackdrop) topBackdrop.style.setProperty('background-color', bg, 'important');
           const backdrop = document.querySelector('.bottom-nav-backdrop');
           if (backdrop) backdrop.style.setProperty('background-color', bg, 'important');
           syncThemeMetaTag(bg, eff);
@@ -4420,6 +4442,7 @@
         const subtitleText = `Plan ${getModeLabel(state.mode)} · ${state.months} meses · ${profileShort}`;
 
         return `
+          <div class="top-status-bar-backdrop" aria-hidden="true"></div>
           <header class="app-header">
             <div class="header-inner">
               <div class="header-left">
