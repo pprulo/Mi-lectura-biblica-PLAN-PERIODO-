@@ -4,32 +4,37 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Mi Lectura Bíblica</title>
+  <meta name="theme-color" id="meta-theme-color-dark" media="(prefers-color-scheme: dark)" content="#0C131D" />
+  <meta name="theme-color" id="meta-theme-color-light" media="(prefers-color-scheme: light)" content="#F5F8FC" />
   <meta name="theme-color" id="meta-theme-color" content="#F5F8FC" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" id="meta-theme-light" content="#F5F8FC" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" id="meta-theme-dark" content="#0C131D" />
+  <meta name="msapplication-navbutton-color" id="meta-ms-nav-color" content="#F5F8FC" />
   <meta name="color-scheme" id="meta-color-scheme" content="light dark" />
-  <meta name="msapplication-navbutton-color" id="meta-navbutton-color" content="#F5F8FC" />
   <script>
     (function () {
       try {
         var raw = localStorage.getItem('mi_lectura_biblica_v3') || localStorage.getItem('mi_lectura_biblica_v2');
-        var saved = raw ? JSON.parse(raw).theme : 'system';
+        var parsed = raw ? JSON.parse(raw) : null;
+        var saved = (parsed && (parsed.theme === 'dark' || parsed.theme === 'light' || parsed.theme === 'system')) ? parsed.theme : 'system';
         var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         var isDark = saved === 'dark' || (saved !== 'light' && sysDark);
+        var eff = isDark ? 'dark' : 'light';
         var bg = isDark ? '#0C131D' : '#F5F8FC';
-        document.documentElement.classList.toggle('dark', isDark);
-        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-        document.documentElement.style.backgroundColor = bg;
-        var mt = document.getElementById('meta-theme-color');
-        if (mt) mt.setAttribute('content', bg);
-        var mtl = document.getElementById('meta-theme-light');
-        if (mtl) mtl.setAttribute('content', bg);
-        var mtd = document.getElementById('meta-theme-dark');
-        if (mtd) mtd.setAttribute('content', bg);
-        var mn = document.getElementById('meta-navbutton-color');
-        if (mn) mn.setAttribute('content', bg);
+        var root = document.documentElement;
+        root.classList.toggle('dark', isDark);
+        root.classList.toggle('light', !isDark);
+        root.setAttribute('data-theme', eff);
+        root.style.colorScheme = eff;
+        root.style.backgroundColor = bg;
+        var mtDark = document.getElementById('meta-theme-color-dark');
+        var mtLight = document.getElementById('meta-theme-color-light');
+        var mtBase = document.getElementById('meta-theme-color');
+        var mtMs = document.getElementById('meta-ms-nav-color');
         var mc = document.getElementById('meta-color-scheme');
-        if (mc) mc.setAttribute('content', isDark ? 'dark' : 'light');
+        if (mtDark) mtDark.setAttribute('content', saved === 'system' ? '#0C131D' : bg);
+        if (mtLight) mtLight.setAttribute('content', saved === 'system' ? '#F5F8FC' : bg);
+        if (mtBase) mtBase.setAttribute('content', bg);
+        if (mtMs) mtMs.setAttribute('content', bg);
+        if (mc) mc.setAttribute('content', eff);
       } catch (e) {}
     })();
   </script>
@@ -52,6 +57,7 @@
           Inspirado en la Biblia de jw.org + línea visual de Mi Informe
     ===================================================================== */
     :root {
+      color-scheme: light;
       /* Superficies tonales frescas y luminosas (blanco puro + tinte azul muy sutil) */
       --md-sys-color-background: #F5F8FC;
       --md-sys-color-surface: #F5F8FC;
@@ -125,6 +131,7 @@
     }
 
     html.dark {
+      color-scheme: dark;
       /* Superficies tonales azuladas oscuras */
       --md-sys-color-background: #0C131D;
       --md-sys-color-surface: #0C131D;
@@ -193,13 +200,32 @@
       padding: 0;
       min-height: 100%;
       min-height: 100dvh;
+      color-scheme: light;
       background-color: #F5F8FC;
       background-image: none;
     }
 
+    html.light {
+      color-scheme: light;
+      background-color: #F5F8FC !important;
+      background-image: none !important;
+    }
+
     html.dark {
+      color-scheme: dark;
       background-color: #0C131D !important;
       background-image: none !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not(.light) {
+        color-scheme: dark;
+        background-color: #0C131D;
+      }
+      html:not(.light) body {
+        color-scheme: dark;
+        background-color: #0C131D;
+      }
     }
 
     body {
@@ -218,9 +244,52 @@
       transition: color 0.25s var(--standard-easing);
     }
 
+    html.light body {
+      color-scheme: light;
+      background-color: #F5F8FC !important;
+      background-image: none !important;
+    }
+
     html.dark body {
+      color-scheme: dark;
       background-color: #0C131D !important;
       background-image: none !important;
+    }
+
+    /* Capas fijas para barras del sistema Android (superior e inferior de gestos) */
+    .top-safe-area-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: env(safe-area-inset-top, 0px);
+      background-color: #F5F8FC;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .bottom-safe-area-backdrop {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: env(safe-area-inset-bottom, 0px);
+      background-color: #F5F8FC;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    html.dark .top-safe-area-backdrop,
+    html.dark .bottom-safe-area-backdrop {
+      background-color: #0C131D !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not(.light) .top-safe-area-backdrop,
+      html:not(.light) .bottom-safe-area-backdrop,
+      html:not(.light) .bottom-nav-backdrop {
+        background-color: #0C131D;
+      }
     }
 
     h1, h2, h3, .app-greeting, .day-nav-center, .modal-title, .hero-passage, .stat-big, .timer-digits {
@@ -243,26 +312,11 @@
     /* =====================================================================
        2. CABECERA PRINCIPAL (TOP APP BAR STICKY CON BLUR COMO MI INFORME)
     ===================================================================== */
-    .top-status-bar-backdrop {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: env(safe-area-inset-top, 0px);
-      background-color: var(--md-sys-color-background);
-      z-index: 45;
-      pointer-events: none;
-    }
-
-    html.dark .top-status-bar-backdrop {
-      background-color: #0C131D !important;
-    }
-
     .app-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: var(--md-sys-color-background);
+      background: color-mix(in srgb, var(--md-sys-color-surface) 88%, transparent);
       padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px;
       display: flex;
       align-items: center;
@@ -1195,8 +1249,8 @@
       right: 0;
       bottom: 0;
       height: calc(108px + env(safe-area-inset-bottom, 0px));
-      background-color: var(--md-sys-color-background) !important;
-      background-image: none !important;
+      background-color: #F5F8FC;
+      background-image: none;
       box-shadow: none;
       border: none;
       margin: 0;
@@ -1212,7 +1266,7 @@
 
     .bottom-nav {
       position: fixed;
-      bottom: max(14px, env(safe-area-inset-bottom, 14px));
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 24px);
@@ -1720,7 +1774,7 @@
     }
     .sticky-category-bar {
       position: sticky;
-      top: 66px;
+      top: calc(66px + env(safe-area-inset-top, 0px));
       z-index: 20;
       background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 94%, transparent);
       backdrop-filter: blur(14px);
@@ -1778,6 +1832,10 @@
   </style>
 </head>
 <body>
+  <!-- Capas fijas sincronizadas con las barras superior e inferior de Android -->
+  <div class="top-safe-area-backdrop" id="top-safe-area-backdrop" aria-hidden="true"></div>
+  <div class="bottom-safe-area-backdrop" id="bottom-safe-area-backdrop" aria-hidden="true"></div>
+
   <!-- Contenedor principal -->
   <div id="app"></div>
 
@@ -2489,12 +2547,17 @@
 
       function syncThemeMetaTag(bg, eff) {
         try {
-          const ids = ['meta-theme-color', 'meta-theme-light', 'meta-theme-dark', 'meta-navbutton-color'];
-          ids.forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.setAttribute('content', bg);
-          });
+          const isSystem = state.theme === 'system';
+          const metaDark = document.getElementById('meta-theme-color-dark');
+          const metaLight = document.getElementById('meta-theme-color-light');
+          const metaBase = document.getElementById('meta-theme-color');
+          const metaMs = document.getElementById('meta-ms-nav-color');
           const metaScheme = document.getElementById('meta-color-scheme');
+
+          if (metaDark) metaDark.setAttribute('content', isSystem ? '#0C131D' : bg);
+          if (metaLight) metaLight.setAttribute('content', isSystem ? '#F5F8FC' : bg);
+          if (metaBase) metaBase.setAttribute('content', bg);
+          if (metaMs) metaMs.setAttribute('content', bg);
           if (metaScheme) metaScheme.setAttribute('content', eff);
         } catch (e) {}
       }
@@ -2502,24 +2565,39 @@
       function applyTheme() {
         try {
           const eff = getEffectiveTheme();
-          const bg = eff === 'dark' ? '#0C131D' : '#F5F8FC';
-          document.documentElement.classList.toggle('dark', eff === 'dark');
-          document.documentElement.style.colorScheme = eff;
-          document.documentElement.style.backgroundColor = bg;
+          const isDark = eff === 'dark';
+          const bg = isDark ? '#0C131D' : '#F5F8FC';
+          const root = document.documentElement;
+
+          root.classList.toggle('dark', isDark);
+          root.classList.toggle('light', !isDark);
+          root.setAttribute('data-theme', eff);
+          root.style.colorScheme = eff;
+          root.style.backgroundColor = bg;
+
           if (document.body) {
-            document.body.style.backgroundColor = bg;
             document.body.style.colorScheme = eff;
+            document.body.style.backgroundColor = bg;
           }
-          const topBackdrop = document.querySelector('.top-status-bar-backdrop');
-          if (topBackdrop) topBackdrop.style.setProperty('background-color', bg, 'important');
+
+          const topSafe = document.getElementById('top-safe-area-backdrop');
+          if (topSafe) topSafe.style.setProperty('background-color', bg, 'important');
+          const bottomSafe = document.getElementById('bottom-safe-area-backdrop');
+          if (bottomSafe) bottomSafe.style.setProperty('background-color', bg, 'important');
           const backdrop = document.querySelector('.bottom-nav-backdrop');
           if (backdrop) backdrop.style.setProperty('background-color', bg, 'important');
+
           syncThemeMetaTag(bg, eff);
+
           const appleStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
-          if (appleStatus) appleStatus.setAttribute('content', eff === 'dark' ? 'black-translucent' : 'default');
-          if (typeof initPwaIconsAndManifest === 'function') initPwaIconsAndManifest();
+          if (appleStatus) appleStatus.setAttribute('content', isDark ? 'black-translucent' : 'default');
         } catch (e) {}
       }
+
+      window.addEventListener('pageshow', () => { applyTheme(); });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') applyTheme();
+      });
 
       try {
         if (systemDarkQuery) {
@@ -4442,7 +4520,6 @@
         const subtitleText = `Plan ${getModeLabel(state.mode)} · ${state.months} meses · ${profileShort}`;
 
         return `
-          <div class="top-status-bar-backdrop" aria-hidden="true"></div>
           <header class="app-header">
             <div class="header-inner">
               <div class="header-left">
